@@ -571,12 +571,172 @@
             pointer-events: none;
         }
 
+        /* статистика прослушиваний */
+        .stats-card {
+            background: rgba(12, 15, 24, 0.8);
+            border-radius: 1.5rem;
+            border: 1px solid rgba(255, 105, 180, 0.4);
+            padding: 1.5rem;
+            margin-bottom: 2rem;
+        }
+        .stats-badge-link {
+            color: #FFB6C1;
+            text-decoration: none;
+            transition: 0.2s;
+        }
+        .stats-badge-link:hover {
+            background: #FF69B4;
+            color: white;
+        }
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(4, minmax(0, 1fr));
+            gap: 0.75rem;
+        }
+        .stat-tile {
+            background: rgba(18, 21, 32, 0.6);
+            border: 1px solid rgba(255, 105, 180, 0.18);
+            border-radius: 1rem;
+            padding: 0.8rem 0.6rem;
+            text-align: center;
+            transition: border-color 0.2s, background 0.2s;
+        }
+        .stat-tile:hover {
+            border-color: rgba(255, 105, 180, 0.5);
+            background: rgba(24, 27, 42, 0.75);
+        }
+        .stat-value {
+            font-size: 1.35rem;
+            font-weight: 800;
+            line-height: 1.2;
+            letter-spacing: -0.01em;
+            background: linear-gradient(135deg, #FFFFFF, #FFB6C1);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            white-space: nowrap;
+        }
+        .stat-label {
+            font-size: 0.7rem;
+            color: #9A9DB8;
+            margin-top: 4px;
+            line-height: 1.3;
+        }
+        .stats-activity {
+            margin-top: 1.1rem;
+        }
+        .activity-head {
+            display: flex;
+            justify-content: space-between;
+            align-items: baseline;
+            gap: 0.5rem;
+            flex-wrap: wrap;
+            font-size: 0.72rem;
+            color: #9A9DB8;
+            margin-bottom: 0.45rem;
+        }
+        .activity-head strong { color: #FFB6C1; font-weight: 600; }
+        .activity-bars {
+            display: flex;
+            align-items: flex-end;
+            gap: 2px;
+            height: 56px;
+        }
+        .activity-bar {
+            flex: 1;
+            min-height: 2px;
+            border-radius: 2px 2px 0 0;
+            background: linear-gradient(to top, #FF69B4, #FFB6C1);
+            opacity: 0.85;
+            transition: opacity 0.15s;
+        }
+        .activity-bar:hover { opacity: 1; }
+        .activity-bar.zero { opacity: 0.18; }
+        .stats-columns {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 1.1rem;
+            margin-top: 1.2rem;
+        }
+        .stats-col-title {
+            font-size: 0.72rem;
+            text-transform: uppercase;
+            letter-spacing: 0.07em;
+            color: #FFB6C1;
+            font-weight: 700;
+            margin-bottom: 0.55rem;
+        }
+        .stats-list {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 0.45rem;
+        }
+        .stats-item {
+            display: flex;
+            align-items: center;
+            gap: 0.55rem;
+            min-width: 0;
+        }
+        .stats-thumb {
+            width: 36px;
+            height: 36px;
+            flex: 0 0 36px;
+            border-radius: 8px;
+            background: #1F2335;
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #FF69B4;
+        }
+        .stats-thumb img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+        }
+        .stats-thumb .icon { width: 16px; height: 16px; }
+        .stats-item-body { min-width: 0; flex: 1; }
+        .stats-item-name {
+            font-size: 0.78rem;
+            font-weight: 600;
+            color: #E2E4F0;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+        .stats-item-sub {
+            font-size: 0.66rem;
+            color: #7A7D9E;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+        .stats-item-count {
+            font-size: 0.7rem;
+            color: #FF69B4;
+            font-weight: 700;
+            white-space: nowrap;
+        }
+        .stats-message {
+            grid-column: 1 / -1;
+            text-align: center;
+            font-size: 0.8rem;
+            color: #7A7D9E;
+            padding: 0.6rem 0;
+        }
+
         @media (max-width: 640px) {
             .container { padding: 1rem 1rem 2rem; }
             h1 { font-size: 2.2rem; }
             .links-grid { grid-template-columns: 1fr 1fr; }
             .projects-grid { grid-template-columns: 1fr; }
             .address-code { font-size: 0.7rem; }
+            .stats-card { padding: 1.1rem; }
+            .stats-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+            .stats-columns { grid-template-columns: 1fr; }
+            .stat-value { font-size: 1.2rem; }
         }
     </style>
 </head>
@@ -633,6 +793,11 @@
         </symbol>
         <symbol id="i-headphones" viewBox="0 0 24 24">
             <path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M3 14h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-7a9 9 0 0 1 18 0v7a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3"/>
+        </symbol>
+        <symbol id="i-chart" viewBox="0 0 24 24">
+            <g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M3 3v18h18"/><path d="M7 16v-4"/><path d="M12 16V8"/><path d="M17 16V5"/>
+            </g>
         </symbol>
         <symbol id="i-warning" viewBox="0 0 24 24">
             <g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
@@ -757,6 +922,18 @@
             <div id="debugPanel" class="debug-panel"></div>
             <div class="last-updated" id="lastUpdated" style="font-size:0.65rem; margin-top:8px;"></div>
         </div>
+    </div>
+
+    <div class="stats-card" id="statsCard">
+        <div class="widget-header">
+            <div class="widget-title"><svg class="icon"><use href="#i-chart"></use></svg> Статистика прослушиваний</div>
+            <a class="status-badge stats-badge-link" href="https://scrobble.a9fm.lol/" target="_blank" rel="noopener">Koito</a>
+        </div>
+        <div id="statsGrid" class="stats-grid">
+            <div class="stats-message">Загрузка статистики...</div>
+        </div>
+        <div id="statsActivity" class="stats-activity"></div>
+        <div id="statsColumns" class="stats-columns"></div>
     </div>
 
     <div class="info-card">
@@ -1202,6 +1379,149 @@
         updateTime();
     }
 
+    // --- статистика прослушиваний Koito ---
+    const statsGrid = document.getElementById('statsGrid');
+    const statsActivity = document.getElementById('statsActivity');
+    const statsColumns = document.getElementById('statsColumns');
+    const numberFmt = new Intl.NumberFormat('ru-RU');
+
+    function formatCount(value) {
+        return numberFmt.format(Math.round(Number(value) || 0));
+    }
+
+    function escapeHtml(value) {
+        return String(value == null ? '' : value).replace(/[&<>"']/g, ch => ({
+            '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+        })[ch]);
+    }
+
+    function statTile(value, label) {
+        return `<div class="stat-tile"><div class="stat-value">${escapeHtml(value)}</div><div class="stat-label">${escapeHtml(label)}</div></div>`;
+    }
+
+    function renderStatsOverview(stats) {
+        if (!stats || typeof stats.listen_count !== 'number') {
+            statsGrid.innerHTML = '<div class="stats-message">Статистика пока недоступна</div>';
+            return;
+        }
+        const minutes = Number(stats.minutes_listened) || 0;
+        const days = Math.floor(minutes / 1440);
+        const hours = Math.round((minutes % 1440) / 60);
+        const listeningTime = days > 0 ? `${numberFmt.format(days)} д ${hours} ч` : `${numberFmt.format(hours)} ч`;
+        const tiles = [
+            statTile(formatCount(stats.listen_count), 'прослушиваний'),
+            statTile(listeningTime, `${formatCount(minutes)} минут`),
+            statTile(formatCount(stats.track_count), 'треков'),
+            statTile(formatCount(stats.artist_count), 'артистов'),
+            statTile(formatCount(stats.album_count), 'альбомов'),
+            statTile(formatCount(stats.days_active), 'дней с музыкой'),
+            statTile(formatCount(stats.longest_streak), 'лучшая серия, дней'),
+            statTile(formatCount(stats.avg_daily_plays), 'в среднем в день')
+        ];
+        statsGrid.innerHTML = tiles.join('');
+    }
+
+    function renderStatsActivity(data) {
+        const items = (data && Array.isArray(data.activity)) ? data.activity : [];
+        if (!items.length) {
+            statsActivity.innerHTML = '';
+            return;
+        }
+        const max = Math.max(1, ...items.map(it => Number(it.listens) || 0));
+        const total = items.reduce((sum, it) => sum + (Number(it.listens) || 0), 0);
+        const fmt = d => Number.isNaN(d.getTime()) ? '' : d.toLocaleDateString('ru-RU', { day: 'numeric', month: 'short' });
+        const bars = items.map(it => {
+            const listens = Number(it.listens) || 0;
+            const date = new Date(it.start_time);
+            const dateLabel = Number.isNaN(date.getTime()) ? '' : date.toLocaleDateString('ru-RU', { day: '2-digit', month: '2-digit', year: 'numeric' });
+            const pct = Math.max(4, Math.round((listens / max) * 100));
+            return `<div class="activity-bar${listens ? '' : ' zero'}" style="height:${pct}%" title="${escapeHtml(dateLabel)}: ${formatCount(listens)}"></div>`;
+        }).join('');
+        const firstDate = new Date(items[0].start_time);
+        const lastDate = new Date(items[items.length - 1].start_time);
+        statsActivity.innerHTML = `
+            <div class="activity-head">
+                <span>Активность за ${items.length} дн. — <strong>${formatCount(total)}</strong> прослушиваний</span>
+                <span>${escapeHtml(fmt(firstDate))} — ${escapeHtml(fmt(lastDate))}</span>
+            </div>
+            <div class="activity-bars">${bars}</div>`;
+    }
+
+    function renderTopList(title, items, kind, base) {
+        const list = Array.isArray(items) ? items.slice(0, 5) : null;
+        if (list === null) {
+            return `<div class="stats-col"><div class="stats-col-title">${escapeHtml(title)}</div><div class="stats-message" style="text-align:left;padding:0.2rem 0;">Нет данных</div></div>`;
+        }
+        if (!list.length) {
+            return `<div class="stats-col"><div class="stats-col-title">${escapeHtml(title)}</div><div class="stats-message" style="text-align:left;padding:0.2rem 0;">Пусто</div></div>`;
+        }
+        const rows = list.map((entry, index) => {
+            const item = (entry && entry.item) || {};
+            const name = (kind === 'artist' ? item.name : item.title) || '—';
+            const artists = Array.isArray(item.artists)
+                ? item.artists.map(a => a && a.name).filter(Boolean).join(', ')
+                : '';
+            const sub = (kind === 'artist' ? `#${index + 1}` : (artists || `#${index + 1}`));
+            const imgPath = item.image && (item.image.small || item.image.medium || item.image.xs);
+            const imgUrl = resolveKoitoUrl(imgPath, base);
+            const thumb = imgUrl
+                ? `<div class="stats-thumb"><img src="${escapeHtml(imgUrl)}" alt="" loading="lazy" onerror="this.style.display='none'"></div>`
+                : `<div class="stats-thumb">${iconMarkup(kind === 'artist' ? 'user' : 'music')}</div>`;
+            const count = Number(item.listen_count) || 0;
+            return `<li class="stats-item">
+                ${thumb}
+                <div class="stats-item-body">
+                    <div class="stats-item-name" title="${escapeHtml(name)}">${escapeHtml(name)}</div>
+                    <div class="stats-item-sub" title="${escapeHtml(sub)}">${escapeHtml(sub)}</div>
+                </div>
+                <div class="stats-item-count" title="прослушиваний">${formatCount(count)}</div>
+            </li>`;
+        }).join('');
+        return `<div class="stats-col"><div class="stats-col-title">${escapeHtml(title)}</div><ul class="stats-list">${rows}</ul></div>`;
+    }
+
+    let statsLoading = false;
+    async function loadKoitoStats() {
+        if (statsLoading) return;
+        statsLoading = true;
+        try {
+            const [statsRes, artistsRes, albumsRes, tracksRes, activityRes] = await Promise.allSettled([
+                fetchKoito('/apis/web/v1/stats?period=all_time', 'stats', d => d && typeof d.listen_count === 'number'),
+                fetchKoito('/apis/web/v1/top/artists?period=all_time&limit=5&page=0', 'top-artists', d => d && Array.isArray(d.items)),
+                fetchKoito('/apis/web/v1/top/albums?period=all_time&limit=5&page=0', 'top-albums', d => d && Array.isArray(d.items)),
+                fetchKoito('/apis/web/v1/top/tracks?period=all_time&limit=5&page=0', 'top-tracks', d => d && Array.isArray(d.items)),
+                fetchKoito('/apis/web/v1/listen-activity?step=day&range=90', 'listen-activity', d => d && Array.isArray(d.activity))
+            ]);
+
+            if (statsRes.status === 'fulfilled') {
+                renderStatsOverview(statsRes.value.data);
+            } else {
+                statsGrid.innerHTML = `<div class="stats-message">${iconMarkup('warning')} Не удалось загрузить статистику Koito</div>`;
+            }
+
+            if (activityRes.status === 'fulfilled') {
+                renderStatsActivity(activityRes.value.data);
+            } else {
+                statsActivity.innerHTML = '';
+            }
+
+            const cols = [
+                artistsRes.status === 'fulfilled'
+                    ? renderTopList('Топ артистов', artistsRes.value.data.items, 'artist', artistsRes.value.base)
+                    : renderTopList('Топ артистов', null, 'artist', ''),
+                albumsRes.status === 'fulfilled'
+                    ? renderTopList('Топ альбомов', albumsRes.value.data.items, 'album', albumsRes.value.base)
+                    : renderTopList('Топ альбомов', null, 'album', ''),
+                tracksRes.status === 'fulfilled'
+                    ? renderTopList('Топ треков', tracksRes.value.data.items, 'track', tracksRes.value.base)
+                    : renderTopList('Топ треков', null, 'track', '')
+            ];
+            statsColumns.innerHTML = cols.join('');
+        } finally {
+            statsLoading = false;
+        }
+    }
+
     // --- Бесконечная печатная машинка ---
     const phrases = ["Что-то между прогером и скрипт-кидди", "Владелец RT/RO", "ANTI-SCAM", "Python Developer", "coder", "vzlom jopi", "Pashalko", "Femboy", "ЭтоНеЯ!"];
     let idx = 0, charIdx = 0, isDeletingFlag = false;
@@ -1256,6 +1576,8 @@
         buildVisualizer();
         getCurrentTrack();
         setInterval(() => getCurrentTrack(false), 35000);
+        loadKoitoStats();
+        setInterval(loadKoitoStats, 300000);
         typeWriter();
     });
 </script>
