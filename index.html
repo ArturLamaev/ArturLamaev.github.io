@@ -1083,7 +1083,8 @@
         'https://scrobble.qwerty777777.workers.dev',
         'https://scrobble.a9fm.lol'
     ];
-    const KOITO_TIMEOUT_MS = 6000;
+    const KOITO_TIMEOUT_MS = 9000;
+    const KOITO_STAGGER_MS = 2000;
     const KOITO_PUBLIC_URL = 'https://scrobble.a9fm.lol';
 
     let isPlayingFake = false;
@@ -1123,37 +1124,72 @@
     function updateTime() { lastUpdatedSpan.innerText = `Обновлено: ${new Date().toLocaleTimeString()}`; }
 
     // --- работа с данными Koito ---
-    async function fetchJSON(url, timeoutMs = KOITO_TIMEOUT_MS) {
-        const controller = new AbortController();
-        const timeoutId = setTimeout(() => controller.abort(), timeoutMs);
-        try {
-            const response = await fetch(url, {
-                signal: controller.signal,
-                headers: { Accept: 'application/json' }
-            });
-            if (!response.ok) throw new Error(`HTTP ${response.status}`);
-            return await response.json();
-        } finally {
-            clearTimeout(timeoutId);
-        }
-    }
+    // Перебираем инстансы по приоритету: основной стартует сразу, следующий
+    // подключается, только если предыдущий не успел ответить за KOITO_STAGGER_MS
+    // или упал с ошибкой. Первый успешный ответ выигрывает, остальные отменяются.
+    function fetchKoito(path, label, validate) {
+        return new Promise((resolve, reject) => {
+            const controllers = [];
+            let nextIndex = 0;
+            let active = 0;
+            let done = false;
+            let lastError = null;
+            let staggerTimer = null;
 
-    // Перебираем инстансы по приоритету: сначала основной, при ошибке — резервный
-    async function fetchKoito(path, label, validate) {
-        let lastError = null;
-        for (let i = 0; i < KOITO_BASES.length; i++) {
-            const base = KOITO_BASES[i];
-            try {
-                const data = await fetchJSON(base + path);
-                if (validate && !validate(data)) throw new Error('некорректный ответ');
-                if (i > 0) debugLog(`${label}: используем резервный инстанс ${base}`);
-                return { base, data };
-            } catch (err) {
-                lastError = err;
-                debugLog(`${label}: ${base} не ответил (${err.message})`);
-            }
-        }
-        throw lastError || new Error('Все инстансы Koito недоступны');
+            const startNext = () => {
+                if (done || nextIndex >= KOITO_BASES.length) return;
+                if (staggerTimer) { clearTimeout(staggerTimer); staggerTimer = null; }
+                const index = nextIndex++;
+                const base = KOITO_BASES[index];
+                const controller = new AbortController();
+                controllers.push(controller);
+                active++;
+                const timeoutId = setTimeout(() => controller.abort(), KOITO_TIMEOUT_MS);
+
+                const failAttempt = (err) => {
+                    active--;
+                    clearTimeout(timeoutId);
+                    if (done) return;
+                    const reason = (err && err.name === 'AbortError') ? 'таймаут' : ((err && err.message) || 'ошибка');
+                    debugLog(`${label}: ${base} не ответил (${reason})`);
+                    lastError = err;
+                    if (nextIndex < KOITO_BASES.length) {
+                        startNext();
+                    } else if (active === 0) {
+                        done = true;
+                        reject(lastError || new Error('Все инстансы Koito недоступны'));
+                    }
+                };
+
+                fetch(base + path, {
+                    signal: controller.signal,
+                    headers: { Accept: 'application/json' }
+                })
+                    .then(response => {
+                        if (!response.ok) throw new Error(`HTTP ${response.status}`);
+                        return response.json();
+                    })
+                    .then(data => {
+                        if (validate && !validate(data)) throw new Error('некорректный ответ');
+                        if (done) return;
+                        done = true;
+                        active--;
+                        clearTimeout(timeoutId);
+                        if (staggerTimer) { clearTimeout(staggerTimer); staggerTimer = null; }
+                        controllers.forEach(c => { if (c !== controller) c.abort(); });
+                        if (index > 0) debugLog(`${label}: используем резервный инстанс ${base}`);
+                        resolve({ base, data });
+                    })
+                    .catch(failAttempt);
+
+                // если инстанс думает дольше stagger — пробуем следующий параллельно
+                if (nextIndex < KOITO_BASES.length) {
+                    staggerTimer = setTimeout(() => { staggerTimer = null; startNext(); }, KOITO_STAGGER_MS);
+                }
+            };
+
+            startNext();
+        });
     }
 
     function resolveKoitoUrl(path, base) {
