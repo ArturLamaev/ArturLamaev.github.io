@@ -722,7 +722,7 @@
         <a href="https://www.tiktok.com/@a9fm.official" class="social-card"><svg class="icon"><use href="#i-tiktok"></use></svg> TikTok</a>
         <a href="https://github.com/ArturLamaev" class="social-card"><svg class="icon"><use href="#i-github"></use></svg> GitHub</a>
         <a href="https://www.youtube.com/channel/UCl5P2stynkIvV8bsUdaRB6A" class="social-card"><svg class="icon"><use href="#i-youtube"></use></svg> YouTube</a>
-        <a href="https://selfhost-server.tailb2d7b7.ts.net:10000/" target="_blank" rel="noopener" class="social-card" id="koitoLink"><svg class="icon"><use href="#i-headphones"></use></svg> Koito</a>
+        <a href="https://scrobble.a9fm.lol/" target="_blank" rel="noopener" class="social-card" id="koitoLink"><svg class="icon"><use href="#i-headphones"></use></svg> Koito</a>
         <a href="https://anixart-app.com/profile/1876789" class="social-card"><svg class="icon"><use href="#i-film"></use></svg> Anixart</a>
         <a href="https://steamcommunity.com/id/a9fm/" class="social-card"><svg class="icon"><use href="#i-steam"></use></svg> Steam</a>
     </div>
@@ -906,7 +906,7 @@
         'https://scrobble.a9fm.best'
     ];
     const KOITO_TIMEOUT_MS = 6000;
-    let activeKoitoBase = null;
+    const KOITO_PUBLIC_URL = 'https://scrobble.a9fm.lol';
 
     let isPlayingFake = false;
     let vizFrame = null;
@@ -928,7 +928,6 @@
     const lastUpdatedSpan = document.getElementById('lastUpdated');
     const lastPlayDateSpan = document.getElementById('lastPlayDate');
     const trackContentWrapper = document.getElementById('trackContentWrapper');
-    const koitoLink = document.getElementById('koitoLink');
 
     function iconMarkup(name) {
         return `<svg class="icon" aria-hidden="true"><use href="#i-${name}"></use></svg>`;
@@ -969,8 +968,6 @@
             try {
                 const data = await fetchJSON(base + path);
                 if (validate && !validate(data)) throw new Error('некорректный ответ');
-                activeKoitoBase = base;
-                if (koitoLink) koitoLink.href = base + '/';
                 if (i > 0) debugLog(`${label}: используем резервный инстанс ${base}`);
                 return { base, data };
             } catch (err) {
@@ -1137,7 +1134,7 @@
         }
     }
     function refreshTrackForce() { getCurrentTrack(); }
-    function openKoitoProfile() { window.open((activeKoitoBase || KOITO_BASES[0]) + '/', '_blank', 'noopener'); }
+    function openKoitoProfile() { window.open(KOITO_PUBLIC_URL + '/', '_blank', 'noopener'); }
 
     async function fetchPlayingNow() {
         const { base, data } = await fetchKoito(
