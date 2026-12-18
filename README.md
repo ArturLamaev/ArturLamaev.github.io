@@ -1,2 +1,2 @@
-# Сурсы сайта a9fm.best
+# Сурсы сайта a9fm.lol
 # test update
