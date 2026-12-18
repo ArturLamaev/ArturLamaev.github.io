@@ -1,26 +1,119 @@
-<html>
-        
-<meta http-equiv="refresh" content="1;https://a9fm.best/">
-        
+<!DOCTYPE html>
+<html lang="ru">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>404</title>
-<link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css">
-<script src="https://cdn.jsdelivr.net/npm/typed.js@2.0.11"></script>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>404 | A9FM</title>
+    <meta name="robots" content="noindex">
+    <link rel="shortcut icon" href="/assets/favico/ico.png" type="image/png">
+    <meta http-equiv="refresh" content="4;url=/">
+    <style>
+        @font-face {
+            font-family: 'Inter';
+            font-style: normal;
+            font-weight: 400;
+            font-display: swap;
+            src: url('/assets/fonts/inter/inter-regular.woff2') format('woff2');
+        }
+        @font-face {
+            font-family: 'Inter';
+            font-style: normal;
+            font-weight: 700;
+            font-display: swap;
+            src: url('/assets/fonts/inter/inter-bold.woff2') format('woff2');
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 1rem;
+            background: #0B0D15;
+            background-image: radial-gradient(circle at 50% 30%, rgba(255, 105, 180, 0.10) 0%, rgba(11, 13, 21, 1) 70%);
+            color: #E2E4F0;
+            font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+            text-align: center;
+            padding: 1rem;
+        }
+
+        .title {
+            font-size: clamp(2.5rem, 10vw, 5rem);
+            font-weight: 700;
+            letter-spacing: -0.02em;
+            min-height: 1.2em;
+            background: linear-gradient(135deg, #FFFFFF, #FF69B4);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+
+        .title::after {
+            content: '';
+            display: inline-block;
+            width: 3px;
+            height: 0.9em;
+            margin-left: 4px;
+            vertical-align: -0.08em;
+            background: #FF69B4;
+            animation: blink 1s step-end infinite;
+        }
+
+        @keyframes blink { 50% { opacity: 0; } }
+
+        .hint {
+            font-size: 0.9rem;
+            color: #7A7D9E;
+        }
+
+        .hint a {
+            color: #FFB6C1;
+            text-decoration: none;
+        }
+
+        .hint a:hover { color: #FFFFFF; }
+    </style>
 </head>
-<body style="background: #000000; color:white;">
-<h3 style="margin-top: 46vh; text-align: center;"><span id="animated"></span></h3>
-</body>
-<script>
-        new Typed('#animated', {
-            strings: ['404','Вжух!'],
-            typeSpeed: 10,
-            backSpeed: 0,
-            cursorChar: '❚',
-            smartBackspace: true,
-            fadeOut: true,
-            loop: true
-        });
+<body>
+    <h1 class="title"><span id="animated"></span></h1>
+    <p class="hint">Перенаправление на главную… <a href="/">a9fm.best</a></p>
+
+    <script>
+        (function () {
+            var el = document.getElementById('animated');
+            var strings = ['404', 'Вжух!'];
+            var TYPE_MS = 90, DELETE_MS = 45, HOLD_MS = 1200, GAP_MS = 400;
+            var index = 0, chars = 0, deleting = false;
+
+            function tick() {
+                var full = strings[index];
+                if (!deleting) {
+                    chars++;
+                    el.textContent = full.slice(0, chars);
+                    if (chars === full.length) {
+                        deleting = true;
+                        setTimeout(tick, HOLD_MS);
+                    } else {
+                        setTimeout(tick, TYPE_MS);
+                    }
+                } else {
+                    chars--;
+                    el.textContent = full.slice(0, chars);
+                    if (chars === 0) {
+                        deleting = false;
+                        index = (index + 1) % strings.length;
+                        setTimeout(tick, GAP_MS);
+                    } else {
+                        setTimeout(tick, DELETE_MS);
+                    }
+                }
+            }
+
+            setTimeout(tick, 250);
+        })();
     </script>
+</body>
 </html>

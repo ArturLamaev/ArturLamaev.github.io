@@ -9,10 +9,43 @@
     <meta name="author" content="A9FM">
     <link rel="shortcut icon" href="assets/favico/ico.png" type="image/png">
 
-    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,600;14..32,700;14..32,800&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-
     <style>
+        @font-face {
+            font-family: 'Inter';
+            font-style: normal;
+            font-weight: 400;
+            font-display: swap;
+            src: url('assets/fonts/inter/inter-regular.woff2') format('woff2');
+        }
+        @font-face {
+            font-family: 'Inter';
+            font-style: normal;
+            font-weight: 500;
+            font-display: swap;
+            src: url('assets/fonts/inter/inter-medium.woff2') format('woff2');
+        }
+        @font-face {
+            font-family: 'Inter';
+            font-style: normal;
+            font-weight: 600;
+            font-display: swap;
+            src: url('assets/fonts/inter/inter-semibold.woff2') format('woff2');
+        }
+        @font-face {
+            font-family: 'Inter';
+            font-style: normal;
+            font-weight: 700;
+            font-display: swap;
+            src: url('assets/fonts/inter/inter-bold.woff2') format('woff2');
+        }
+        @font-face {
+            font-family: 'Inter';
+            font-style: normal;
+            font-weight: 800;
+            font-display: swap;
+            src: url('assets/fonts/inter/inter-extrabold.woff2') format('woff2');
+        }
+
         * {
             margin: 0;
             padding: 0;
@@ -147,11 +180,18 @@
             overflow: hidden;
             animation: cardAppear 0.4s cubic-bezier(0.2, 0.9, 0.4, 1.1) backwards;
         }
-        .social-card i {
-            font-size: 1.4rem;
-            width: 28px;
-            text-align: center;
+        .icon {
+            width: 1.1em;
+            height: 1.1em;
+            flex: 0 0 auto;
+            display: inline-block;
+            vertical-align: -0.15em;
             transition: transform 0.2s ease;
+        }
+        .social-card .icon {
+            width: 24px;
+            height: 24px;
+            flex: 0 0 24px;
             z-index: 1;
         }
         .social-card:hover {
@@ -161,24 +201,17 @@
             box-shadow: 0 8px 20px rgba(255, 105, 180, 0.3);
             color: white;
         }
-        .social-card:hover i { transform: scale(1.1); }
+        .social-card:hover .icon { transform: scale(1.1); }
         .social-card:active { transform: scale(0.97); transition: 0.05s; }
-        .lb-icon {
-            width: 28px;
-            height: 28px;
-            flex: 0 0 28px;
-            display: inline-block;
-            vertical-align: middle;
-            transition: transform 0.2s ease;
-        }
-        .social-card:hover .lb-icon { transform: scale(1.1); }
-        .widget-title .lb-icon {
+        .widget-title .icon {
             width: 1.15rem;
             height: 1.15rem;
-            flex: 0 0 auto;
             color: #FF69B4;
         }
-        .ctrl-btn .lb-icon { width: 20px; height: 20px; flex: 0 0 20px; }
+        .ctrl-btn .icon { width: 20px; height: 20px; }
+        .project-icon .icon { width: 20px; height: 20px; }
+        .track-cover .icon { width: 26px; height: 26px; }
+        .copy-btn .icon { width: 1em; height: 1em; vertical-align: -0.1em; }
         .ripple {
             position: absolute;
             border-radius: 50%;
@@ -550,11 +583,119 @@
 <body>
 
 <svg width="0" height="0" style="position: absolute;" aria-hidden="true" focusable="false">
-    <symbol id="lb-icon" viewBox="0 0 24 24">
-        <path d="M4.2 15.5v-3.1a7.8 7.8 0 0 1 15.6 0v3.1" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/>
-        <rect x="2.1" y="13.6" width="4.6" height="7.2" rx="2.3" fill="currentColor"/>
-        <rect x="17.3" y="13.6" width="4.6" height="7.2" rx="2.3" fill="currentColor"/>
-    </symbol>
+    <defs>
+        <symbol id="i-telegram" viewBox="0 0 24 24">
+            <path fill="currentColor" d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"/>
+        </symbol>
+        <symbol id="i-vk" viewBox="0 0 24 24">
+            <path fill="currentColor" d="m9.489.004.729-.003h3.564l.73.003.914.01.433.007.418.011.403.014.388.016.374.021.36.025.345.03.333.033c1.74.196 2.933.616 3.833 1.516.9.9 1.32 2.092 1.516 3.833l.034.333.029.346.025.36.02.373.025.588.012.41.013.644.009.915.004.98-.001 3.313-.003.73-.01.914-.007.433-.011.418-.014.403-.016.388-.021.374-.025.36-.03.345-.033.333c-.196 1.74-.616 2.933-1.516 3.833-.9.9-2.092 1.32-3.833 1.516l-.333.034-.346.029-.36.025-.373.02-.588.025-.41.012-.644.013-.915.009-.98.004-3.313-.001-.73-.003-.914-.01-.433-.007-.418-.011-.403-.014-.388-.016-.374-.021-.36-.025-.345-.03-.333-.033c-1.74-.196-2.933-.616-3.833-1.516-.9-.9-1.32-2.092-1.516-3.833l-.034-.333-.029-.346-.025-.36-.02-.373-.025-.588-.012-.41-.013-.644-.009-.915-.004-.98.001-3.313.003-.73.01-.914.007-.433.011-.418.014-.403.016-.388.021-.374.025-.36.03-.345.033-.333c.196-1.74.616-2.933 1.516-3.833.9-.9 2.092-1.32 3.833-1.516l.333-.034.346-.029.36-.025.373-.02.588-.025.41-.012.644-.013.915-.009ZM6.79 7.3H4.05c.13 6.24 3.25 9.99 8.72 9.99h.31v-3.57c2.01.2 3.53 1.67 4.14 3.57h2.84c-.78-2.84-2.83-4.41-4.11-5.01 1.28-.74 3.08-2.54 3.51-4.98h-2.58c-.56 1.98-2.22 3.78-3.8 3.95V7.3H10.5v6.92c-1.6-.4-3.62-2.34-3.71-6.92Z"/>
+        </symbol>
+        <symbol id="i-discord" viewBox="0 0 24 24">
+            <path fill="currentColor" d="M20.317 4.3698a19.7913 19.7913 0 00-4.8851-1.5152.0741.0741 0 00-.0785.0371c-.211.3753-.4447.8648-.6083 1.2495-1.8447-.2762-3.68-.2762-5.4868 0-.1636-.3933-.4058-.8742-.6177-1.2495a.077.077 0 00-.0785-.037 19.7363 19.7363 0 00-4.8852 1.515.0699.0699 0 00-.0321.0277C.5334 9.0458-.319 13.5799.0992 18.0578a.0824.0824 0 00.0312.0561c2.0528 1.5076 4.0413 2.4228 5.9929 3.0294a.0777.0777 0 00.0842-.0276c.4616-.6304.8731-1.2952 1.226-1.9942a.076.076 0 00-.0416-.1057c-.6528-.2476-1.2743-.5495-1.8722-.8923a.077.077 0 01-.0076-.1277c.1258-.0943.2517-.1923.3718-.2914a.0743.0743 0 01.0776-.0105c3.9278 1.7933 8.18 1.7933 12.0614 0a.0739.0739 0 01.0785.0095c.1202.099.246.1981.3728.2924a.077.077 0 01-.0066.1276 12.2986 12.2986 0 01-1.873.8914.0766.0766 0 00-.0407.1067c.3604.698.7719 1.3628 1.225 1.9932a.076.076 0 00.0842.0286c1.961-.6067 3.9495-1.5219 6.0023-3.0294a.077.077 0 00.0313-.0552c.5004-5.177-.8382-9.6739-3.5485-13.6604a.061.061 0 00-.0312-.0286zM8.02 15.3312c-1.1825 0-2.1569-1.0857-2.1569-2.419 0-1.3332.9555-2.4189 2.157-2.4189 1.2108 0 2.1757 1.0952 2.1568 2.419 0 1.3332-.9555 2.4189-2.1569 2.4189zm7.9748 0c-1.1825 0-2.1569-1.0857-2.1569-2.419 0-1.3332.9554-2.4189 2.1569-2.4189 1.2108 0 2.1757 1.0952 2.1568 2.419 0 1.3332-.946 2.4189-2.1568 2.4189Z"/>
+        </symbol>
+        <symbol id="i-tiktok" viewBox="0 0 24 24">
+            <path fill="currentColor" d="M12.525.02c1.31-.02 2.61-.01 3.91-.02.08 1.53.63 3.09 1.75 4.17 1.12 1.11 2.7 1.62 4.24 1.79v4.03c-1.44-.05-2.89-.35-4.2-.97-.57-.26-1.1-.59-1.62-.93-.01 2.92.01 5.84-.02 8.75-.08 1.4-.54 2.79-1.35 3.94-1.31 1.92-3.58 3.17-5.91 3.21-1.43.08-2.86-.31-4.08-1.03-2.02-1.19-3.44-3.37-3.65-5.71-.02-.5-.03-1-.01-1.49.18-1.9 1.12-3.72 2.58-4.96 1.66-1.44 3.98-2.13 6.15-1.72.02 1.48-.04 2.96-.04 4.44-.99-.32-2.15-.23-3.02.37-.63.41-1.11 1.04-1.36 1.75-.21.51-.15 1.07-.14 1.61.24 1.64 1.82 3.02 3.5 2.87 1.12-.01 2.19-.66 2.77-1.61.19-.33.4-.67.41-1.06.1-1.79.06-3.57.07-5.36.01-4.03-.01-8.05.02-12.07z"/>
+        </symbol>
+        <symbol id="i-github" viewBox="0 0 24 24">
+            <path fill="currentColor" d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/>
+        </symbol>
+        <symbol id="i-youtube" viewBox="0 0 24 24">
+            <path fill="currentColor" d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/>
+        </symbol>
+        <symbol id="i-steam" viewBox="0 0 24 24">
+            <path fill="currentColor" d="M11.979 0C5.678 0 .511 4.86.022 11.037l6.432 2.658c.545-.371 1.203-.59 1.912-.59.063 0 .125.004.188.006l2.861-4.142V8.91c0-2.495 2.028-4.524 4.524-4.524 2.494 0 4.524 2.031 4.524 4.527s-2.03 4.525-4.524 4.525h-.105l-4.076 2.911c0 .052.004.105.004.159 0 1.875-1.515 3.396-3.39 3.396-1.635 0-3.016-1.173-3.331-2.727L.436 15.27C1.862 20.307 6.486 24 11.979 24c6.627 0 11.999-5.373 11.999-12S18.605 0 11.979 0zM7.54 18.21l-1.473-.61c.262.543.714.999 1.314 1.25 1.297.539 2.793-.076 3.332-1.375.263-.63.264-1.319.005-1.949s-.75-1.121-1.377-1.383c-.624-.26-1.29-.249-1.878-.03l1.523.63c.956.4 1.409 1.5 1.009 2.455-.397.957-1.497 1.41-2.454 1.012H7.54zm11.415-9.303c0-1.662-1.353-3.015-3.015-3.015-1.665 0-3.015 1.353-3.015 3.015 0 1.665 1.35 3.015 3.015 3.015 1.663 0 3.015-1.35 3.015-3.015zm-5.273-.005c0-1.252 1.013-2.266 2.265-2.266 1.249 0 2.266 1.014 2.266 2.266 0 1.251-1.017 2.265-2.266 2.265-1.253 0-2.265-1.014-2.265-2.265z"/>
+        </symbol>
+        <symbol id="i-git" viewBox="0 0 24 24">
+            <path fill="currentColor" d="M13.09 23.549a1.54 1.54 0 0 1-2.18 0L.451 13.089a1.54 1.54 0 0 1 0-2.179l7.191-7.19 2.733 2.733a1.85 1.85 0 0 0 .964 2.326v6.66a1.849 1.849 0 1 0 1.54 0V8.957l2.508 2.508a1.85 1.85 0 1 0 1.09-1.09l-2.634-2.634a1.85 1.85 0 0 0-2.378-2.377L8.73 2.63 10.91.451a1.54 1.54 0 0 1 2.179 0l10.459 10.46a1.54 1.54 0 0 1 0 2.179z"/>
+        </symbol>
+        <symbol id="i-film" viewBox="0 0 24 24">
+            <g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <rect width="18" height="18" x="3" y="3" rx="2"/><path d="M7 3v18"/><path d="M3 7.5h4"/><path d="M3 12h18"/><path d="M3 16.5h4"/><path d="M17 3v18"/><path d="M17 7.5h4"/><path d="M17 16.5h4"/>
+            </g>
+        </symbol>
+        <symbol id="i-play" viewBox="0 0 24 24">
+            <path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M5 5a2 2 0 0 1 3.008-1.728l11.997 6.998a2 2 0 0 1 .003 3.458l-12 7A2 2 0 0 1 5 19z"/>
+        </symbol>
+        <symbol id="i-pause" viewBox="0 0 24 24">
+            <g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="14" y="3" width="5" height="18" rx="1"/><rect x="5" y="3" width="5" height="18" rx="1"/>
+            </g>
+        </symbol>
+        <symbol id="i-refresh" viewBox="0 0 24 24">
+            <g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8"/><path d="M21 3v5h-5"/><path d="M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16"/><path d="M8 16H3v5"/>
+            </g>
+        </symbol>
+        <symbol id="i-music" viewBox="0 0 24 24">
+            <g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M21 16V3a1 1 0 0 0-1.28-.96l-10 2.917a1 1 0 0 0-.72.96V19"/><circle cx="18" cy="16" r="3"/><circle cx="6" cy="19" r="3"/>
+            </g>
+        </symbol>
+        <symbol id="i-headphones" viewBox="0 0 24 24">
+            <path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M3 14h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-7a9 9 0 0 1 18 0v7a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3"/>
+        </symbol>
+        <symbol id="i-warning" viewBox="0 0 24 24">
+            <g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3"/><path d="M12 9v4"/><path d="M12 17h.01"/>
+            </g>
+        </symbol>
+        <symbol id="i-bug" viewBox="0 0 24 24">
+            <g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 20v-9"/><path d="M14 7a4 4 0 0 1 4 4v3a6 6 0 0 1-12 0v-3a4 4 0 0 1 4-4z"/><path d="M14.12 3.88 16 2"/><path d="M21 21a4 4 0 0 0-3.81-4"/><path d="M21 5a4 4 0 0 1-3.55 3.97"/><path d="M22 13h-4"/><path d="M3 21a4 4 0 0 1 3.81-4"/><path d="M3 5a4 4 0 0 0 3.55 3.97"/><path d="M6 13H2"/><path d="m8 2 1.88 1.88"/><path d="M9 7.13V6a3 3 0 1 1 6 0v1.13"/>
+            </g>
+        </symbol>
+        <symbol id="i-user" viewBox="0 0 24 24">
+            <g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="12" cy="8" r="5"/><path d="M20 21a8 8 0 0 0-16 0"/>
+            </g>
+        </symbol>
+        <symbol id="i-folder" viewBox="0 0 24 24">
+            <path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="m6 14 1.5-2.9A2 2 0 0 1 9.24 10H20a2 2 0 0 1 1.94 2.5l-1.54 6a2 2 0 0 1-1.95 1.5H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h3.9a2 2 0 0 1 1.69.9l.81 1.2a2 2 0 0 0 1.67.9H18a2 2 0 0 1 2 2v2"/>
+        </symbol>
+        <symbol id="i-gamepad" viewBox="0 0 24 24">
+            <g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <line x1="6" x2="10" y1="11" y2="11"/><line x1="8" x2="8" y1="9" y2="13"/><line x1="15" x2="15.01" y1="12" y2="12"/><line x1="18" x2="18.01" y1="10" y2="10"/><path d="M17.32 5H6.68a4 4 0 0 0-3.978 3.59l-.017.152C2.604 9.416 2 14.456 2 16a3 3 0 0 0 3 3c1 0 1.5-.5 2-1l1.414-1.414A2 2 0 0 1 9.828 16h4.344a2 2 0 0 1 1.414.586L17 18c.5.5 1 1 2 1a3 3 0 0 0 3-3c0-1.545-.604-6.584-.685-7.258q-.01-.075-.017-.151A4 4 0 0 0 17.32 5"/>
+            </g>
+        </symbol>
+        <symbol id="i-arrow-right" viewBox="0 0 24 24">
+            <g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M5 12h14"/><path d="m12 5 7 7-7 7"/>
+            </g>
+        </symbol>
+        <symbol id="i-heart" viewBox="0 0 24 24">
+            <path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M2 9.5a5.5 5.5 0 0 1 9.591-3.676.56.56 0 0 0 .818 0A5.49 5.49 0 0 1 22 9.5c0 2.29-1.5 4-3 5.5l-5.492 5.313a2 2 0 0 1-3 .019L5 15c-1.5-1.5-3-3.2-3-5.5"/>
+        </symbol>
+        <symbol id="i-coins" viewBox="0 0 24 24">
+            <g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M13.744 17.736a6 6 0 1 1-7.48-7.48"/><path d="M15 6h1v4"/><path d="m6.134 14.768.866-.5 2 3.464"/><circle cx="16" cy="8" r="6"/>
+            </g>
+        </symbol>
+        <symbol id="i-rocket" viewBox="0 0 24 24">
+            <g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 15v5s3.03-.55 4-2c1.08-1.62 0-5 0-5"/><path d="M4.5 16.5c-1.5 1.26-2 5-2 5s3.74-.5 5-2c.71-.84.7-2.13-.09-2.91a2.18 2.18 0 0 0-2.91-.09"/><path d="M9 12a22 22 0 0 1 2-3.95A12.88 12.88 0 0 1 22 2c0 2.72-.78 7.5-6 11a22.4 22.4 0 0 1-4 2z"/><path d="M9 12H4s.55-3.03 2-4c1.62-1.08 5 .05 5 .05"/>
+            </g>
+        </symbol>
+        <symbol id="i-copy" viewBox="0 0 24 24">
+            <g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/>
+            </g>
+        </symbol>
+        <symbol id="i-external" viewBox="0 0 24 24">
+            <g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M15 3h6v6"/><path d="M10 14 21 3"/><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/>
+            </g>
+        </symbol>
+        <symbol id="i-shield" viewBox="0 0 24 24">
+            <g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/><path d="m9 12 2 2 4-4"/>
+            </g>
+        </symbol>
+        <symbol id="i-cpu" viewBox="0 0 24 24">
+            <g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 20v2"/><path d="M12 2v2"/><path d="M17 20v2"/><path d="M17 2v2"/><path d="M2 12h2"/><path d="M2 17h2"/><path d="M2 7h2"/><path d="M20 12h2"/><path d="M20 17h2"/><path d="M20 7h2"/><path d="M7 20v2"/><path d="M7 2v2"/><rect x="4" y="4" width="16" height="16" rx="2"/><rect x="8" y="8" width="8" height="8" rx="1"/>
+            </g>
+        </symbol>
+    </defs>
 </svg>
 
 <div class="loader" id="loader">
@@ -575,26 +716,26 @@
     </header>
 
     <div class="links-grid">
-        <a href="tg://resolve?domain=a9_fm" class="social-card"><i class="fab fa-telegram"></i> Telegram</a>
-        <a href="https://openvk.org/a9fm" class="social-card"><i class="fab fa-vk"></i> oVK</a>
-        <a href="https://discord.com/users/513694176613892097" class="social-card"><i class="fab fa-discord"></i> Discord</a>
-        <a href="https://www.tiktok.com/@a9fm.official" class="social-card"><i class="fab fa-tiktok"></i> TikTok</a>
-        <a href="https://github.com/ArturLamaev" class="social-card"><i class="fab fa-github"></i> GitHub</a>
-        <a href="https://www.youtube.com/channel/UCl5P2stynkIvV8bsUdaRB6A" class="social-card"><i class="fab fa-youtube"></i> YouTube</a>
-        <a href="https://listenbrainz.org/user/a9fmTop/" class="social-card"><svg class="lb-icon"><use href="#lb-icon"></use></svg> ListenBrainz</a>
-        <a href="https://anixart-app.com/profile/1876789" class="social-card"><i class="fas fa-film"></i> Anixart</a>
-        <a href="https://steamcommunity.com/id/a9fm/" class="social-card"><i class="fab fa-steam"></i> Steam</a>
+        <a href="tg://resolve?domain=a9_fm" class="social-card"><svg class="icon"><use href="#i-telegram"></use></svg> Telegram</a>
+        <a href="https://openvk.org/a9fm" class="social-card"><svg class="icon"><use href="#i-vk"></use></svg> oVK</a>
+        <a href="https://discord.com/users/513694176613892097" class="social-card"><svg class="icon"><use href="#i-discord"></use></svg> Discord</a>
+        <a href="https://www.tiktok.com/@a9fm.official" class="social-card"><svg class="icon"><use href="#i-tiktok"></use></svg> TikTok</a>
+        <a href="https://github.com/ArturLamaev" class="social-card"><svg class="icon"><use href="#i-github"></use></svg> GitHub</a>
+        <a href="https://www.youtube.com/channel/UCl5P2stynkIvV8bsUdaRB6A" class="social-card"><svg class="icon"><use href="#i-youtube"></use></svg> YouTube</a>
+        <a href="https://selfhost-server.tailb2d7b7.ts.net:10000/" target="_blank" rel="noopener" class="social-card" id="koitoLink"><svg class="icon"><use href="#i-headphones"></use></svg> Koito</a>
+        <a href="https://anixart-app.com/profile/1876789" class="social-card"><svg class="icon"><use href="#i-film"></use></svg> Anixart</a>
+        <a href="https://steamcommunity.com/id/a9fm/" class="social-card"><svg class="icon"><use href="#i-steam"></use></svg> Steam</a>
     </div>
 
     <div class="music-widget" id="musicWidget">
         <div class="widget-header">
-            <div class="widget-title"><svg class="lb-icon"><use href="#lb-icon"></use></svg> Сейчас слушаю</div>
+            <div class="widget-title"><svg class="icon"><use href="#i-headphones"></use></svg> Сейчас слушаю</div>
             <div class="status-badge" id="playerStatus">Синхронизация...</div>
         </div>
         <div id="trackContainer" style="position: relative; min-height: 130px;">
             <div class="track-content-wrapper" id="trackContentWrapper">
                 <div class="track-row" id="trackContent" style="display: none;">
-                    <div class="track-cover" id="albumCover"><i class="fas fa-music"></i></div>
+                    <div class="track-cover" id="albumCover"><svg class="icon"><use href="#i-music"></use></svg></div>
                     <div class="track-info">
                         <div class="track-name" id="trackName">—</div>
                         <div class="track-artist" id="artistName">—</div>
@@ -602,9 +743,9 @@
                         <div class="last-play-date" id="lastPlayDate"></div>
                     </div>
                     <div class="track-controls">
-                        <div class="ctrl-btn" onclick="openListenBrainzProfile()" title="Профиль ListenBrainz"><svg class="lb-icon"><use href="#lb-icon"></use></svg></div>
-                        <div class="ctrl-btn" onclick="playPauseSimulate()"><i class="fas fa-play" id="playPauseIcon"></i></div>
-                        <div class="ctrl-btn" onclick="refreshTrackForce()"><i class="fas fa-sync-alt"></i></div>
+                        <div class="ctrl-btn" onclick="openKoitoProfile()" title="Открыть Koito"><svg class="icon"><use href="#i-external"></use></svg></div>
+                        <div class="ctrl-btn" onclick="playPauseSimulate()"><svg class="icon" id="playPauseIcon"><use href="#i-play"></use></svg></div>
+                        <div class="ctrl-btn" onclick="refreshTrackForce()"><svg class="icon"><use href="#i-refresh"></use></svg></div>
                     </div>
                 </div>
                 <div id="noTrackMsg" style="text-align:center; padding: 1rem;">Загрузка...</div>
@@ -612,86 +753,86 @@
         </div>
         <div class="visualizer" id="visualizer"></div>
         <div class="debug-area">
-            <button class="debug-btn" onclick="toggleDebugLog()"><i class="fas fa-bug"></i> Отладка</button>
+            <button class="debug-btn" onclick="toggleDebugLog()"><svg class="icon"><use href="#i-bug"></use></svg> Отладка</button>
             <div id="debugPanel" class="debug-panel"></div>
             <div class="last-updated" id="lastUpdated" style="font-size:0.65rem; margin-top:8px;"></div>
         </div>
     </div>
 
     <div class="info-card">
-        <h3><i class="fas fa-user-astronaut"></i> Обо мне</h3>
+        <h3><svg class="icon"><use href="#i-user"></use></svg> Обо мне</h3>
         <p>Школьник, Скрипт-Кидди, Вайбкодер, Диононер. Пишите в директ</p>
         <p class="now-line"><span class="now-dot"></span>Сейчас: страдаю хуйней.</p>
     </div>
 
     <div class="info-card">
-        <h3><i class="fas fa-folder-open"></i> Мои проекты</h3>
+        <h3><svg class="icon"><use href="#i-folder"></use></svg> Мои проекты</h3>
         <div class="projects-grid">
             <a class="project-item" href="https://github.com/FoxUserbot/FoxUserbot">
-                <span class="project-icon"><i class="fab fa-github"></i></span>
+                <span class="project-icon"><svg class="icon"><use href="#i-github"></use></svg></span>
                 <span class="project-body">
                     <span class="project-name">FoxUserbot</span>
                     <span class="project-desc">Telegram-юзербот на Kurigram/Pyrogram. Простая установка.</span>
                 </span>
             </a>
             <a class="project-item" href="https://github.com/a9fm/MSWT">
-                <span class="project-icon"><i class="fab fa-github"></i></span>
+                <span class="project-icon"><svg class="icon"><use href="#i-github"></use></svg></span>
                 <span class="project-body">
                     <span class="project-name">MSWT</span>
                     <span class="project-desc">Управление сервером из Telegram: команды и мониторинг.</span>
                 </span>
             </a>
             <a class="project-item" href="./roblox_offline/index.html">
-                <span class="project-icon"><i class="fas fa-gamepad"></i></span>
+                <span class="project-icon"><svg class="icon"><use href="#i-gamepad"></use></svg></span>
                 <span class="project-body">
                     <span class="project-name">Roblox Offline</span>
                     <span class="project-desc">Антискам-база: санкционный список, правила, апелляции и сетка чатов.</span>
                 </span>
             </a>
             <a class="project-item" href="https://github.com/arturlamaev/wdtt-server">
-                <span class="project-icon"><i class="fab fa-github"></i></span>
+                <span class="project-icon"><svg class="icon"><use href="#i-github"></use></svg></span>
                 <span class="project-body">
                     <span class="project-name">WDTT-SERVER</span>
                     <span class="project-desc">Форк VPN-панели qWDTT: лимиты 10 → 10 000 ключей и устройств, установщик с nginx и сертификатами.</span>
                 </span>
             </a>
             <a class="project-item" href="https://git.a9fm.best/">
-                <span class="project-icon"><i class="fab fa-git-alt"></i></span>
+                <span class="project-icon"><svg class="icon"><use href="#i-git"></use></svg></span>
                 <span class="project-body">
                     <span class="project-name">Forgejo</span>
                     <span class="project-desc">Свой Git-сервер на git.a9fm.best: репозитории и HTTPS.</span>
                 </span>
             </a>
         </div>
-        <div class="projects-more"><a href="https://git.a9fm.best/a9fm">Все репозитории <i class="fas fa-arrow-right"></i></a></div>
+        <div class="projects-more"><a href="https://git.a9fm.best/a9fm">Все репозитории <svg class="icon"><use href="#i-arrow-right"></use></svg></a></div>
     </div>
 
     <div class="donation-card">
-        <h3><i class="fas fa-heart" style="color:#FF69B4;"></i> Поддержать донатом</h3>
+        <h3><svg class="icon" style="color:#FF69B4;"><use href="#i-heart"></use></svg> Поддержать донатом</h3>
         <br>
         <div class="donation-item">
-            <div class="donation-label"><i class="fas fa-coins"></i> TON</div>
+            <div class="donation-label"><svg class="icon"><use href="#i-coins"></use></svg> TON</div>
             <div class="address-container">
                 <code class="address-code" id="tonAddress">UQCVK8k5aPaMoIgLiFXGB3l8lJUAPMWqkL4J4DSSs3fuywGq</code>
-                <button class="copy-btn" data-copy="tonAddress"><i class="fas fa-copy"></i> Копировать</button>
+                <button class="copy-btn" data-copy="tonAddress"><svg class="icon"><use href="#i-copy"></use></svg> Копировать</button>
             </div>
         </div>
         <div class="donation-item">
-            <div class="donation-label"><i class="fas fa-rocket" style="color:#FF69B4;"></i> XRocket</div>
+            <div class="donation-label"><svg class="icon" style="color:#FF69B4;"><use href="#i-rocket"></use></svg> XRocket</div>
             <div class="address-container">
                 <button class="copy-btn" onclick="window.open('https://telegram.me/xrocket?start=inv_oRD776nuy72mQPC', '_blank');" style="width:100%; justify-content:center;">
-                    <i class="fas fa-external-link-alt"></i> Перейти в XRocket
+                    <svg class="icon"><use href="#i-external"></use></svg> Перейти в XRocket
                 </button>
             </div>
         </div>
         <div style="font-size: 0.75rem; color: #6C6F8C; text-align: center; margin-top: 0.5rem;">
-            <i class="fas fa-shield-alt"></i> Любая сумма важна ❤️
+            <svg class="icon"><use href="#i-shield"></use></svg> Любая сумма важна ❤️
         </div>
     </div>
 
     <div class="info-card" style="border: 2px solid rgba(255, 105, 180, 0.15); background: rgba(12, 10, 18, 0.7);">
         <h3 style="display: flex; align-items: center; gap: 10px;">
-            <i class="fas fa-microchip" style="color: #FF69B4;"></i>
+            <svg class="icon" style="color: #FF69B4;"><use href="#i-cpu"></use></svg>
             <span style="color: #A0A3C0; font-weight: 400; font-size: 0.85rem;">in memoriam</span>
         </h3>
         <div style="display: flex; align-items: center; gap: 1.2rem; flex-wrap: wrap; margin-top: 0.2rem;">
@@ -759,11 +900,13 @@
         });
     });
 
-    // --- ListenBrainz ---
-    const LB_API = 'https://api.listenbrainz.org/1';
-    const LB_USER = 'a9fmTop';
-    const LB_PROFILE_URL = 'https://listenbrainz.org/user/a9fmTop/';
-    const TIMEOUT_MS = 12000;
+    // --- Koito (self-hosted scrobbler) ---
+    const KOITO_BASES = [
+        'https://selfhost-server.tailb2d7b7.ts.net:10000',
+        'https://scrobble.a9fm.best'
+    ];
+    const KOITO_TIMEOUT_MS = 6000;
+    let activeKoitoBase = null;
 
     let isPlayingFake = false;
     let vizFrame = null;
@@ -771,7 +914,6 @@
     let previousTrackData = null;
     let isFirstLoad = true;
     let lastTrackName = '', lastArtistName = '', lastWasNowPlaying = false, lastListenedAt = null;
-    const releaseNameCache = new Map();
 
     const trackContent = document.getElementById('trackContent');
     const noTrackMsg = document.getElementById('noTrackMsg');
@@ -786,9 +928,14 @@
     const lastUpdatedSpan = document.getElementById('lastUpdated');
     const lastPlayDateSpan = document.getElementById('lastPlayDate');
     const trackContentWrapper = document.getElementById('trackContentWrapper');
+    const koitoLink = document.getElementById('koitoLink');
+
+    function iconMarkup(name) {
+        return `<svg class="icon" aria-hidden="true"><use href="#i-${name}"></use></svg>`;
+    }
 
     function debugLog(msg) {
-        console.log('[ListenBrainz]', msg);
+        console.log('[Koito]', msg);
         if (debugPanel) {
             const time = new Date().toLocaleTimeString();
             debugPanel.innerHTML += `<div>[${time}] ${msg}</div>`;
@@ -798,12 +945,15 @@
     function toggleDebugLog() { debugPanel.classList.toggle('show-debug'); }
     function updateTime() { lastUpdatedSpan.innerText = `Обновлено: ${new Date().toLocaleTimeString()}`; }
 
-    // --- работа с данными ListenBrainz ---
-    async function fetchJSON(url) {
+    // --- работа с данными Koito ---
+    async function fetchJSON(url, timeoutMs = KOITO_TIMEOUT_MS) {
         const controller = new AbortController();
-        const timeoutId = setTimeout(() => controller.abort(), TIMEOUT_MS);
+        const timeoutId = setTimeout(() => controller.abort(), timeoutMs);
         try {
-            const response = await fetch(url, { signal: controller.signal });
+            const response = await fetch(url, {
+                signal: controller.signal,
+                headers: { Accept: 'application/json' }
+            });
             if (!response.ok) throw new Error(`HTTP ${response.status}`);
             return await response.json();
         } finally {
@@ -811,32 +961,45 @@
         }
     }
 
-    function buildCoverUrl(mapping) {
-        const caaId = mapping.caa_id;
-        const caaRelease = mapping.caa_release_mbid;
-        if (caaId && caaRelease) {
-            return `https://archive.org/download/mbid-${caaRelease}/mbid-${caaRelease}-${caaId}_thumb250.jpg`;
+    // Перебираем инстансы по приоритету: сначала основной, при ошибке — резервный
+    async function fetchKoito(path, label, validate) {
+        let lastError = null;
+        for (let i = 0; i < KOITO_BASES.length; i++) {
+            const base = KOITO_BASES[i];
+            try {
+                const data = await fetchJSON(base + path);
+                if (validate && !validate(data)) throw new Error('некорректный ответ');
+                activeKoitoBase = base;
+                if (koitoLink) koitoLink.href = base + '/';
+                if (i > 0) debugLog(`${label}: используем резервный инстанс ${base}`);
+                return { base, data };
+            } catch (err) {
+                lastError = err;
+                debugLog(`${label}: ${base} не ответил (${err.message})`);
+            }
         }
-        if (mapping.release_mbid) {
-            return `https://coverartarchive.org/release/${mapping.release_mbid}/front-250`;
-        }
-        return null;
+        throw lastError || new Error('Все инстансы Koito недоступны');
     }
 
-    function normalizeListening(listen, playingNow) {
-        const tm = (listen && listen.track_metadata) || {};
-        const info = tm.additional_info || {};
-        const mapping = tm.mbid_mapping || info.mbid_mapping || {};
-        const artistsCredit = Array.isArray(mapping.artists) && mapping.artists.length
-            ? mapping.artists.map(a => `${a.artist_credit_name || ''}${a.join_phrase || ''}`).join('').trim()
+    function resolveKoitoUrl(path, base) {
+        if (!path) return null;
+        if (/^https?:\/\//i.test(path)) return path;
+        return base + (path.startsWith('/') ? path : '/' + path);
+    }
+
+    function normalizeKoitoTrack(track, time, playingNow, base) {
+        const t = track || {};
+        const artists = Array.isArray(t.artists)
+            ? t.artists.map(a => (a && a.name) || '').filter(Boolean).join(', ')
             : '';
+        const images = t.image || {};
+        const coverPath = images.medium || images.small || images.large || images.xs || images.xl || '';
         return {
-            name: tm.track_name || '—',
-            artist: tm.artist_name || artistsCredit || '—',
-            album: tm.release_name || mapping.release_name || '',
-            releaseMbid: mapping.release_mbid || info.release_mbid || null,
-            cover: buildCoverUrl(Object.assign({}, info, mapping)),
-            listenedAt: listen.listened_at || null,
+            name: t.title || '—',
+            artist: artists || '—',
+            album: '',
+            cover: resolveKoitoUrl(coverPath, base),
+            listenedAt: time || null,
             playingNow: !!playingNow
         };
     }
@@ -844,7 +1007,7 @@
     function setAlbumCover(src, alt) {
         albumCoverDiv.innerHTML = '';
         if (!src) {
-            albumCoverDiv.innerHTML = '<i class="fas fa-music"></i>';
+            albumCoverDiv.innerHTML = iconMarkup('music');
             return;
         }
         const img = new Image();
@@ -853,41 +1016,16 @@
         img.style.width = '100%';
         img.style.height = '100%';
         img.style.objectFit = 'cover';
-        img.onerror = () => { albumCoverDiv.innerHTML = '<i class="fas fa-music"></i>'; };
+        img.onerror = () => { albumCoverDiv.innerHTML = iconMarkup('music'); };
         img.src = src;
         albumCoverDiv.appendChild(img);
     }
 
-    function formatListenDate(timestamp) {
-        if (!timestamp) return '';
-        const date = new Date(timestamp * 1000);
+    function formatListenDate(value) {
+        if (!value) return '';
+        const date = new Date(typeof value === 'number' ? value * 1000 : value);
+        if (Number.isNaN(date.getTime())) return '';
         return `Ранее играло: ${date.toLocaleString('ru-RU', { hour: '2-digit', minute: '2-digit', day: '2-digit', month: 'short' })}`;
-    }
-
-    // Название релиза ListenBrainz отдаёт не всегда — дозапрашиваем у MusicBrainz
-    async function resolveAlbumName(track) {
-        if (!track || track.album || !track.releaseMbid) return;
-        const mbid = track.releaseMbid;
-        if (releaseNameCache.has(mbid)) {
-            applyAlbumName(mbid, releaseNameCache.get(mbid));
-            return;
-        }
-        try {
-            const data = await fetchJSON(`https://musicbrainz.org/ws/2/release/${mbid}?fmt=json`);
-            const title = (data && data.title) || '';
-            releaseNameCache.set(mbid, title);
-            applyAlbumName(mbid, title);
-        } catch (err) {
-            releaseNameCache.set(mbid, '');
-            debugLog(`MusicBrainz: не удалось получить название релиза (${err.message})`);
-        }
-    }
-
-    function applyAlbumName(mbid, title) {
-        if (!title || !currentTrackData || currentTrackData.releaseMbid !== mbid) return;
-        currentTrackData.album = title;
-        albumNameSpan.innerText = title;
-        albumNameSpan.style.display = 'block';
     }
 
     function applyTrackContentSilent(showTrack, trackData, isNowPlaying, lastDateStr) {
@@ -900,18 +1038,17 @@
             setAlbumCover(trackData.cover, trackData.name);
             trackContent.style.display = 'flex';
             noTrackMsg.style.display = 'none';
-            resolveAlbumName(trackData);
         } else {
             trackContent.style.display = 'none';
             noTrackMsg.style.display = 'block';
-            noTrackMsg.innerHTML = '<i class="fas fa-headphones"></i> Загрузка...';
+            noTrackMsg.innerHTML = `${iconMarkup('headphones')} Загрузка...`;
         }
     }
 
     function showErrorState(message) {
         trackContent.style.display = 'none';
         noTrackMsg.style.display = 'block';
-        noTrackMsg.innerHTML = `<i class="fas fa-exclamation-triangle"></i> ${message}<br><small>см. панель отладки для деталей.</small>`;
+        noTrackMsg.innerHTML = `${iconMarkup('warning')} ${message}<br><small>см. панель отладки для деталей.</small>`;
     }
 
     function updateTrackDisplayIfChanged(showTrack, trackData, isNowPlaying, lastDateStr = null) {
@@ -979,37 +1116,51 @@
         document.querySelectorAll('.viz-bar').forEach(bar => bar.style.height = '5px');
         barHeights = []; barTargets = [];
     }
+    function setPlayIcon(name) {
+        const use = playPauseIcon.querySelector('use');
+        if (use) use.setAttribute('href', `#i-${name}`);
+    }
     function playPauseSimulate() {
         if (!currentTrackData && !previousTrackData) return;
         isPlayingFake = !isPlayingFake;
         if (isPlayingFake) {
-            playPauseIcon.className = 'fas fa-pause';
+            setPlayIcon('pause');
             if (currentTrackData && currentTrackData.playingNow) playerStatusSpan.innerText = 'Сейчас слушаю';
             else if (previousTrackData) playerStatusSpan.innerText = 'Пауза (последний трек)';
             playerStatusSpan.style.background = 'rgba(255,105,180,0.4)';
             startVisualizerAnim();
         } else {
-            playPauseIcon.className = 'fas fa-play';
+            setPlayIcon('play');
             playerStatusSpan.innerText = 'Пауза';
             playerStatusSpan.style.background = 'rgba(128,128,128,0.3)';
             stopVisualizerAnim();
         }
     }
     function refreshTrackForce() { getCurrentTrack(); }
-    function openListenBrainzProfile() { window.open(LB_PROFILE_URL, '_blank', 'noopener'); }
+    function openKoitoProfile() { window.open((activeKoitoBase || KOITO_BASES[0]) + '/', '_blank', 'noopener'); }
 
     async function fetchPlayingNow() {
-        const data = await fetchJSON(`${LB_API}/user/${LB_USER}/playing-now`);
-        const listens = data && data.payload && data.payload.listens;
-        return Array.isArray(listens) && listens.length ? normalizeListening(listens[0], true) : null;
+        const { base, data } = await fetchKoito(
+            '/apis/web/v1/now-playing',
+            'now-playing',
+            d => d && typeof d.currently_playing === 'boolean' && !!d.track
+        );
+        const track = data.track;
+        if (data.currently_playing && track && track.title) {
+            return normalizeKoitoTrack(track, null, true, base);
+        }
+        return null;
     }
 
     async function fetchLatestListen() {
-        const data = await fetchJSON(`${LB_API}/user/${LB_USER}/listens?count=2`);
-        const listens = data && data.payload && data.payload.listens;
-        if (!Array.isArray(listens) || !listens.length) return null;
-        const listen = listens.find(item => !item.playing_now) || listens[0];
-        return normalizeListening(listen, false);
+        const { base, data } = await fetchKoito(
+            '/apis/web/v1/listens?limit=2&period=all_time&page=0',
+            'listens',
+            d => d && Array.isArray(d.items)
+        );
+        const item = data.items.find(it => it && it.track && it.track.title);
+        if (!item) return null;
+        return normalizeKoitoTrack(item.track, item.time, false, base);
     }
 
     async function getCurrentTrack() {
@@ -1018,7 +1169,7 @@
             try {
                 nowPlaying = await fetchPlayingNow();
             } catch (err) {
-                debugLog(`playing-now недоступен: ${err.message}`);
+                debugLog(`now-playing недоступен: ${err.message}`);
             }
 
             if (nowPlaying) {
@@ -1028,7 +1179,7 @@
                 playerStatusSpan.innerText = 'Сейчас слушаю';
                 playerStatusSpan.style.background = 'rgba(255,105,180,0.4)';
                 isPlayingFake = true;
-                playPauseIcon.className = 'fas fa-pause';
+                setPlayIcon('pause');
                 startVisualizerAnim();
             } else {
                 const lastListen = await fetchLatestListen();
@@ -1039,14 +1190,14 @@
                 playerStatusSpan.innerText = 'Сейчас ничего не играет';
                 playerStatusSpan.style.background = 'rgba(128,128,128,0.2)';
                 isPlayingFake = false;
-                playPauseIcon.className = 'fas fa-play';
+                setPlayIcon('play');
                 stopVisualizerAnim();
             }
         } catch (err) {
             debugLog(`Финальная ошибка: ${err.message}`);
             if (!lastTrackName) {
                 updateTrackDisplayIfChanged(false, null, false, null);
-                showErrorState('Не удалось загрузить данные ListenBrainz. Плеер не работает, но вы всегда можете открыть профиль вручную.');
+                showErrorState('Не удалось загрузить данные Koito. Плеер не работает, но вы всегда можете открыть инстанс вручную.');
             }
             playerStatusSpan.innerHTML = 'Ошибка синхр.';
             playerStatusSpan.style.background = 'rgba(255,0,0,0.2)';
