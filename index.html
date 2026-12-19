@@ -261,14 +261,6 @@
             align-items: center;
             gap: 0.5rem;
         }
-        .status-badge {
-            background: rgba(255, 59, 59, 0.2);
-            padding: 0.2rem 0.8rem;
-            border-radius: 20px;
-            font-size: 0.75rem;
-            font-weight: 600;
-            border: 1px solid #FF3B3B;
-        }
         .track-row {
             display: flex;
             gap: 1.2rem;
@@ -579,15 +571,6 @@
             padding: 1.5rem;
             margin-bottom: 2rem;
         }
-        .stats-badge-link {
-            color: #FF8F8F;
-            text-decoration: none;
-            transition: 0.2s;
-        }
-        .stats-badge-link:hover {
-            background: #FF3B3B;
-            color: white;
-        }
         .stats-grid {
             display: grid;
             grid-template-columns: repeat(4, minmax(0, 1fr));
@@ -895,7 +878,6 @@
     <div class="music-widget" id="musicWidget">
         <div class="widget-header">
             <div class="widget-title"><svg class="icon"><use href="#i-headphones"></use></svg> Сейчас слушаю</div>
-            <div class="status-badge" id="playerStatus">Синхронизация...</div>
         </div>
         <div id="trackContainer" style="position: relative; min-height: 130px;">
             <div class="track-content-wrapper" id="trackContentWrapper">
@@ -927,7 +909,6 @@
     <div class="stats-card" id="statsCard">
         <div class="widget-header">
             <div class="widget-title"><svg class="icon"><use href="#i-chart"></use></svg> Статистика прослушиваний</div>
-            <a class="status-badge stats-badge-link" href="https://scrobble.a9fm.lol/" target="_blank" rel="noopener">Koito</a>
         </div>
         <div id="statsGrid" class="stats-grid">
             <div class="stats-message">Загрузка статистики...</div>
@@ -1096,7 +1077,6 @@
 
     const trackContent = document.getElementById('trackContent');
     const noTrackMsg = document.getElementById('noTrackMsg');
-    const playerStatusSpan = document.getElementById('playerStatus');
     const trackNameSpan = document.getElementById('trackName');
     const artistNameSpan = document.getElementById('artistName');
     const albumNameSpan = document.getElementById('albumName');
@@ -1336,14 +1316,9 @@
         isPlayingFake = !isPlayingFake;
         if (isPlayingFake) {
             setPlayIcon('pause');
-            if (currentTrackData && currentTrackData.playingNow) playerStatusSpan.innerText = 'Сейчас слушаю';
-            else if (previousTrackData) playerStatusSpan.innerText = 'Пауза (последний трек)';
-            playerStatusSpan.style.background = 'rgba(255,59,59,0.4)';
             startVisualizerAnim();
         } else {
             setPlayIcon('play');
-            playerStatusSpan.innerText = 'Пауза';
-            playerStatusSpan.style.background = 'rgba(128,128,128,0.3)';
             stopVisualizerAnim();
         }
     }
@@ -1387,8 +1362,6 @@
                 currentTrackData = nowPlaying;
                 previousTrackData = null;
                 updateTrackDisplayIfChanged(true, currentTrackData, true, null);
-                playerStatusSpan.innerText = 'Сейчас слушаю';
-                playerStatusSpan.style.background = 'rgba(255,59,59,0.4)';
                 isPlayingFake = true;
                 setPlayIcon('pause');
                 startVisualizerAnim();
@@ -1398,8 +1371,6 @@
                 currentTrackData = null;
                 previousTrackData = lastListen;
                 updateTrackDisplayIfChanged(true, previousTrackData, false, formatListenDate(lastListen.listenedAt));
-                playerStatusSpan.innerText = 'Сейчас ничего не играет';
-                playerStatusSpan.style.background = 'rgba(128,128,128,0.2)';
                 isPlayingFake = false;
                 setPlayIcon('play');
                 stopVisualizerAnim();
@@ -1410,8 +1381,6 @@
                 updateTrackDisplayIfChanged(false, null, false, null);
                 showErrorState('Не удалось загрузить данные Koito. Плеер не работает, но вы всегда можете открыть инстанс вручную.');
             }
-            playerStatusSpan.innerHTML = 'Ошибка синхр.';
-            playerStatusSpan.style.background = 'rgba(255,0,0,0.2)';
         }
         updateTime();
     }
