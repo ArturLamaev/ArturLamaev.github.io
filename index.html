@@ -1220,8 +1220,8 @@
         'https://scrobble.qwerty777777.workers.dev',
         'https://scrobble.a9fm.lol'
     ];
-    const KOITO_TIMEOUT_MS = 9000;
-    const KOITO_STAGGER_MS = 2000;
+    const KOITO_TIMEOUT_MS = 20000;
+    const KOITO_STAGGER_MS = 6000;
     const KOITO_PUBLIC_URL = 'https://scrobble.a9fm.lol';
 
     let isPlayingFake = false;
@@ -1729,9 +1729,9 @@
         }, 900);
         buildVisualizer();
         getCurrentTrack();
-        setInterval(() => getCurrentTrack(false), 35000);
+        setInterval(() => { if (!document.hidden) getCurrentTrack(false); }, 60000);
         loadKoitoStats();
-        setInterval(loadKoitoStats, 300000);
+        setInterval(() => { if (!document.hidden) loadKoitoStats(); }, 900000);
         typeWriter();
     });
 </script>
