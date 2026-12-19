@@ -710,6 +710,80 @@
             padding: 0.6rem 0;
         }
 
+        /* скелетоны загрузки */
+        .skeleton {
+            position: relative;
+            overflow: hidden;
+            background: rgba(255, 59, 59, 0.10);
+            border-radius: 8px;
+        }
+        .skeleton::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            transform: translateX(-100%);
+            background: linear-gradient(90deg, transparent, rgba(255, 143, 143, 0.22), transparent);
+            animation: skeletonSweep 1.4s ease-in-out infinite;
+        }
+        @keyframes skeletonSweep {
+            100% { transform: translateX(100%); }
+        }
+        @keyframes skeletonPulse {
+            from { opacity: 0.35; }
+            to { opacity: 0.85; }
+        }
+        .sk-value {
+            width: 72%;
+            height: 1.35rem;
+            margin: 0 auto;
+        }
+        .sk-label {
+            width: 55%;
+            height: 0.7rem;
+            margin: 8px auto 2px;
+        }
+        .sk-name {
+            width: 72%;
+            height: 0.72rem;
+            margin-bottom: 5px;
+        }
+        .sk-sub {
+            width: 42%;
+            height: 0.6rem;
+        }
+        .sk-count {
+            width: 34px;
+            height: 0.7rem;
+            flex: 0 0 34px;
+        }
+        .sk-line {
+            height: 0.72rem;
+        }
+        .sk-track-name {
+            width: 55%;
+            height: 1.1rem;
+            margin-bottom: 8px;
+        }
+        .sk-track-artist {
+            width: 35%;
+            height: 0.8rem;
+            margin-bottom: 8px;
+        }
+        .sk-track-date {
+            width: 45%;
+            height: 0.65rem;
+        }
+        .track-cover.skeleton { border-radius: 14px; }
+        .activity-bar.skeleton-bar {
+            background: rgba(255, 59, 59, 0.16);
+            opacity: 1;
+            animation: skeletonPulse 1.2s ease-in-out infinite alternate;
+        }
+        @media (prefers-reduced-motion: reduce) {
+            .skeleton::after,
+            .activity-bar.skeleton-bar { animation: none; }
+        }
+
         @media (max-width: 640px) {
             .container { padding: 1rem 1rem 2rem; }
             h1 { font-size: 2.2rem; }
@@ -754,14 +828,6 @@
         <symbol id="i-film" viewBox="0 0 24 24">
             <g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                 <rect width="18" height="18" x="3" y="3" rx="2"/><path d="M7 3v18"/><path d="M3 7.5h4"/><path d="M3 12h18"/><path d="M3 16.5h4"/><path d="M17 3v18"/><path d="M17 7.5h4"/><path d="M17 16.5h4"/>
-            </g>
-        </symbol>
-        <symbol id="i-play" viewBox="0 0 24 24">
-            <path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M5 5a2 2 0 0 1 3.008-1.728l11.997 6.998a2 2 0 0 1 .003 3.458l-12 7A2 2 0 0 1 5 19z"/>
-        </symbol>
-        <symbol id="i-pause" viewBox="0 0 24 24">
-            <g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                <rect x="14" y="3" width="5" height="18" rx="1"/><rect x="5" y="3" width="5" height="18" rx="1"/>
             </g>
         </symbol>
         <symbol id="i-refresh" viewBox="0 0 24 24">
@@ -891,11 +957,19 @@
                     </div>
                     <div class="track-controls">
                         <div class="ctrl-btn" onclick="openKoitoProfile()" title="Открыть Koito"><svg class="icon"><use href="#i-external"></use></svg></div>
-                        <div class="ctrl-btn" onclick="playPauseSimulate()"><svg class="icon" id="playPauseIcon"><use href="#i-play"></use></svg></div>
                         <div class="ctrl-btn" onclick="refreshTrackForce()"><svg class="icon"><use href="#i-refresh"></use></svg></div>
                     </div>
                 </div>
-                <div id="noTrackMsg" style="text-align:center; padding: 1rem;">Загрузка...</div>
+                <div id="noTrackMsg" style="padding: 0.25rem 0;">
+                    <div class="track-row">
+                        <div class="track-cover skeleton"></div>
+                        <div class="track-info">
+                            <div class="skeleton sk-track-name"></div>
+                            <div class="skeleton sk-track-artist"></div>
+                            <div class="skeleton sk-track-date"></div>
+                        </div>
+                    </div>
+                </div>
             </div>
         </div>
         <div class="visualizer" id="visualizer"></div>
@@ -911,10 +985,85 @@
             <div class="widget-title"><svg class="icon"><use href="#i-chart"></use></svg> Статистика прослушиваний</div>
         </div>
         <div id="statsGrid" class="stats-grid">
-            <div class="stats-message">Загрузка статистики...</div>
+            <div class="stat-tile"><div class="skeleton sk-value"></div><div class="skeleton sk-label"></div></div>
+            <div class="stat-tile"><div class="skeleton sk-value"></div><div class="skeleton sk-label"></div></div>
+            <div class="stat-tile"><div class="skeleton sk-value"></div><div class="skeleton sk-label"></div></div>
+            <div class="stat-tile"><div class="skeleton sk-value"></div><div class="skeleton sk-label"></div></div>
+            <div class="stat-tile"><div class="skeleton sk-value"></div><div class="skeleton sk-label"></div></div>
+            <div class="stat-tile"><div class="skeleton sk-value"></div><div class="skeleton sk-label"></div></div>
+            <div class="stat-tile"><div class="skeleton sk-value"></div><div class="skeleton sk-label"></div></div>
+            <div class="stat-tile"><div class="skeleton sk-value"></div><div class="skeleton sk-label"></div></div>
         </div>
-        <div id="statsActivity" class="stats-activity"></div>
-        <div id="statsColumns" class="stats-columns"></div>
+        <div id="statsActivity" class="stats-activity">
+            <div class="activity-head">
+                <span class="skeleton sk-line" style="width:38%"></span>
+                <span class="skeleton sk-line" style="width:18%"></span>
+            </div>
+            <div class="activity-bars">
+                <div class="activity-bar skeleton-bar" style="height:42%;animation-delay:-0.00s"></div>
+                <div class="activity-bar skeleton-bar" style="height:68%;animation-delay:-0.12s"></div>
+                <div class="activity-bar skeleton-bar" style="height:55%;animation-delay:-0.24s"></div>
+                <div class="activity-bar skeleton-bar" style="height:80%;animation-delay:-0.36s"></div>
+                <div class="activity-bar skeleton-bar" style="height:63%;animation-delay:-0.48s"></div>
+                <div class="activity-bar skeleton-bar" style="height:91%;animation-delay:-0.60s"></div>
+                <div class="activity-bar skeleton-bar" style="height:47%;animation-delay:-0.72s"></div>
+                <div class="activity-bar skeleton-bar" style="height:72%;animation-delay:-0.84s"></div>
+                <div class="activity-bar skeleton-bar" style="height:60%;animation-delay:-0.00s"></div>
+                <div class="activity-bar skeleton-bar" style="height:84%;animation-delay:-0.12s"></div>
+                <div class="activity-bar skeleton-bar" style="height:51%;animation-delay:-0.24s"></div>
+                <div class="activity-bar skeleton-bar" style="height:76%;animation-delay:-0.36s"></div>
+                <div class="activity-bar skeleton-bar" style="height:66%;animation-delay:-0.48s"></div>
+                <div class="activity-bar skeleton-bar" style="height:58%;animation-delay:-0.60s"></div>
+                <div class="activity-bar skeleton-bar" style="height:88%;animation-delay:-0.72s"></div>
+                <div class="activity-bar skeleton-bar" style="height:45%;animation-delay:-0.84s"></div>
+                <div class="activity-bar skeleton-bar" style="height:70%;animation-delay:-0.00s"></div>
+                <div class="activity-bar skeleton-bar" style="height:62%;animation-delay:-0.12s"></div>
+                <div class="activity-bar skeleton-bar" style="height:79%;animation-delay:-0.24s"></div>
+                <div class="activity-bar skeleton-bar" style="height:54%;animation-delay:-0.36s"></div>
+                <div class="activity-bar skeleton-bar" style="height:83%;animation-delay:-0.48s"></div>
+                <div class="activity-bar skeleton-bar" style="height:49%;animation-delay:-0.60s"></div>
+                <div class="activity-bar skeleton-bar" style="height:73%;animation-delay:-0.72s"></div>
+                <div class="activity-bar skeleton-bar" style="height:65%;animation-delay:-0.84s"></div>
+                <div class="activity-bar skeleton-bar" style="height:57%;animation-delay:-0.00s"></div>
+                <div class="activity-bar skeleton-bar" style="height:86%;animation-delay:-0.12s"></div>
+                <div class="activity-bar skeleton-bar" style="height:44%;animation-delay:-0.24s"></div>
+                <div class="activity-bar skeleton-bar" style="height:69%;animation-delay:-0.36s"></div>
+                <div class="activity-bar skeleton-bar" style="height:61%;animation-delay:-0.48s"></div>
+                <div class="activity-bar skeleton-bar" style="height:78%;animation-delay:-0.60s"></div>
+            </div>
+        </div>
+        <div id="statsColumns" class="stats-columns">
+            <div class="stats-col">
+                <div class="stats-col-title">Топ артистов</div>
+                <ul class="stats-list">
+                    <li class="stats-item"><div class="stats-thumb skeleton"></div><div class="stats-item-body"><div class="skeleton sk-name"></div><div class="skeleton sk-sub"></div></div><div class="skeleton sk-count"></div></li>
+                    <li class="stats-item"><div class="stats-thumb skeleton"></div><div class="stats-item-body"><div class="skeleton sk-name"></div><div class="skeleton sk-sub"></div></div><div class="skeleton sk-count"></div></li>
+                    <li class="stats-item"><div class="stats-thumb skeleton"></div><div class="stats-item-body"><div class="skeleton sk-name"></div><div class="skeleton sk-sub"></div></div><div class="skeleton sk-count"></div></li>
+                    <li class="stats-item"><div class="stats-thumb skeleton"></div><div class="stats-item-body"><div class="skeleton sk-name"></div><div class="skeleton sk-sub"></div></div><div class="skeleton sk-count"></div></li>
+                    <li class="stats-item"><div class="stats-thumb skeleton"></div><div class="stats-item-body"><div class="skeleton sk-name"></div><div class="skeleton sk-sub"></div></div><div class="skeleton sk-count"></div></li>
+                </ul>
+            </div>
+            <div class="stats-col">
+                <div class="stats-col-title">Топ альбомов</div>
+                <ul class="stats-list">
+                    <li class="stats-item"><div class="stats-thumb skeleton"></div><div class="stats-item-body"><div class="skeleton sk-name"></div><div class="skeleton sk-sub"></div></div><div class="skeleton sk-count"></div></li>
+                    <li class="stats-item"><div class="stats-thumb skeleton"></div><div class="stats-item-body"><div class="skeleton sk-name"></div><div class="skeleton sk-sub"></div></div><div class="skeleton sk-count"></div></li>
+                    <li class="stats-item"><div class="stats-thumb skeleton"></div><div class="stats-item-body"><div class="skeleton sk-name"></div><div class="skeleton sk-sub"></div></div><div class="skeleton sk-count"></div></li>
+                    <li class="stats-item"><div class="stats-thumb skeleton"></div><div class="stats-item-body"><div class="skeleton sk-name"></div><div class="skeleton sk-sub"></div></div><div class="skeleton sk-count"></div></li>
+                    <li class="stats-item"><div class="stats-thumb skeleton"></div><div class="stats-item-body"><div class="skeleton sk-name"></div><div class="skeleton sk-sub"></div></div><div class="skeleton sk-count"></div></li>
+                </ul>
+            </div>
+            <div class="stats-col">
+                <div class="stats-col-title">Топ треков</div>
+                <ul class="stats-list">
+                    <li class="stats-item"><div class="stats-thumb skeleton"></div><div class="stats-item-body"><div class="skeleton sk-name"></div><div class="skeleton sk-sub"></div></div><div class="skeleton sk-count"></div></li>
+                    <li class="stats-item"><div class="stats-thumb skeleton"></div><div class="stats-item-body"><div class="skeleton sk-name"></div><div class="skeleton sk-sub"></div></div><div class="skeleton sk-count"></div></li>
+                    <li class="stats-item"><div class="stats-thumb skeleton"></div><div class="stats-item-body"><div class="skeleton sk-name"></div><div class="skeleton sk-sub"></div></div><div class="skeleton sk-count"></div></li>
+                    <li class="stats-item"><div class="stats-thumb skeleton"></div><div class="stats-item-body"><div class="skeleton sk-name"></div><div class="skeleton sk-sub"></div></div><div class="skeleton sk-count"></div></li>
+                    <li class="stats-item"><div class="stats-thumb skeleton"></div><div class="stats-item-body"><div class="skeleton sk-name"></div><div class="skeleton sk-sub"></div></div><div class="skeleton sk-count"></div></li>
+                </ul>
+            </div>
+        </div>
     </div>
 
     <div class="info-card">
@@ -1081,7 +1230,6 @@
     const artistNameSpan = document.getElementById('artistName');
     const albumNameSpan = document.getElementById('albumName');
     const albumCoverDiv = document.getElementById('albumCover');
-    const playPauseIcon = document.getElementById('playPauseIcon');
     const visualizerDiv = document.getElementById('visualizer');
     const debugPanel = document.getElementById('debugPanel');
     const lastUpdatedSpan = document.getElementById('lastUpdated');
@@ -1219,6 +1367,16 @@
         return `Ранее играло: ${date.toLocaleString('ru-RU', { hour: '2-digit', minute: '2-digit', day: '2-digit', month: 'short' })}`;
     }
 
+    const trackLoadingHtml = `
+        <div class="track-row">
+            <div class="track-cover skeleton"></div>
+            <div class="track-info">
+                <div class="skeleton sk-track-name"></div>
+                <div class="skeleton sk-track-artist"></div>
+                <div class="skeleton sk-track-date"></div>
+            </div>
+        </div>`;
+
     function applyTrackContentSilent(showTrack, trackData, isNowPlaying, lastDateStr) {
         if (showTrack && trackData) {
             trackNameSpan.innerText = trackData.name || '—';
@@ -1232,7 +1390,7 @@
         } else {
             trackContent.style.display = 'none';
             noTrackMsg.style.display = 'block';
-            noTrackMsg.innerHTML = `${iconMarkup('headphones')} Загрузка...`;
+            noTrackMsg.innerHTML = trackLoadingHtml;
         }
     }
 
@@ -1307,21 +1465,6 @@
         document.querySelectorAll('.viz-bar').forEach(bar => bar.style.height = '5px');
         barHeights = []; barTargets = [];
     }
-    function setPlayIcon(name) {
-        const use = playPauseIcon.querySelector('use');
-        if (use) use.setAttribute('href', `#i-${name}`);
-    }
-    function playPauseSimulate() {
-        if (!currentTrackData && !previousTrackData) return;
-        isPlayingFake = !isPlayingFake;
-        if (isPlayingFake) {
-            setPlayIcon('pause');
-            startVisualizerAnim();
-        } else {
-            setPlayIcon('play');
-            stopVisualizerAnim();
-        }
-    }
     function refreshTrackForce() { getCurrentTrack(); }
     function openKoitoProfile() { window.open(KOITO_PUBLIC_URL + '/', '_blank', 'noopener'); }
 
@@ -1363,7 +1506,6 @@
                 previousTrackData = null;
                 updateTrackDisplayIfChanged(true, currentTrackData, true, null);
                 isPlayingFake = true;
-                setPlayIcon('pause');
                 startVisualizerAnim();
             } else {
                 const lastListen = await fetchLatestListen();
@@ -1372,7 +1514,6 @@
                 previousTrackData = lastListen;
                 updateTrackDisplayIfChanged(true, previousTrackData, false, formatListenDate(lastListen.listenedAt));
                 isPlayingFake = false;
-                setPlayIcon('play');
                 stopVisualizerAnim();
             }
         } catch (err) {
