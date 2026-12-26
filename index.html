@@ -3,25 +3,46 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-    <title>A9FM | Артур Ламеров</title>
-    <meta property="og:title" content="A9FM">
+    <title>Сайт-визитка</title>
+    <meta property="og:title" content="Сайт-визитка">
     <meta property="og:description" content="Официальный сайт. Что-то между прогером и скрипт-кидди.">
     <meta name="author" content="A9FM">
-    <meta name="theme-color" content="#a51f1f">
+    <meta name="theme-color" content="#4a76a8">
     <link rel="shortcut icon" href="assets/favico/ico.png" type="image/png">
 
     <style>
         :root {
-            --red: #c42b2b;
-            --red-bright: #ff3b3b;
-            --red-light: #ff8f8f;
-            --bg: #dfe4ec;
+            --bg: #edeef0;
             --panel: #ffffff;
-            --border: #c4ccd6;
-            --border-light: #dde2ea;
+            --border: #d9dde3;
+            --border-light: #e7e8ec;
             --text: #2b2f36;
-            --muted: #6b7280;
-            --faint: #8a919c;
+            --muted: #6f7a87;
+            --faint: #939aa5;
+            --icon: #a3adb9;
+            --accent: #2a5885;
+            --accent-hover: #4a76a8;
+            --accent-bright: #5b8ac2;
+            --accent-dark: #1f4166;
+            --accent-border: #9db8d6;
+            --accent-border-2: #b9cde3;
+            --top-a: #5b8ac2;
+            --top-b: #4a76a8;
+            --top-border: #3a5f8a;
+            --top-text: #e8f0f9;
+            --btn-grad-a: #5b8ac2;
+            --btn-grad-b: #4673a4;
+            --btn-border: #3a5f8a;
+            --btn-grad-hover-a: #6a99d1;
+            --btn-grad-hover-b: #4f7fb5;
+            --viz-a: #4a76a8;
+            --viz-b: #9cc0e6;
+            --act-a: #3f6898;
+            --act-b: #74a3d6;
+            --debug-text: #cfe2f5;
+            --address-text: #dbe8f6;
+            --sel-bg: #cfe0f2;
+            --skeleton-glow: rgba(42, 88, 133, 0.10);
         }
 
         * {
@@ -36,21 +57,21 @@
         body {
             background: var(--bg);
             color: var(--text);
-            font-family: Tahoma, Verdana, "Segoe UI", Arial, sans-serif;
-            font-size: 13px;
-            line-height: 1.5;
+            font-family: Tahoma, Arial, "Segoe UI", sans-serif;
+            font-size: 12px;
+            line-height: 1.45;
             min-height: 100vh;
         }
 
-        ::selection { background: #ffb3b3; color: #2b2f36; }
+        ::selection { background: var(--sel-bg); color: #2b2f36; }
 
-        ::-webkit-scrollbar { width: 12px; height: 12px; }
-        ::-webkit-scrollbar-track { background: #d3d9e2; border-left: 1px solid #b8c0cc; }
-        ::-webkit-scrollbar-thumb { background: #b24747; border: 1px solid #8f2a2a; }
-        ::-webkit-scrollbar-thumb:hover { background: var(--red); }
+        ::-webkit-scrollbar { width: 11px; height: 11px; }
+        ::-webkit-scrollbar-track { background: #e1e4e8; border-left: 1px solid #cfd4dc; }
+        ::-webkit-scrollbar-thumb { background: #b9c0ca; border: 1px solid #9da6b3; }
+        ::-webkit-scrollbar-thumb:hover { background: #9aa4b2; }
 
-        a { color: var(--red); }
-        a:hover { color: var(--red-bright); }
+        a { color: var(--accent); text-decoration: none; }
+        a:hover { color: var(--accent-hover); text-decoration: underline; }
 
         .icon {
             width: 1.1em;
@@ -60,172 +81,182 @@
             vertical-align: -0.15em;
         }
 
-        /* --- верхняя панель в духе старых соцсетей --- */
+        /* --- верхняя панель в духе ВК 2014 --- */
         .topbar {
-            background: linear-gradient(#c93a3a 0%, #a51f1f 55%, #8c1717 100%);
-            border-bottom: 2px solid #6f1010;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            background: linear-gradient(var(--top-a) 0%, var(--top-b) 100%);
+            border-bottom: 1px solid var(--top-border);
+            box-shadow: 0 1px 2px rgba(0, 0, 0, 0.10);
             color: #fff;
-            box-shadow: 0 2px 0 rgba(0, 0, 0, 0.10);
         }
+        section[id] { scroll-margin-top: 54px; }
         .topbar-inner {
-            max-width: 980px;
+            max-width: 960px;
             margin: 0 auto;
-            padding: 0 12px;
-            min-height: 44px;
+            height: 42px;
+            padding: 0 8px;
             display: flex;
-            align-items: stretch;
-            gap: 12px;
+            align-items: center;
         }
         .brand {
             display: flex;
             align-items: center;
-            padding: 0 16px 0 2px;
+            gap: 8px;
+            margin-right: 16px;
+            flex: 0 0 auto;
             color: #fff;
             text-decoration: none;
-            font-size: 21px;
-            font-weight: bold;
-            letter-spacing: 1px;
-            text-shadow: 1px 1px 0 rgba(0, 0, 0, 0.35);
-            white-space: nowrap;
         }
-        .brand:hover { color: #ffe3e3; }
+        .brand:hover { color: #fff; text-decoration: none; }
+        .brand-text {
+            font-size: 16px;
+            font-weight: bold;
+            letter-spacing: 0.03em;
+            text-shadow: 0 1px 0 rgba(0, 0, 0, 0.20);
+        }
         .topnav {
             display: flex;
-            flex-wrap: wrap;
-            align-items: stretch;
+            align-items: center;
+            height: 100%;
             flex: 1;
             min-width: 0;
         }
         .topnav a {
             display: flex;
             align-items: center;
-            padding: 0 12px;
-            color: #f3dede;
-            text-decoration: none;
+            height: 100%;
+            padding: 0 11px;
+            color: var(--top-text);
             font-size: 12px;
-            font-weight: bold;
-            border-left: 1px solid rgba(255, 255, 255, 0.14);
+            text-decoration: none;
             white-space: nowrap;
         }
         .topnav a:hover {
-            background: rgba(0, 0, 0, 0.18);
+            background: rgba(0, 0, 0, 0.14);
             color: #fff;
-            text-decoration: underline;
+            text-decoration: none;
         }
-        .topbar-host {
+        .topbar-profile {
             display: flex;
             align-items: center;
-            font-size: 11px;
-            color: #f0c9c9;
+            gap: 6px;
+            height: 100%;
+            padding: 0 4px 0 12px;
+            border-left: 1px solid rgba(255, 255, 255, 0.20);
+            color: #fff;
+            font-size: 12px;
+            text-decoration: none;
             white-space: nowrap;
         }
-
-        .subbar {
-            background: #eef1f5;
-            border-bottom: 1px solid #c8cfd9;
-            font-size: 11px;
-            color: #6b7280;
+        .topbar-profile:hover {
+            background: rgba(0, 0, 0, 0.12);
+            color: #fff;
+            text-decoration: none;
         }
-        .subbar-inner {
-            max-width: 980px;
-            margin: 0 auto;
-            padding: 4px 12px;
-            display: flex;
-            justify-content: space-between;
-            gap: 10px;
+        .topbar-profile img {
+            width: 24px;
+            height: 24px;
+            object-fit: cover;
+            border: 1px solid rgba(255, 255, 255, 0.65);
+            display: block;
         }
-        .subbar .sep { color: #a4abb6; padding: 0 2px; }
-        .subbar-right { color: #8a919c; }
+        .online-square {
+            display: inline-block;
+            width: 7px;
+            height: 7px;
+            margin-left: 1px;
+            background: #73c97a;
+            border: 1px solid #2f6f37;
+            vertical-align: 0;
+        }
 
         /* --- каркас --- */
         .page {
-            max-width: 980px;
-            margin: 14px auto 0;
-            padding: 0 12px 28px;
+            max-width: 960px;
+            margin: 12px auto 0;
+            padding: 0 8px 24px;
             display: grid;
-            grid-template-columns: 222px minmax(0, 1fr);
-            gap: 14px;
+            grid-template-columns: 180px minmax(0, 1fr);
+            gap: 10px;
             align-items: start;
         }
-        .sidebar, .content {
+        .sidebar { min-width: 0; }
+        .content {
             display: flex;
             flex-direction: column;
-            gap: 12px;
+            gap: 10px;
             min-width: 0;
         }
 
         .panel {
             background: var(--panel);
             border: 1px solid var(--border);
-            box-shadow: 2px 2px 0 rgba(70, 82, 102, 0.10);
+            box-shadow: none;
         }
         .panel-head {
             display: flex;
             align-items: center;
             justify-content: space-between;
             gap: 10px;
-            padding: 7px 11px;
-            background: linear-gradient(#f8fafc, #e5eaf0);
-            border-bottom: 1px solid var(--border);
-            box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.8);
-            color: #3a3f48;
+            padding: 9px 12px 8px;
+            background: #fff;
+            border-bottom: 1px solid var(--border-light);
+            color: #333;
         }
         .panel-title {
             display: flex;
             align-items: center;
-            gap: 7px;
+            gap: 6px;
             font-size: 12px;
             font-weight: bold;
-            letter-spacing: 0.01em;
+            color: var(--accent);
         }
-        .panel-title .icon { width: 15px; height: 15px; color: var(--red); }
-        .panel-head-red {
-            background: linear-gradient(#c93a3a 0%, #a51f1f 60%, #971b1b 100%);
-            border-bottom-color: #7a1212;
-            box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.22);
-            color: #fff;
-        }
-        .panel-head-red .panel-title .icon { color: #ffd7d7; }
+        .panel-title .icon { width: 14px; height: 14px; color: var(--accent); }
         .panel-body { padding: 12px; }
 
-        /* --- профиль в сайдбаре --- */
-        .profile-card { border-top: 3px solid var(--red-bright); }
-        .profile-body { padding: 14px 12px 12px; text-align: center; }
-        .avatar {
-            display: block;
-            width: 148px;
-            height: 148px;
-            margin: 0 auto 10px;
-            object-fit: cover;
-            background: #fff;
-            border: 1px solid #aeb6c2;
-            padding: 3px;
-            box-shadow: 3px 3px 0 #d7dde6;
-        }
-        .profile-name {
-            font-size: 22px;
-            line-height: 1.15;
-            font-weight: bold;
-            letter-spacing: 1px;
-            color: #2b2f36;
-        }
-        .profile-login {
-            font-size: 11px;
-            color: var(--faint);
-            margin: 2px 0 9px;
-        }
-        .typewriter {
-            min-height: 3.2em;
-            padding-top: 8px;
-            border-top: 1px dotted #c8ced8;
-            color: #4f5662;
-            font-size: 12px;
-            line-height: 1.4;
+        /* --- шапка профиля --- */
+        .profile-header-body {
             display: flex;
             align-items: flex-start;
-            justify-content: center;
+            gap: 18px;
+            padding: 16px 16px 14px;
+        }
+        .profile-photo { flex: 0 0 180px; width: 180px; }
+        .avatar {
+            display: block;
+            width: 180px;
+            height: 180px;
+            object-fit: cover;
+            background: #fff;
+            border: 1px solid #c9ced6;
+            padding: 3px;
+        }
+        .profile-info { flex: 1; min-width: 0; }
+        .profile-name {
+            font-size: 19px;
+            font-weight: bold;
+            line-height: 1.2;
+            color: var(--accent);
+            margin-bottom: 2px;
+        }
+        .profile-status-line {
+            min-height: 20px;
+            display: flex;
+            align-items: center;
+            margin-bottom: 6px;
+            color: #555d69;
+            font-size: 12px;
+        }
+        .typewriter {
+            display: inline-flex;
+            align-items: flex-start;
             gap: 2px;
-            text-align: left;
+            min-height: 1.45em;
+            line-height: 1.45;
+            color: #555d69;
+            font-size: 12px;
         }
         .typewriter-text { word-break: break-word; }
         .typewriter-cursor {
@@ -233,73 +264,172 @@
             width: 2px;
             height: 1.1em;
             margin-top: 1px;
-            background: var(--red-bright);
+            background: var(--accent-bright);
             flex: 0 0 2px;
             animation: blink 1s step-end infinite;
         }
         @keyframes blink { 50% { opacity: 0; } }
-
-        /* --- боковое меню --- */
-        .side-nav-list { list-style: none; }
-        .side-nav-list a {
-            display: flex;
-            align-items: center;
-            gap: 8px;
-            padding: 7px 11px;
-            color: #333842;
+        .profile-info-table {
+            border-collapse: collapse;
+            width: 100%;
+            margin: 2px 0 10px;
             font-size: 12px;
-            font-weight: bold;
-            text-decoration: none;
-            border-bottom: 1px dotted #d4dae3;
-            border-left: 3px solid transparent;
         }
-        .side-nav-list li:last-child a { border-bottom: 0; }
-        .side-nav-list a .icon { width: 14px; height: 14px; color: var(--red); }
-        .side-nav-list a:hover {
-            background: #fdf3f3;
-            color: var(--red);
-            border-left-color: var(--red-bright);
+        .profile-info-table td {
+            padding: 4px 0;
+            vertical-align: top;
+            line-height: 1.4;
         }
-
-        /* --- блок "обо мне" --- */
-        .about-text { font-size: 13px; }
-        .now-line {
-            margin-top: 9px;
-            padding-top: 8px;
-            border-top: 1px dashed #c8ced8;
-            font-size: 12px;
-            color: #5c6470;
+        .profile-info-table td:first-child {
+            width: 108px;
+            padding-right: 10px;
+            color: #828a94;
+            white-space: nowrap;
         }
-        .now-dot {
+        .profile-info-table td:last-child {
+            color: var(--text);
+            overflow-wrap: anywhere;
+        }
+        .now-square {
             display: inline-block;
-            width: 8px;
-            height: 8px;
+            width: 7px;
+            height: 7px;
             margin-right: 6px;
             background: #2f9e44;
             border: 1px solid #1e6b2e;
             vertical-align: 0;
         }
+        .profile-actions {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
+            margin-top: 2px;
+        }
+        .vk-btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+            height: 26px;
+            padding: 0 12px;
+            font: inherit;
+            font-size: 11px;
+            font-weight: bold;
+            color: #333;
+            background: linear-gradient(#ffffff, #e3e7ee);
+            border: 1px solid #c2c8d1;
+            box-shadow: inset 0 1px 0 #fff;
+            cursor: pointer;
+            text-decoration: none;
+            white-space: nowrap;
+        }
+        .vk-btn:hover {
+            background: linear-gradient(#f9f9f9, #d9dfe8);
+            color: var(--accent);
+            text-decoration: none;
+        }
+        .vk-btn:active {
+            background: #d5dbe4;
+            box-shadow: none;
+            transform: translateY(1px);
+        }
+        .vk-btn .icon { width: 13px; height: 13px; }
+        .vk-btn-primary {
+            background: linear-gradient(var(--btn-grad-a), var(--btn-grad-b));
+            border-color: var(--btn-border);
+            color: #fff;
+            box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.18);
+        }
+        .vk-btn-primary:hover {
+            background: linear-gradient(var(--btn-grad-hover-a), var(--btn-grad-hover-b));
+            color: #fff;
+        }
+        .profile-tabs {
+            display: flex;
+            align-items: center;
+            gap: 2px;
+            padding: 0 10px;
+            background: #fff;
+            border-top: 1px solid var(--border-light);
+            overflow-x: auto;
+        }
+        .profile-tabs a {
+            display: block;
+            flex: 0 0 auto;
+            padding: 8px 10px 7px;
+            font-size: 11px;
+            color: var(--accent);
+            text-decoration: none;
+            border-bottom: 2px solid transparent;
+            white-space: nowrap;
+        }
+        .profile-tabs a:hover {
+            color: var(--accent-dark);
+            background: #fafafa;
+            text-decoration: none;
+        }
+        .profile-tabs a.active {
+            color: var(--text);
+            font-weight: bold;
+            border-bottom-color: var(--accent);
+        }
+
+        /* --- боковое меню --- */
+        .side-nav { background: #fff; }
+        .side-nav .panel-head { display: none; }
+        .side-nav-list { list-style: none; padding: 5px 0; }
+        .side-nav-list a {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            height: 30px;
+            padding: 0 10px;
+            color: var(--accent);
+            font-size: 12px;
+            text-decoration: none;
+            border-left: 3px solid transparent;
+        }
+        .side-nav-list a .icon { width: 15px; height: 15px; color: var(--icon); }
+        .side-nav-list a:hover {
+            background: #f2f3f5;
+            color: var(--accent-dark);
+            text-decoration: none;
+            border-left-color: var(--accent-border-2);
+        }
+        .side-nav-list a:hover .icon { color: var(--accent); }
+        .side-nav-list a.active {
+            font-weight: bold;
+            color: #fff;
+            background: linear-gradient(var(--btn-grad-a), var(--btn-grad-b));
+            border-left-color: var(--accent-dark);
+        }
+        .side-nav-list a.active .icon { color: #fff; }
+        .side-nav-list a.active:hover {
+            background: linear-gradient(var(--btn-grad-hover-a), var(--btn-grad-hover-b));
+            color: #fff;
+            border-left-color: var(--accent-dark);
+        }
 
         /* --- ссылки на соцсети --- */
         .links-grid {
             display: grid;
-            grid-template-columns: repeat(3, minmax(0, 1fr));
+            grid-template-columns: repeat(4, minmax(0, 1fr));
             gap: 6px;
         }
         .social-card {
             display: flex;
             align-items: center;
             gap: 8px;
-            padding: 8px 9px;
-            background: #fafbfc;
-            border: 1px solid #d3d9e2;
-            color: #333842;
-            font-size: 12px;
+            padding: 7px 9px;
+            background: #f7f8fa;
+            border: 1px solid #e0e3e8;
+            color: var(--text);
+            font-size: 11px;
             font-weight: bold;
             text-decoration: none;
             min-width: 0;
         }
-        .social-card .icon { width: 16px; height: 16px; color: var(--red); }
+        .social-card .icon { width: 15px; height: 15px; color: var(--accent); }
         .social-card span {
             min-width: 0;
             overflow: hidden;
@@ -308,50 +438,48 @@
         }
         .social-card:hover {
             background: #fff;
-            border-color: var(--red-bright);
-            color: var(--red);
-            box-shadow: 2px 2px 0 rgba(196, 43, 43, 0.20);
+            border-color: var(--accent-border);
+            color: var(--accent);
+            text-decoration: none;
         }
-        .social-card:hover .icon { color: var(--red-bright); }
 
         /* --- виджет "сейчас слушаю" --- */
         .track-row {
             display: flex;
             align-items: center;
             gap: 12px;
-            min-height: 84px;
+            min-height: 80px;
         }
         .track-cover {
-            width: 84px;
-            height: 84px;
-            flex: 0 0 84px;
-            background: #eef1f5;
-            border: 1px solid #b3bbc7;
+            width: 80px;
+            height: 80px;
+            flex: 0 0 80px;
+            background: #f0f2f5;
+            border: 1px solid #c9ced6;
             display: flex;
             align-items: center;
             justify-content: center;
             overflow: hidden;
-            color: var(--red);
+            color: var(--accent);
         }
-        .track-cover .icon { width: 28px; height: 28px; }
+        .track-cover .icon { width: 26px; height: 26px; }
         .track-cover img { width: 100%; height: 100%; object-fit: cover; display: block; }
         .track-info { flex: 1; min-width: 0; }
         .track-name {
-            font-size: 15px;
+            font-size: 14px;
             font-weight: bold;
             line-height: 1.3;
-            color: #22262d;
+            color: var(--accent);
             overflow-wrap: anywhere;
         }
         .track-artist {
             font-size: 12px;
-            font-weight: bold;
-            color: var(--red);
+            color: #555d69;
             overflow-wrap: anywhere;
         }
         .track-album {
             font-size: 11px;
-            color: #777f8c;
+            color: #828a94;
             overflow-wrap: anywhere;
         }
         .last-play-date {
@@ -361,29 +489,29 @@
         }
         .track-controls { display: flex; gap: 6px; flex: 0 0 auto; }
         .ctrl-btn {
-            width: 34px;
-            height: 34px;
+            width: 32px;
+            height: 32px;
             padding: 0;
             display: flex;
             align-items: center;
             justify-content: center;
-            background: linear-gradient(#ffffff, #e2e7ee);
-            border: 1px solid #aeb6c2;
+            background: linear-gradient(#ffffff, #e3e7ee);
+            border: 1px solid #c2c8d1;
             box-shadow: inset 0 1px 0 #fff;
             color: #4a505a;
             cursor: pointer;
             font: inherit;
         }
-        .ctrl-btn .icon { width: 16px; height: 16px; }
+        .ctrl-btn .icon { width: 15px; height: 15px; }
         .ctrl-btn:hover {
-            background: linear-gradient(#fff7f7, #ffe1e1);
-            border-color: var(--red-bright);
-            color: var(--red-bright);
+            background: linear-gradient(#f9f9f9, #d9dfe8);
+            border-color: var(--accent-border);
+            color: var(--accent);
         }
         .ctrl-btn:active {
-            background: #d9dee6;
-            box-shadow: inset 1px 1px 0 rgba(0, 0, 0, 0.15);
-            transform: translate(1px, 1px);
+            background: #d5dbe4;
+            box-shadow: none;
+            transform: translateY(1px);
         }
         .track-content-wrapper {
             transition: opacity 0.2s ease;
@@ -399,12 +527,12 @@
             align-items: flex-end;
             gap: 2px;
             width: 100%;
-            height: 62px;
+            height: 58px;
             margin-top: 12px;
             padding: 4px 4px 0;
-            background: #17191e;
-            border: 1px solid #b3bbc7;
-            box-shadow: inset 1px 1px 0 rgba(0, 0, 0, 0.5);
+            background: #23262c;
+            border: 1px solid #c9ced6;
+            box-shadow: inset 1px 1px 0 rgba(0, 0, 0, 0.45);
             overflow: hidden;
         }
         .viz-bar {
@@ -412,7 +540,7 @@
             min-width: 0;
             height: 5px;
             min-height: 5px;
-            background: linear-gradient(to top, #ff3b3b, #ff8f8f);
+            background: linear-gradient(to top, var(--viz-a), var(--viz-b));
             transition: height 0.08s linear;
             will-change: height;
         }
@@ -420,15 +548,15 @@
         .debug-area {
             margin-top: 10px;
             padding-top: 8px;
-            border-top: 1px dotted #d3d9e2;
+            border-top: 1px solid var(--border-light);
             display: flex;
             flex-wrap: wrap;
             align-items: center;
             gap: 8px;
         }
         .debug-btn {
-            background: linear-gradient(#ffffff, #e4e8ee);
-            border: 1px solid #b3bbc7;
+            background: linear-gradient(#ffffff, #e3e7ee);
+            border: 1px solid #c2c8d1;
             padding: 3px 8px;
             font: inherit;
             font-size: 11px;
@@ -439,7 +567,7 @@
             gap: 5px;
         }
         .debug-btn .icon { width: 12px; height: 12px; }
-        .debug-btn:hover { border-color: var(--red-bright); color: var(--red); }
+        .debug-btn:hover { border-color: var(--accent-border); color: var(--accent); }
         .last-updated {
             margin-left: auto;
             font-size: 10px;
@@ -448,9 +576,9 @@
         .debug-panel {
             width: 100%;
             flex-basis: 100%;
-            background: #15171c;
-            color: #ffb3b3;
-            border: 1px solid #000;
+            background: #23262c;
+            color: var(--debug-text);
+            border: 1px solid #16181c;
             padding: 7px 8px;
             font-family: Consolas, "Courier New", monospace;
             font-size: 11px;
@@ -476,19 +604,19 @@
             text-align: center;
             min-width: 0;
         }
-        .stat-tile:hover { background: #fff8f8; }
+        .stat-tile:hover { background: #fafafa; }
         .stat-value {
             font-size: 16px;
             font-weight: bold;
             line-height: 1.2;
-            color: #b02020;
+            color: var(--accent);
             white-space: nowrap;
             overflow: hidden;
             text-overflow: ellipsis;
         }
         .stat-label {
             font-size: 10px;
-            color: #777f8c;
+            color: #828a94;
             margin-top: 3px;
             line-height: 1.3;
         }
@@ -504,50 +632,50 @@
             color: var(--muted);
             margin-bottom: 4px;
         }
-        .activity-head strong { color: var(--red); }
+        .activity-head strong { color: var(--accent); }
         .activity-bars {
             display: flex;
             align-items: flex-end;
             gap: 1px;
-            height: 58px;
+            height: 56px;
             padding: 3px 3px 0;
-            background: #f4f6f9;
-            border: 1px solid #d3d9e2;
+            background: #f7f8fa;
+            border: 1px solid var(--border);
         }
         .activity-bar {
             flex: 1;
             min-width: 0;
             min-height: 2px;
-            background: linear-gradient(to top, #c42b2b, #ff6b6b);
+            background: linear-gradient(to top, var(--act-a), var(--act-b));
             opacity: 0.9;
         }
-        .activity-bar:hover { opacity: 1; background: var(--red-bright); }
+        .activity-bar:hover { opacity: 1; background: var(--accent-bright); }
         .activity-bar.zero { opacity: 0.16; }
 
         .stats-columns {
             display: grid;
             grid-template-columns: repeat(3, minmax(0, 1fr));
-            gap: 12px;
+            gap: 10px;
             margin-top: 12px;
         }
         .stats-col {
             min-width: 0;
-            background: #fcfcfd;
+            background: #fff;
             border: 1px solid var(--border-light);
         }
         .stats-col-title {
             font-size: 10px;
             text-transform: uppercase;
-            letter-spacing: 0.06em;
+            letter-spacing: 0.05em;
             font-weight: bold;
-            color: #8f1d1d;
-            background: linear-gradient(#f3f5f8, #e5e9ef);
-            border-bottom: 1px solid #ccd3dd;
-            padding: 5px 8px;
+            color: var(--muted);
+            background: #f7f8fa;
+            border-bottom: 1px solid var(--border-light);
+            padding: 6px 8px;
         }
         .stats-list {
             list-style: none;
-            padding: 3px 6px;
+            padding: 2px 7px;
             display: flex;
             flex-direction: column;
         }
@@ -557,20 +685,20 @@
             gap: 6px;
             min-width: 0;
             padding: 4px 0;
-            border-bottom: 1px dotted #dde2ea;
+            border-bottom: 1px solid #f0f2f5;
         }
         .stats-item:last-child { border-bottom: 0; }
         .stats-thumb {
             width: 30px;
             height: 30px;
             flex: 0 0 30px;
-            background: #e9edf3;
-            border: 1px solid #cfd6e1;
+            background: #f0f2f5;
+            border: 1px solid #d9dde3;
             overflow: hidden;
             display: flex;
             align-items: center;
             justify-content: center;
-            color: var(--red);
+            color: var(--accent);
         }
         .stats-thumb img { width: 100%; height: 100%; object-fit: cover; display: block; }
         .stats-thumb .icon { width: 14px; height: 14px; }
@@ -578,7 +706,7 @@
         .stats-item-name {
             font-size: 11px;
             font-weight: bold;
-            color: #2b2f36;
+            color: var(--accent);
             white-space: nowrap;
             overflow: hidden;
             text-overflow: ellipsis;
@@ -593,7 +721,7 @@
         .stats-item-count {
             font-size: 10px;
             font-weight: bold;
-            color: var(--red);
+            color: var(--accent);
             white-space: nowrap;
         }
         .stats-message {
@@ -612,15 +740,15 @@
         .skeleton {
             position: relative;
             overflow: hidden;
-            background: #e9edf3;
-            border: 1px solid #dce2ea;
+            background: #f0f2f5;
+            border: 1px solid #e3e6eb;
         }
         .skeleton::after {
             content: '';
             position: absolute;
             inset: 0;
             transform: translateX(-100%);
-            background: linear-gradient(90deg, transparent, rgba(255, 59, 59, 0.16), transparent);
+            background: linear-gradient(90deg, transparent, var(--skeleton-glow), transparent);
             animation: skeletonSweep 1.3s linear infinite;
         }
         @keyframes skeletonSweep { 100% { transform: translateX(100%); } }
@@ -638,7 +766,7 @@
         .sk-track-artist { width: 35%; height: 9px; margin-bottom: 7px; }
         .sk-track-date { width: 45%; height: 8px; }
         .activity-bar.skeleton-bar {
-            background: #dde3eb;
+            background: #dfe3e9;
             opacity: 1;
             animation: skeletonPulse 1.2s ease-in-out infinite alternate;
         }
@@ -658,8 +786,8 @@
             align-items: center;
             gap: 10px;
             padding: 9px 10px;
-            background: #fafbfc;
-            border: 1px solid #d3d9e2;
+            background: #fff;
+            border: 1px solid #e0e3e8;
             color: inherit;
             text-decoration: none;
             min-width: 0;
@@ -671,19 +799,19 @@
             display: flex;
             align-items: center;
             justify-content: center;
-            background: #f6e8e8;
-            border: 1px solid #e0b4b4;
-            color: var(--red);
+            background: #f7f8fa;
+            border: 1px solid #dfe3e8;
+            color: var(--accent);
         }
         .project-icon .icon { width: 18px; height: 18px; }
         .project-item:hover {
-            background: #fff;
-            border-color: var(--red-bright);
-            box-shadow: 2px 2px 0 rgba(196, 43, 43, 0.18);
+            background: #f7f8fa;
+            border-color: var(--accent-border);
+            text-decoration: none;
         }
         .project-item:hover .project-icon {
-            background: var(--red);
-            border-color: #8f1d1d;
+            background: var(--accent);
+            border-color: var(--accent-dark);
             color: #fff;
         }
         .project-body { min-width: 0; }
@@ -692,9 +820,9 @@
             font-size: 12px;
             font-weight: bold;
             line-height: 1.3;
-            color: #22262d;
+            color: var(--accent);
         }
-        .project-item:hover .project-name { color: var(--red); text-decoration: underline; }
+        .project-item:hover .project-name { color: var(--accent-dark); text-decoration: underline; }
         .project-desc {
             display: block;
             font-size: 11px;
@@ -705,12 +833,12 @@
         .projects-more {
             margin-top: 10px;
             padding-top: 8px;
-            border-top: 1px dotted #d3d9e2;
+            border-top: 1px solid var(--border-light);
             text-align: right;
             font-size: 11px;
         }
         .projects-more a {
-            color: var(--red);
+            color: var(--accent);
             text-decoration: none;
             font-weight: bold;
             display: inline-flex;
@@ -722,19 +850,19 @@
 
         /* --- донаты --- */
         .donation-item {
-            background: #fafbfc;
-            border: 1px solid #d3d9e2;
+            background: #f7f8fa;
+            border: 1px solid #e0e3e8;
             padding: 10px;
             margin-bottom: 10px;
         }
-        .donation-item:hover { border-color: #d9b0b0; background: #fffafa; }
+        .donation-item:hover { border-color: var(--accent-border); background: #fff; }
         .donation-label {
             display: flex;
             align-items: center;
             gap: 6px;
             font-size: 12px;
             font-weight: bold;
-            color: var(--red);
+            color: var(--accent);
             margin-bottom: 6px;
         }
         .donation-label .icon { width: 14px; height: 14px; }
@@ -747,9 +875,9 @@
         .address-code {
             flex: 1 1 220px;
             min-width: 0;
-            background: #17191e;
-            color: #ffd2d2;
-            border: 1px solid #000;
+            background: #23262c;
+            color: var(--address-text);
+            border: 1px solid #16181c;
             padding: 8px 9px;
             font-family: Consolas, "Courier New", monospace;
             font-size: 11px;
@@ -757,14 +885,14 @@
             word-break: break-all;
         }
         .copy-btn {
-            background: linear-gradient(#ffffff, #e4e8ee);
-            border: 1px solid #aeb6c2;
+            background: linear-gradient(#ffffff, #e3e7ee);
+            border: 1px solid #c2c8d1;
             box-shadow: inset 0 1px 0 #fff;
             padding: 8px 12px;
             font: inherit;
             font-size: 11px;
             font-weight: bold;
-            color: #333842;
+            color: #333;
             cursor: pointer;
             display: inline-flex;
             align-items: center;
@@ -774,14 +902,14 @@
         }
         .copy-btn .icon { width: 13px; height: 13px; }
         .copy-btn:hover {
-            background: linear-gradient(#fff5f5, #ffdede);
-            border-color: var(--red-bright);
-            color: var(--red);
+            background: linear-gradient(#f9f9f9, #d9dfe8);
+            border-color: var(--accent-border);
+            color: var(--accent);
         }
         .copy-btn:active {
-            background: #dbe0e8;
-            box-shadow: inset 1px 1px 0 rgba(0, 0, 0, 0.15);
-            transform: translate(1px, 1px);
+            background: #d5dbe4;
+            box-shadow: none;
+            transform: translateY(1px);
         }
         .copy-btn-full { width: 100%; }
         .donation-note {
@@ -790,7 +918,7 @@
             justify-content: center;
             gap: 5px;
             font-size: 11px;
-            color: #7a828f;
+            color: #828a94;
             margin-top: 2px;
         }
         .donation-note .icon { width: 13px; height: 13px; }
@@ -802,16 +930,16 @@
             gap: 14px;
             flex-wrap: wrap;
         }
-        .memoriam-icon { font-size: 34px; line-height: 1; opacity: 0.7; }
+        .memoriam-icon { font-size: 32px; line-height: 1; opacity: 0.7; }
         .memoriam-text-wrap { flex: 1; min-width: 200px; }
-        .memoriam-title { font-size: 14px; font-weight: bold; color: #2b2f36; }
+        .memoriam-title { font-size: 14px; font-weight: bold; color: var(--text); }
         .memoriam-date { font-size: 11px; color: var(--muted); margin-top: 2px; }
         .memoriam-dot {
             display: inline-block;
             width: 7px;
             height: 7px;
             margin-right: 5px;
-            background: var(--red-bright);
+            background: var(--accent-bright);
             vertical-align: 0;
         }
         .memoriam-desc {
@@ -825,8 +953,7 @@
         .footer-quote {
             text-align: center;
             font-size: 11px;
-            color: var(--muted);
-            border-top: 1px dotted #b9c1cc;
+            color: #828a94;
             padding: 12px 0 2px;
         }
         .footer-copy {
@@ -841,10 +968,10 @@
             left: 50%;
             bottom: 18px;
             transform: translateX(-50%);
-            background: #b32323;
+            background: #2b2f36;
             color: #fff;
-            border: 2px solid #7c1414;
-            box-shadow: 3px 3px 0 rgba(0, 0, 0, 0.25);
+            border: 1px solid #101216;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.28);
             padding: 8px 16px;
             font-size: 12px;
             font-weight: bold;
@@ -856,72 +983,70 @@
         }
 
         @media (max-width: 760px) {
-            .topbar-inner { flex-wrap: wrap; gap: 0; padding: 0 8px; }
-            .brand { min-height: 40px; padding: 0 12px 0 4px; font-size: 19px; }
-            .topbar-host { display: none; }
-            .topnav {
-                flex-basis: 100%;
-                border-top: 1px solid rgba(255, 255, 255, 0.18);
-                overflow-x: auto;
-                flex-wrap: nowrap;
-            }
-            .topnav a { padding: 8px 10px; border-left: 0; border-right: 1px solid rgba(255, 255, 255, 0.12); }
-            .subbar-right { display: none; }
+            .topbar-inner { height: 40px; padding: 0 8px; }
+            .brand { margin-right: auto; }
+            .brand-text { font-size: 15px; }
+            .topnav { display: none; }
+            .topbar-profile { padding: 0 0 0 10px; }
             .page {
-                grid-template-columns: 1fr;
+                display: flex;
+                flex-direction: column;
+                align-items: stretch;
                 gap: 10px;
-                margin-top: 10px;
-                padding: 0 8px 22px;
+                margin-top: 8px;
+                padding: 0 6px 20px;
             }
-            .sidebar, .content { gap: 10px; }
-            .profile-body {
-                display: grid;
-                grid-template-columns: 84px minmax(0, 1fr);
-                column-gap: 12px;
-                align-items: center;
-                text-align: left;
-                padding: 10px;
+            .content { width: 100%; }
+            .sidebar { display: none; }
+            .side-nav-list {
+                display: flex;
+                padding: 0;
+                overflow-x: auto;
             }
-            .avatar {
-                width: 84px;
-                height: 84px;
-                margin: 0;
-                grid-row: 1 / span 3;
-            }
-            .profile-name { font-size: 19px; }
-            .profile-login { margin: 1px 0 4px; }
-            .typewriter {
-                grid-column: 2;
-                min-height: 2.8em;
-                padding-top: 5px;
-                justify-content: flex-start;
-                font-size: 11px;
-                border-top: 1px dotted #c8ced8;
-            }
-            .side-nav .panel-head { display: none; }
-            .side-nav-list { display: flex; flex-wrap: wrap; }
-            .side-nav-list li { flex: 1 1 auto; }
+            .side-nav-list li { flex: 0 0 auto; }
             .side-nav-list a {
-                justify-content: center;
-                padding: 7px 8px;
-                border-bottom: 0;
-                border-right: 1px dotted #d4dae3;
+                height: 32px;
+                padding: 0 11px;
                 border-left: 0;
+                border-right: 1px solid var(--border-light);
                 white-space: nowrap;
             }
             .side-nav-list li:last-child a { border-right: 0; }
             .side-nav-list a:hover { border-left-color: transparent; }
-            .links-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+            .side-nav-list a.active {
+                border-left: 0;
+                box-shadow: inset 0 -2px 0 var(--accent);
+            }
+            .profile-header-body {
+                display: grid;
+                grid-template-columns: 88px minmax(0, 1fr);
+                gap: 10px;
+                padding: 12px 10px 10px;
+                align-items: start;
+            }
+            .profile-photo { width: 88px; flex: none; }
+            .avatar { width: 88px; height: 88px; padding: 2px; }
+            .profile-name { font-size: 17px; }
+            .profile-status-line { margin-bottom: 4px; font-size: 11px; }
+            .typewriter { font-size: 11px; }
+            .profile-info-table { margin: 2px 0 8px; font-size: 11px; }
+            .profile-info-table td { padding: 3px 0; }
+            .profile-info-table td:first-child { width: 78px; padding-right: 6px; }
+            .profile-actions { gap: 5px; margin-top: 2px; }
+            .vk-btn { height: 25px; padding: 0 9px; font-size: 10px; }
+            .profile-tabs { padding: 0 6px; }
+            .profile-tabs a { padding: 8px 8px 7px; }
+            .panel-head { padding: 8px 10px 7px; }
             .panel-body { padding: 10px; }
+            .links-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
             .stats-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
             .stats-columns { grid-template-columns: 1fr; }
-            .stat-value { font-size: 15px; }
             .projects-grid { grid-template-columns: 1fr; }
-            .track-row { gap: 10px; }
-            .track-cover { width: 72px; height: 72px; flex-basis: 72px; }
-            .track-name { font-size: 14px; }
+            .track-row { gap: 10px; min-height: 68px; }
+            .track-cover { width: 68px; height: 68px; flex-basis: 68px; }
+            .track-name { font-size: 13px; }
             .track-controls { flex-direction: column; }
-            .ctrl-btn { width: 32px; height: 30px; }
+            .ctrl-btn { width: 30px; height: 29px; }
             .visualizer { height: 54px; gap: 1px; padding: 3px 3px 0; }
             .copy-toast { bottom: 10px; }
         }
@@ -1044,66 +1169,73 @@
 
 <header class="topbar">
     <div class="topbar-inner">
-        <a class="brand" href="/">A9FM</a>
+        <a class="brand" href="/"><span class="brand-text">Сайт-Визитка</span></a>
         <nav class="topnav" aria-label="Разделы">
-            <a href="#about">Обо мне</a>
-            <a href="#music">Сейчас слушаю</a>
+            <a href="#about">Страница</a>
+            <a href="#music">Музыка</a>
             <a href="#stats">Статистика</a>
             <a href="#projects">Проекты</a>
-            <a href="#links">Ссылки</a>
             <a href="#donate">Донат</a>
+            <a href="#links">Соцсети</a>
         </nav>
-        <span class="topbar-host">a9fm.lol</span>
+        <a class="topbar-profile" href="#about" aria-label="Профиль A9FM">
+            <img src="./assets/images/avatar.jpg" alt="" width="24" height="24" decoding="async">
+            <span>A9FM</span>
+            <span class="online-square" title="online"></span>
+        </a>
     </div>
 </header>
-<div class="subbar">
-    <div class="subbar-inner">
-        <span>Главная <span class="sep">»</span> Профиль</span>
-        <span class="subbar-right">A9FM • личная страница</span>
-    </div>
-</div>
 
 <div class="page">
     <aside class="sidebar">
-        <section class="panel profile-card" aria-label="Профиль">
-            <div class="profile-body">
-                <img src="./assets/images/avatar.jpg" alt="A9FM" class="avatar" width="148" height="148" decoding="async">
-                <h1 class="profile-name">A9FM</h1>
-                <div class="profile-login">@a9fm · a9fm.lol</div>
-                <div class="typewriter">
-                    <span class="typewriter-text" id="dynamicText"></span>
-                    <span class="typewriter-cursor" aria-hidden="true"></span>
-                </div>
-            </div>
-        </section>
-
         <nav class="panel side-nav" aria-label="Навигация">
-            <div class="panel-head">
-                <div class="panel-title"><svg class="icon"><use href="#i-arrow-right"></use></svg> Разделы</div>
-            </div>
             <ul class="side-nav-list">
-                <li><a href="#about"><svg class="icon"><use href="#i-user"></use></svg> Обо мне</a></li>
-                <li><a href="#music"><svg class="icon"><use href="#i-headphones"></use></svg> Сейчас слушаю</a></li>
+                <li><a href="#about" class="active"><svg class="icon"><use href="#i-user"></use></svg> Моя страница</a></li>
+                <li><a href="#music"><svg class="icon"><use href="#i-headphones"></use></svg> Музыка</a></li>
                 <li><a href="#stats"><svg class="icon"><use href="#i-chart"></use></svg> Статистика</a></li>
-                <li><a href="#projects"><svg class="icon"><use href="#i-folder"></use></svg> Мои проекты</a></li>
+                <li><a href="#projects"><svg class="icon"><use href="#i-folder"></use></svg> Проекты</a></li>
                 <li><a href="#donate"><svg class="icon"><use href="#i-heart"></use></svg> Поддержать</a></li>
+                <li><a href="#links"><svg class="icon"><use href="#i-external"></use></svg> Соцсети</a></li>
             </ul>
         </nav>
     </aside>
 
     <main class="content">
-        <section class="panel" id="about">
-            <div class="panel-head">
-                <div class="panel-title"><svg class="icon"><use href="#i-user"></use></svg> Обо мне</div>
+        <section class="panel profile-header" id="about" aria-label="Профиль">
+            <div class="profile-header-body">
+                <div class="profile-photo">
+                    <img src="./assets/images/avatar.jpg" alt="A9FM" class="avatar" width="180" height="180" decoding="async">
+                </div>
+                <div class="profile-info">
+                    <h1 class="profile-name">A9FM</h1>
+                    <div class="profile-status-line">
+                        <span class="typewriter">
+                            <span class="typewriter-text" id="dynamicText"></span>
+                            <span class="typewriter-cursor" aria-hidden="true"></span>
+                        </span>
+                    </div>
+                    <table class="profile-info-table">
+                        <tr><td>Сайт:</td><td><a href="https://a9fm.lol" target="_blank" rel="noopener">a9fm.lol</a></td></tr>
+                        <tr><td>О себе:</td><td>Школьник, Скрипт-Кидди, Вайбкодер, Диононер. Пишите в директ</td></tr>
+                        <tr><td>Сейчас:</td><td><span class="now-square"></span>страдаю хуйней.</td></tr>
+                    </table>
+                    <div class="profile-actions">
+                        <a class="vk-btn vk-btn-primary" href="tg://resolve?domain=a9_fm"><svg class="icon"><use href="#i-telegram"></use></svg> Написать в Telegram</a>
+                    </div>
+                </div>
             </div>
-            <div class="panel-body">
-                <p class="about-text">Школьник, Скрипт-Кидди, Вайбкодер, Диононер. Пишите в директ</p>
-                <p class="now-line"><span class="now-dot"></span>Сейчас: страдаю хуйней.</p>
+            <div class="profile-tabs">
+                <a href="#about" class="active">Страница</a>
+                <a href="#music">Музыка</a>
+                <a href="#stats">Статистика</a>
+                <a href="#projects">Проекты</a>
+                <a href="#donate">Донат</a>
+                <a href="#links">Соцсети</a>
             </div>
         </section>
 
         <section class="panel widget" id="music">
-            <div class="panel-head panel-head-red">
+            <div class="panel-head">
                 <div class="panel-title"><svg class="icon"><use href="#i-headphones"></use></svg> Сейчас слушаю</div>
             </div>
             <div class="panel-body">
@@ -1144,7 +1276,7 @@
         </section>
 
         <section class="panel widget" id="stats">
-            <div class="panel-head panel-head-red">
+            <div class="panel-head">
                 <div class="panel-title"><svg class="icon"><use href="#i-chart"></use></svg> Статистика прослушиваний</div>
             </div>
             <div class="panel-body">
@@ -1227,25 +1359,6 @@
                             <li class="stats-item"><div class="stats-thumb skeleton"></div><div class="stats-item-body"><div class="skeleton sk-name"></div><div class="skeleton sk-sub"></div></div><div class="skeleton sk-count"></div></li>
                         </ul>
                     </div>
-                </div>
-            </div>
-        </section>
-
-        <section class="panel" id="links">
-            <div class="panel-head">
-                <div class="panel-title"><svg class="icon"><use href="#i-external"></use></svg> Я в сети</div>
-            </div>
-            <div class="panel-body">
-                <div class="links-grid">
-                    <a href="tg://resolve?domain=a9_fm" class="social-card"><svg class="icon"><use href="#i-telegram"></use></svg><span>Telegram</span></a>
-                    <a href="https://openvk.org/a9fm" class="social-card"><svg class="icon"><use href="#i-vk"></use></svg><span>oVK</span></a>
-                    <a href="https://discord.com/users/513694176613892097" class="social-card"><svg class="icon"><use href="#i-discord"></use></svg><span>Discord</span></a>
-                    <a href="https://www.tiktok.com/@a9fm.official" class="social-card"><svg class="icon"><use href="#i-tiktok"></use></svg><span>TikTok</span></a>
-                    <a href="https://github.com/ArturLamaev" class="social-card"><svg class="icon"><use href="#i-github"></use></svg><span>GitHub</span></a>
-                    <a href="https://www.youtube.com/channel/UCl5P2stynkIvV8bsUdaRB6A" class="social-card"><svg class="icon"><use href="#i-youtube"></use></svg><span>YouTube</span></a>
-                    <a href="https://scrobble.a9fm.lol/" target="_blank" rel="noopener" class="social-card" id="koitoLink"><svg class="icon"><use href="#i-headphones"></use></svg><span>Koito</span></a>
-                    <a href="https://anixart-app.com/profile/1876789" class="social-card"><svg class="icon"><use href="#i-film"></use></svg><span>Anixart</span></a>
-                    <a href="https://steamcommunity.com/id/a9fm/" class="social-card"><svg class="icon"><use href="#i-steam"></use></svg><span>Steam</span></a>
                 </div>
             </div>
         </section>
@@ -1335,6 +1448,24 @@
                     <div class="memoriam-title">Raspberry Pi 4B 8GB</div>
                     <div class="memoriam-date"><span class="memoriam-dot"></span>02.06.2026</div>
                     <div class="memoriam-desc">Погибла смертью храбрых — приняла 5В на 3.3В линию. Сгорела, но не сдалась. Спи спокойно, малинка.</div>
+                </div>
+            </div>
+        </section>
+
+        <section class="panel" id="links">
+            <div class="panel-head">
+                <div class="panel-title"><svg class="icon"><use href="#i-external"></use></svg> Мои другие соц.сети/мессенджеры</div>
+            </div>
+            <div class="panel-body">
+                <div class="links-grid">
+                    <a href="https://openvk.org/a9fm" class="social-card"><svg class="icon"><use href="#i-vk"></use></svg><span>oVK</span></a>
+                    <a href="https://discord.com/users/513694176613892097" class="social-card"><svg class="icon"><use href="#i-discord"></use></svg><span>Discord</span></a>
+                    <a href="https://www.tiktok.com/@a9fm.official" class="social-card"><svg class="icon"><use href="#i-tiktok"></use></svg><span>TikTok</span></a>
+                    <a href="https://github.com/ArturLamaev" class="social-card"><svg class="icon"><use href="#i-github"></use></svg><span>GitHub</span></a>
+                    <a href="https://www.youtube.com/channel/UCl5P2stynkIvV8bsUdaRB6A" class="social-card"><svg class="icon"><use href="#i-youtube"></use></svg><span>YouTube</span></a>
+                    <a href="https://scrobble.a9fm.lol/" target="_blank" rel="noopener" class="social-card" id="koitoLink"><svg class="icon"><use href="#i-headphones"></use></svg><span>Koito</span></a>
+                    <a href="https://anixart-app.com/profile/1876789" class="social-card"><svg class="icon"><use href="#i-film"></use></svg><span>Anixart</span></a>
+                    <a href="https://steamcommunity.com/id/a9fm/" class="social-card"><svg class="icon"><use href="#i-steam"></use></svg><span>Steam</span></a>
                 </div>
             </div>
         </section>

@@ -2,10 +2,10 @@
 <html lang="ru">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>404 | A9FM</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>404 | Сайт-визитка</title>
     <meta name="robots" content="noindex">
-    <meta name="theme-color" content="#a51f1f">
+    <meta name="theme-color" content="#4a76a8">
     <link rel="shortcut icon" href="/assets/favico/ico.png" type="image/png">
     <meta http-equiv="refresh" content="4;url=/">
     <style>
@@ -16,92 +16,103 @@
             border-radius: 0 !important;
         }
 
+        html { -webkit-text-size-adjust: 100%; }
+
         body {
             min-height: 100vh;
             display: flex;
             flex-direction: column;
-            background: #dfe4ec;
+            background: #edeef0;
             color: #2b2f36;
-            font-family: Tahoma, Verdana, "Segoe UI", Arial, sans-serif;
-            font-size: 13px;
-            line-height: 1.5;
+            font-family: Tahoma, Arial, "Segoe UI", sans-serif;
+            font-size: 12px;
+            line-height: 1.45;
         }
 
         .topbar {
-            background: linear-gradient(#c93a3a 0%, #a51f1f 55%, #8c1717 100%);
-            border-bottom: 2px solid #6f1010;
+            background: linear-gradient(#5b8ac2 0%, #4a76a8 100%);
+            border-bottom: 1px solid #3a5f8a;
+            box-shadow: 0 1px 2px rgba(0, 0, 0, 0.10);
             color: #fff;
-            box-shadow: 0 2px 0 rgba(0, 0, 0, 0.10);
         }
         .topbar-inner {
-            max-width: 980px;
+            max-width: 960px;
             margin: 0 auto;
-            padding: 0 12px;
-            min-height: 44px;
+            height: 42px;
+            padding: 0 8px;
             display: flex;
             align-items: center;
-            justify-content: space-between;
             gap: 10px;
         }
         .brand {
             display: flex;
             align-items: center;
+            gap: 8px;
             color: #fff;
             text-decoration: none;
-            font-size: 21px;
-            font-weight: bold;
-            letter-spacing: 1px;
-            text-shadow: 1px 1px 0 rgba(0, 0, 0, 0.35);
+            flex: 0 0 auto;
         }
-        .topbar-host { font-size: 11px; color: #f0c9c9; }
+        .brand:hover { color: #fff; text-decoration: none; }
+        .brand-text {
+            font-size: 16px;
+            font-weight: bold;
+            letter-spacing: 0.03em;
+            text-shadow: 0 1px 0 rgba(0, 0, 0, 0.20);
+        }
+        .topbar-host {
+            margin-left: auto;
+            font-size: 11px;
+            color: #e8f0f9;
+            white-space: nowrap;
+        }
 
         .wrap {
             flex: 1;
             display: flex;
-            align-items: center;
+            align-items: flex-start;
             justify-content: center;
-            padding: 24px 12px;
+            padding: 46px 8px 24px;
         }
 
-        .window {
+        .panel {
             width: 100%;
-            max-width: 460px;
+            max-width: 470px;
             background: #fff;
-            border: 1px solid #c4ccd6;
-            box-shadow: 3px 3px 0 rgba(70, 82, 102, 0.14);
+            border: 1px solid #d9dde3;
         }
-        .window-head {
+        .panel-head {
             display: flex;
             align-items: center;
             justify-content: space-between;
-            padding: 7px 11px;
-            background: linear-gradient(#c93a3a 0%, #a51f1f 60%, #971b1b 100%);
-            border-bottom: 1px solid #7a1212;
-            box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.22);
-            color: #fff;
+            gap: 10px;
+            padding: 9px 12px 8px;
+            background: #fff;
+            border-bottom: 1px solid #e7e8ec;
+            color: #2a5885;
             font-size: 12px;
             font-weight: bold;
         }
-        .window-head .dots {
+        .panel-head .dots {
             font-family: Consolas, "Courier New", monospace;
             font-size: 10px;
-            color: #ffd7d7;
+            font-weight: normal;
+            color: #939aa5;
             letter-spacing: 1px;
         }
 
-        .window-body {
-            padding: 26px 20px 22px;
+        .panel-body {
+            padding: 28px 22px 24px;
             text-align: center;
         }
 
         .title {
-            font-size: clamp(3rem, 14vw, 5.2rem);
+            font-size: clamp(3.2rem, 16vw, 5.4rem);
             line-height: 1.05;
             font-weight: bold;
             letter-spacing: 2px;
-            color: #b02020;
+            color: #2a5885;
             min-height: 1.05em;
-            text-shadow: 2px 2px 0 #f0d4d4;
+            text-shadow: 2px 2px 0 #dbe6f2;
         }
         .title::after {
             content: '';
@@ -110,7 +121,7 @@
             height: 0.82em;
             margin-left: 4px;
             vertical-align: -0.04em;
-            background: #ff3b3b;
+            background: #5b8ac2;
             animation: blink 1s step-end infinite;
         }
         @keyframes blink { 50% { opacity: 0; } }
@@ -118,27 +129,53 @@
         .hint {
             margin-top: 12px;
             padding-top: 12px;
-            border-top: 1px dotted #c8ced8;
+            border-top: 1px solid #e7e8ec;
             font-size: 12px;
-            color: #6b7280;
+            color: #6f7a87;
         }
         .hint a {
-            color: #c42b2b;
+            color: #2a5885;
             font-weight: bold;
             text-decoration: none;
         }
-        .hint a:hover { text-decoration: underline; color: #ff3b3b; }
+        .hint a:hover { color: #4a76a8; text-decoration: underline; }
+
+        .actions {
+            margin-top: 14px;
+            display: flex;
+            justify-content: center;
+        }
+        .vk-btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            height: 26px;
+            padding: 0 14px;
+            font-size: 11px;
+            font-weight: bold;
+            color: #fff;
+            background: linear-gradient(#5b8ac2, #4673a4);
+            border: 1px solid #3a5f8a;
+            box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.18);
+            text-decoration: none;
+        }
+        .vk-btn:hover {
+            background: linear-gradient(#6a99d1, #4f7fb5);
+            color: #fff;
+            text-decoration: none;
+        }
+        .vk-btn:active { transform: translateY(1px); }
 
         .status-line {
-            margin-top: 14px;
+            margin-top: 12px;
             display: inline-flex;
             align-items: center;
             gap: 6px;
             padding: 5px 10px;
-            background: #f4f6f9;
-            border: 1px solid #d3d9e2;
+            background: #f7f8fa;
+            border: 1px solid #e0e3e8;
             font-size: 11px;
-            color: #555d69;
+            color: #6f7a87;
         }
         .status-square {
             width: 7px;
@@ -151,7 +188,13 @@
             text-align: center;
             padding: 10px 12px 18px;
             font-size: 10px;
-            color: #8a919c;
+            color: #939aa5;
+        }
+
+        @media (max-width: 760px) {
+            .topbar-inner { height: 40px; }
+            .brand-text { font-size: 15px; }
+            .wrap { padding: 24px 6px 18px; }
         }
 
         @media (prefers-reduced-motion: reduce) {
@@ -162,20 +205,21 @@
 <body>
     <header class="topbar">
         <div class="topbar-inner">
-            <a class="brand" href="/">A9FM</a>
+            <a class="brand" href="/"><span class="brand-text">Сайт-Визитка</span></a>
             <span class="topbar-host">a9fm.lol</span>
         </div>
     </header>
 
     <main class="wrap">
-        <section class="window" aria-label="Ошибка 404">
-            <div class="window-head">
+        <section class="panel" aria-label="Ошибка 404">
+            <div class="panel-head">
                 <span>Ошибка 404</span>
                 <span class="dots">[ x ]</span>
             </div>
-            <div class="window-body">
+            <div class="panel-body">
                 <h1 class="title"><span id="animated"></span></h1>
                 <p class="hint">Страница не найдена. Перенаправление на главную… <a href="/">a9fm.lol</a></p>
+                <div class="actions"><a class="vk-btn" href="/">На главную</a></div>
                 <div class="status-line"><span class="status-square"></span> через 4 секунды</div>
             </div>
         </section>
