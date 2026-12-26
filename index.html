@@ -1173,10 +1173,10 @@
         <nav class="topnav" aria-label="Разделы">
             <a href="#about">Страница</a>
             <a href="#music">Музыка</a>
+            <a href="#links">Соцсети</a>
             <a href="#stats">Статистика</a>
             <a href="#projects">Проекты</a>
             <a href="#donate">Донат</a>
-            <a href="#links">Соцсети</a>
         </nav>
         <a class="topbar-profile" href="#about" aria-label="Профиль A9FM">
             <img src="./assets/images/avatar.jpg" alt="" width="24" height="24" decoding="async">
@@ -1192,10 +1192,10 @@
             <ul class="side-nav-list">
                 <li><a href="#about" class="active"><svg class="icon"><use href="#i-user"></use></svg> Моя страница</a></li>
                 <li><a href="#music"><svg class="icon"><use href="#i-headphones"></use></svg> Музыка</a></li>
+                <li><a href="#links"><svg class="icon"><use href="#i-external"></use></svg> Соцсети</a></li>
                 <li><a href="#stats"><svg class="icon"><use href="#i-chart"></use></svg> Статистика</a></li>
                 <li><a href="#projects"><svg class="icon"><use href="#i-folder"></use></svg> Проекты</a></li>
                 <li><a href="#donate"><svg class="icon"><use href="#i-heart"></use></svg> Поддержать</a></li>
-                <li><a href="#links"><svg class="icon"><use href="#i-external"></use></svg> Соцсети</a></li>
             </ul>
         </nav>
     </aside>
@@ -1227,10 +1227,10 @@
             <div class="profile-tabs">
                 <a href="#about" class="active">Страница</a>
                 <a href="#music">Музыка</a>
+                <a href="#links">Соцсети</a>
                 <a href="#stats">Статистика</a>
                 <a href="#projects">Проекты</a>
                 <a href="#donate">Донат</a>
-                <a href="#links">Соцсети</a>
             </div>
         </section>
 
@@ -1271,6 +1271,24 @@
                     <button type="button" class="debug-btn" onclick="toggleDebugLog()"><svg class="icon"><use href="#i-bug"></use></svg> Отладка</button>
                     <span class="last-updated" id="lastUpdated"></span>
                     <div id="debugPanel" class="debug-panel"></div>
+                </div>
+            </div>
+        </section>
+
+        <section class="panel" id="links">
+            <div class="panel-head">
+                <div class="panel-title"><svg class="icon"><use href="#i-external"></use></svg> Мои другие соц.сети/мессенджеры</div>
+            </div>
+            <div class="panel-body">
+                <div class="links-grid">
+                    <a href="https://openvk.org/a9fm" class="social-card"><svg class="icon"><use href="#i-vk"></use></svg><span>oVK</span></a>
+                    <a href="https://discord.com/users/513694176613892097" class="social-card"><svg class="icon"><use href="#i-discord"></use></svg><span>Discord</span></a>
+                    <a href="https://www.tiktok.com/@a9fm.official" class="social-card"><svg class="icon"><use href="#i-tiktok"></use></svg><span>TikTok</span></a>
+                    <a href="https://github.com/ArturLamaev" class="social-card"><svg class="icon"><use href="#i-github"></use></svg><span>GitHub</span></a>
+                    <a href="https://www.youtube.com/channel/UCl5P2stynkIvV8bsUdaRB6A" class="social-card"><svg class="icon"><use href="#i-youtube"></use></svg><span>YouTube</span></a>
+                    <a href="https://scrobble.a9fm.lol/" target="_blank" rel="noopener" class="social-card" id="koitoLink"><svg class="icon"><use href="#i-headphones"></use></svg><span>Koito</span></a>
+                    <a href="https://anixart-app.com/profile/1876789" class="social-card"><svg class="icon"><use href="#i-film"></use></svg><span>Anixart</span></a>
+                    <a href="https://steamcommunity.com/id/a9fm/" class="social-card"><svg class="icon"><use href="#i-steam"></use></svg><span>Steam</span></a>
                 </div>
             </div>
         </section>
@@ -1448,24 +1466,6 @@
                     <div class="memoriam-title">Raspberry Pi 4B 8GB</div>
                     <div class="memoriam-date"><span class="memoriam-dot"></span>02.06.2026</div>
                     <div class="memoriam-desc">Погибла смертью храбрых — приняла 5В на 3.3В линию. Сгорела, но не сдалась. Спи спокойно, малинка.</div>
-                </div>
-            </div>
-        </section>
-
-        <section class="panel" id="links">
-            <div class="panel-head">
-                <div class="panel-title"><svg class="icon"><use href="#i-external"></use></svg> Мои другие соц.сети/мессенджеры</div>
-            </div>
-            <div class="panel-body">
-                <div class="links-grid">
-                    <a href="https://openvk.org/a9fm" class="social-card"><svg class="icon"><use href="#i-vk"></use></svg><span>oVK</span></a>
-                    <a href="https://discord.com/users/513694176613892097" class="social-card"><svg class="icon"><use href="#i-discord"></use></svg><span>Discord</span></a>
-                    <a href="https://www.tiktok.com/@a9fm.official" class="social-card"><svg class="icon"><use href="#i-tiktok"></use></svg><span>TikTok</span></a>
-                    <a href="https://github.com/ArturLamaev" class="social-card"><svg class="icon"><use href="#i-github"></use></svg><span>GitHub</span></a>
-                    <a href="https://www.youtube.com/channel/UCl5P2stynkIvV8bsUdaRB6A" class="social-card"><svg class="icon"><use href="#i-youtube"></use></svg><span>YouTube</span></a>
-                    <a href="https://scrobble.a9fm.lol/" target="_blank" rel="noopener" class="social-card" id="koitoLink"><svg class="icon"><use href="#i-headphones"></use></svg><span>Koito</span></a>
-                    <a href="https://anixart-app.com/profile/1876789" class="social-card"><svg class="icon"><use href="#i-film"></use></svg><span>Anixart</span></a>
-                    <a href="https://steamcommunity.com/id/a9fm/" class="social-card"><svg class="icon"><use href="#i-steam"></use></svg><span>Steam</span></a>
                 </div>
             </div>
         </section>
