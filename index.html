@@ -7,775 +7,638 @@
     <meta property="og:title" content="A9FM">
     <meta property="og:description" content="Официальный сайт. Что-то между прогером и скрипт-кидди.">
     <meta name="author" content="A9FM">
+    <meta name="theme-color" content="#a51f1f">
     <link rel="shortcut icon" href="assets/favico/ico.png" type="image/png">
 
     <style>
-        @font-face {
-            font-family: 'Inter';
-            font-style: normal;
-            font-weight: 400;
-            font-display: swap;
-            src: url('assets/fonts/inter/inter-regular.woff2') format('woff2');
-        }
-        @font-face {
-            font-family: 'Inter';
-            font-style: normal;
-            font-weight: 500;
-            font-display: swap;
-            src: url('assets/fonts/inter/inter-medium.woff2') format('woff2');
-        }
-        @font-face {
-            font-family: 'Inter';
-            font-style: normal;
-            font-weight: 600;
-            font-display: swap;
-            src: url('assets/fonts/inter/inter-semibold.woff2') format('woff2');
-        }
-        @font-face {
-            font-family: 'Inter';
-            font-style: normal;
-            font-weight: 700;
-            font-display: swap;
-            src: url('assets/fonts/inter/inter-bold.woff2') format('woff2');
-        }
-        @font-face {
-            font-family: 'Inter';
-            font-style: normal;
-            font-weight: 800;
-            font-display: swap;
-            src: url('assets/fonts/inter/inter-extrabold.woff2') format('woff2');
+        :root {
+            --red: #c42b2b;
+            --red-bright: #ff3b3b;
+            --red-light: #ff8f8f;
+            --bg: #dfe4ec;
+            --panel: #ffffff;
+            --border: #c4ccd6;
+            --border-light: #dde2ea;
+            --text: #2b2f36;
+            --muted: #6b7280;
+            --faint: #8a919c;
         }
 
         * {
             margin: 0;
             padding: 0;
             box-sizing: border-box;
+            border-radius: 0 !important;
         }
 
+        html { -webkit-text-size-adjust: 100%; }
+
         body {
-            background: #0B0D15;
-            background-image: radial-gradient(circle at 25% 0%, rgba(255, 59, 59, 0.08) 0%, rgba(11, 13, 21, 1) 70%);
-            color: #E2E4F0;
-            font-family: 'Inter', sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            font-family: Tahoma, Verdana, "Segoe UI", Arial, sans-serif;
+            font-size: 13px;
             line-height: 1.5;
             min-height: 100vh;
         }
 
-        ::-webkit-scrollbar { width: 8px; }
-        ::-webkit-scrollbar-track { background: #1A1D2E; }
-        ::-webkit-scrollbar-thumb { background: #FF3B3B; border-radius: 10px; }
+        ::selection { background: #ffb3b3; color: #2b2f36; }
 
-        .container {
-            max-width: 880px;
-            margin: 0 auto;
-            padding: 2rem 1.5rem 4rem;
-        }
+        ::-webkit-scrollbar { width: 12px; height: 12px; }
+        ::-webkit-scrollbar-track { background: #d3d9e2; border-left: 1px solid #b8c0cc; }
+        ::-webkit-scrollbar-thumb { background: #b24747; border: 1px solid #8f2a2a; }
+        ::-webkit-scrollbar-thumb:hover { background: var(--red); }
 
-        .loader {
-            position: fixed;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            background: #0B0D15;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            z-index: 1000;
-            transition: opacity 0.6s cubic-bezier(0.23, 1, 0.32, 1);
-        }
-        .loader-content { text-align: center; }
-        .loader-circle {
-            width: 48px;
-            height: 48px;
-            border: 3px solid rgba(255, 59, 59, 0.2);
-            border-top: 3px solid #FF3B3B;
-            border-radius: 50%;
-            animation: spin 0.8s cubic-bezier(0.68, -0.55, 0.265, 1.55) infinite;
-            margin: 0 auto 1rem;
-        }
-        .loader-text {
-            font-weight: 600;
-            letter-spacing: 2px;
-            background: linear-gradient(135deg, #FF3B3B, #FF8F8F);
-            -webkit-background-clip: text;
-            background-clip: text;
-            color: transparent;
-        }
-        @keyframes spin { to { transform: rotate(360deg); } }
+        a { color: var(--red); }
+        a:hover { color: var(--red-bright); }
 
-        header {
-            text-align: center;
-            margin-bottom: 2.5rem;
-        }
-        .avatar {
-            width: 128px;
-            height: 128px;
-            border-radius: 50%;
-            object-fit: cover;
-            border: 3px solid #FF3B3B;
-            box-shadow: 0 0 30px rgba(255, 59, 59, 0.3);
-            transition: transform 0.3s ease, box-shadow 0.3s ease;
-            margin-bottom: 1.2rem;
-        }
-        .avatar:hover {
-            transform: scale(1.02);
-            box-shadow: 0 0 40px rgba(255, 59, 59, 0.5);
-        }
-        h1 {
-            font-size: 2.8rem;
-            font-weight: 800;
-            background: linear-gradient(135deg, #FFFFFF, #FF8F8F);
-            -webkit-background-clip: text;
-            background-clip: text;
-            color: transparent;
-            letter-spacing: -0.02em;
-            margin-bottom: 0.5rem;
-        }
-        .typewriter {
-            font-size: 1.2rem;
-            color: #A0A3C0;
-            min-height: 3rem;
-            font-weight: 500;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            gap: 4px;
-        }
-        .typewriter-text {
-            display: inline-block;
-        }
-        .typewriter-cursor {
-            display: inline-block;
-            width: 2px;
-            height: 1.2em;
-            background-color: #FF3B3B;
-            animation: blink 1s step-end infinite;
-            margin-left: 2px;
-            vertical-align: middle;
-        }
-        @keyframes blink { 50% { opacity: 0; } }
-
-        .links-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
-            gap: 1rem;
-            margin: 2rem 0;
-        }
-        .social-card {
-            background: rgba(18, 21, 32, 0.6);
-            backdrop-filter: blur(4px);
-            border: 1px solid rgba(255, 59, 59, 0.2);
-            border-radius: 1rem;
-            padding: 0.8rem 0.5rem;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            gap: 0.7rem;
-            color: #E2E4F0;
-            text-decoration: none;
-            font-weight: 600;
-            transition: all 0.25s ease;
-            position: relative;
-            overflow: hidden;
-            animation: cardAppear 0.4s cubic-bezier(0.2, 0.9, 0.4, 1.1) backwards;
-        }
         .icon {
             width: 1.1em;
             height: 1.1em;
             flex: 0 0 auto;
             display: inline-block;
             vertical-align: -0.15em;
-            transition: transform 0.2s ease;
         }
-        .social-card .icon {
-            width: 24px;
-            height: 24px;
-            flex: 0 0 24px;
-            z-index: 1;
-        }
-        .social-card:hover {
-            background: #FF3B3B;
-            border-color: #FF3B3B;
-            transform: translateY(-3px);
-            box-shadow: 0 8px 20px rgba(255, 59, 59, 0.3);
-            color: white;
-        }
-        .social-card:hover .icon { transform: scale(1.1); }
-        .social-card:active { transform: scale(0.97); transition: 0.05s; }
-        .widget-title .icon {
-            width: 1.15rem;
-            height: 1.15rem;
-            color: #FF3B3B;
-        }
-        .ctrl-btn .icon { width: 20px; height: 20px; }
-        .project-icon .icon { width: 20px; height: 20px; }
-        .track-cover .icon { width: 26px; height: 26px; }
-        .copy-btn .icon { width: 1em; height: 1em; vertical-align: -0.1em; }
-        .ripple {
-            position: absolute;
-            border-radius: 50%;
-            background: rgba(255, 255, 255, 0.5);
-            transform: scale(0);
-            animation: ripple-animation 0.6s ease-out;
-            pointer-events: none;
-        }
-        @keyframes ripple-animation {
-            to { transform: scale(6); opacity: 0; }
-        }
-        @keyframes cardAppear {
-            from { opacity: 0; transform: translateY(20px); }
-            to { opacity: 1; transform: translateY(0); }
-        }
-        .social-card:nth-child(1) { animation-delay: 0.02s; }
-        .social-card:nth-child(2) { animation-delay: 0.04s; }
-        .social-card:nth-child(3) { animation-delay: 0.06s; }
-        .social-card:nth-child(4) { animation-delay: 0.08s; }
-        .social-card:nth-child(5) { animation-delay: 0.10s; }
-        .social-card:nth-child(6) { animation-delay: 0.12s; }
-        .social-card:nth-child(7) { animation-delay: 0.14s; }
-        .social-card:nth-child(8) { animation-delay: 0.16s; }
-        .social-card:nth-child(9) { animation-delay: 0.18s; }
-        .social-card:nth-child(10) { animation-delay: 0.20s; }
-        .social-card:nth-child(11) { animation-delay: 0.22s; }
 
-        .music-widget {
-            background: rgba(12, 15, 24, 0.8);
-            border-radius: 1.5rem;
-            border: 1px solid rgba(255, 59, 59, 0.4);
-            padding: 1.5rem;
-            margin-bottom: 2rem;
-            transition: all 0.2s;
+        /* --- верхняя панель в духе старых соцсетей --- */
+        .topbar {
+            background: linear-gradient(#c93a3a 0%, #a51f1f 55%, #8c1717 100%);
+            border-bottom: 2px solid #6f1010;
+            color: #fff;
+            box-shadow: 0 2px 0 rgba(0, 0, 0, 0.10);
         }
-        .widget-header {
+        .topbar-inner {
+            max-width: 980px;
+            margin: 0 auto;
+            padding: 0 12px;
+            min-height: 44px;
+            display: flex;
+            align-items: stretch;
+            gap: 12px;
+        }
+        .brand {
+            display: flex;
+            align-items: center;
+            padding: 0 16px 0 2px;
+            color: #fff;
+            text-decoration: none;
+            font-size: 21px;
+            font-weight: bold;
+            letter-spacing: 1px;
+            text-shadow: 1px 1px 0 rgba(0, 0, 0, 0.35);
+            white-space: nowrap;
+        }
+        .brand:hover { color: #ffe3e3; }
+        .topnav {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: stretch;
+            flex: 1;
+            min-width: 0;
+        }
+        .topnav a {
+            display: flex;
+            align-items: center;
+            padding: 0 12px;
+            color: #f3dede;
+            text-decoration: none;
+            font-size: 12px;
+            font-weight: bold;
+            border-left: 1px solid rgba(255, 255, 255, 0.14);
+            white-space: nowrap;
+        }
+        .topnav a:hover {
+            background: rgba(0, 0, 0, 0.18);
+            color: #fff;
+            text-decoration: underline;
+        }
+        .topbar-host {
+            display: flex;
+            align-items: center;
+            font-size: 11px;
+            color: #f0c9c9;
+            white-space: nowrap;
+        }
+
+        .subbar {
+            background: #eef1f5;
+            border-bottom: 1px solid #c8cfd9;
+            font-size: 11px;
+            color: #6b7280;
+        }
+        .subbar-inner {
+            max-width: 980px;
+            margin: 0 auto;
+            padding: 4px 12px;
             display: flex;
             justify-content: space-between;
-            align-items: baseline;
-            flex-wrap: wrap;
-            margin-bottom: 1rem;
+            gap: 10px;
         }
-        .widget-title {
-            font-weight: 700;
-            font-size: 1.2rem;
+        .subbar .sep { color: #a4abb6; padding: 0 2px; }
+        .subbar-right { color: #8a919c; }
+
+        /* --- каркас --- */
+        .page {
+            max-width: 980px;
+            margin: 14px auto 0;
+            padding: 0 12px 28px;
+            display: grid;
+            grid-template-columns: 222px minmax(0, 1fr);
+            gap: 14px;
+            align-items: start;
+        }
+        .sidebar, .content {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            min-width: 0;
+        }
+
+        .panel {
+            background: var(--panel);
+            border: 1px solid var(--border);
+            box-shadow: 2px 2px 0 rgba(70, 82, 102, 0.10);
+        }
+        .panel-head {
             display: flex;
             align-items: center;
-            gap: 0.5rem;
+            justify-content: space-between;
+            gap: 10px;
+            padding: 7px 11px;
+            background: linear-gradient(#f8fafc, #e5eaf0);
+            border-bottom: 1px solid var(--border);
+            box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.8);
+            color: #3a3f48;
         }
+        .panel-title {
+            display: flex;
+            align-items: center;
+            gap: 7px;
+            font-size: 12px;
+            font-weight: bold;
+            letter-spacing: 0.01em;
+        }
+        .panel-title .icon { width: 15px; height: 15px; color: var(--red); }
+        .panel-head-red {
+            background: linear-gradient(#c93a3a 0%, #a51f1f 60%, #971b1b 100%);
+            border-bottom-color: #7a1212;
+            box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.22);
+            color: #fff;
+        }
+        .panel-head-red .panel-title .icon { color: #ffd7d7; }
+        .panel-body { padding: 12px; }
+
+        /* --- профиль в сайдбаре --- */
+        .profile-card { border-top: 3px solid var(--red-bright); }
+        .profile-body { padding: 14px 12px 12px; text-align: center; }
+        .avatar {
+            display: block;
+            width: 148px;
+            height: 148px;
+            margin: 0 auto 10px;
+            object-fit: cover;
+            background: #fff;
+            border: 1px solid #aeb6c2;
+            padding: 3px;
+            box-shadow: 3px 3px 0 #d7dde6;
+        }
+        .profile-name {
+            font-size: 22px;
+            line-height: 1.15;
+            font-weight: bold;
+            letter-spacing: 1px;
+            color: #2b2f36;
+        }
+        .profile-login {
+            font-size: 11px;
+            color: var(--faint);
+            margin: 2px 0 9px;
+        }
+        .typewriter {
+            min-height: 3.2em;
+            padding-top: 8px;
+            border-top: 1px dotted #c8ced8;
+            color: #4f5662;
+            font-size: 12px;
+            line-height: 1.4;
+            display: flex;
+            align-items: flex-start;
+            justify-content: center;
+            gap: 2px;
+            text-align: left;
+        }
+        .typewriter-text { word-break: break-word; }
+        .typewriter-cursor {
+            display: inline-block;
+            width: 2px;
+            height: 1.1em;
+            margin-top: 1px;
+            background: var(--red-bright);
+            flex: 0 0 2px;
+            animation: blink 1s step-end infinite;
+        }
+        @keyframes blink { 50% { opacity: 0; } }
+
+        /* --- боковое меню --- */
+        .side-nav-list { list-style: none; }
+        .side-nav-list a {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            padding: 7px 11px;
+            color: #333842;
+            font-size: 12px;
+            font-weight: bold;
+            text-decoration: none;
+            border-bottom: 1px dotted #d4dae3;
+            border-left: 3px solid transparent;
+        }
+        .side-nav-list li:last-child a { border-bottom: 0; }
+        .side-nav-list a .icon { width: 14px; height: 14px; color: var(--red); }
+        .side-nav-list a:hover {
+            background: #fdf3f3;
+            color: var(--red);
+            border-left-color: var(--red-bright);
+        }
+
+        /* --- блок "обо мне" --- */
+        .about-text { font-size: 13px; }
+        .now-line {
+            margin-top: 9px;
+            padding-top: 8px;
+            border-top: 1px dashed #c8ced8;
+            font-size: 12px;
+            color: #5c6470;
+        }
+        .now-dot {
+            display: inline-block;
+            width: 8px;
+            height: 8px;
+            margin-right: 6px;
+            background: #2f9e44;
+            border: 1px solid #1e6b2e;
+            vertical-align: 0;
+        }
+
+        /* --- ссылки на соцсети --- */
+        .links-grid {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 6px;
+        }
+        .social-card {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            padding: 8px 9px;
+            background: #fafbfc;
+            border: 1px solid #d3d9e2;
+            color: #333842;
+            font-size: 12px;
+            font-weight: bold;
+            text-decoration: none;
+            min-width: 0;
+        }
+        .social-card .icon { width: 16px; height: 16px; color: var(--red); }
+        .social-card span {
+            min-width: 0;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            white-space: nowrap;
+        }
+        .social-card:hover {
+            background: #fff;
+            border-color: var(--red-bright);
+            color: var(--red);
+            box-shadow: 2px 2px 0 rgba(196, 43, 43, 0.20);
+        }
+        .social-card:hover .icon { color: var(--red-bright); }
+
+        /* --- виджет "сейчас слушаю" --- */
         .track-row {
             display: flex;
-            gap: 1.2rem;
             align-items: center;
-            flex-wrap: wrap;
+            gap: 12px;
+            min-height: 84px;
         }
         .track-cover {
-            width: 70px;
-            height: 70px;
-            border-radius: 14px;
-            background: #1F2335;
+            width: 84px;
+            height: 84px;
+            flex: 0 0 84px;
+            background: #eef1f5;
+            border: 1px solid #b3bbc7;
             display: flex;
             align-items: center;
             justify-content: center;
             overflow: hidden;
-            flex-shrink: 0;
+            color: var(--red);
         }
-        .track-info {
-            flex: 2;
-            min-width: 160px;
+        .track-cover .icon { width: 28px; height: 28px; }
+        .track-cover img { width: 100%; height: 100%; object-fit: cover; display: block; }
+        .track-info { flex: 1; min-width: 0; }
+        .track-name {
+            font-size: 15px;
+            font-weight: bold;
+            line-height: 1.3;
+            color: #22262d;
+            overflow-wrap: anywhere;
         }
-        .track-name { font-weight: 800; font-size: 1.2rem; }
-        .track-artist { color: #A0A3C0; font-size: 0.9rem; }
-        .track-album { font-size: 0.8rem; color: #7A7D9E; }
-        .last-play-date { font-size: 0.7rem; color: #55587A; margin-top: 4px; }
-        .track-controls { display: flex; gap: 0.6rem; }
+        .track-artist {
+            font-size: 12px;
+            font-weight: bold;
+            color: var(--red);
+            overflow-wrap: anywhere;
+        }
+        .track-album {
+            font-size: 11px;
+            color: #777f8c;
+            overflow-wrap: anywhere;
+        }
+        .last-play-date {
+            font-size: 10px;
+            color: var(--faint);
+            margin-top: 3px;
+        }
+        .track-controls { display: flex; gap: 6px; flex: 0 0 auto; }
         .ctrl-btn {
-            background: rgba(255, 59, 59, 0.2);
-            border-radius: 50%;
-            width: 40px;
-            height: 40px;
+            width: 34px;
+            height: 34px;
+            padding: 0;
             display: flex;
             align-items: center;
             justify-content: center;
+            background: linear-gradient(#ffffff, #e2e7ee);
+            border: 1px solid #aeb6c2;
+            box-shadow: inset 0 1px 0 #fff;
+            color: #4a505a;
             cursor: pointer;
-            transition: 0.2s;
-            color: white;
+            font: inherit;
         }
+        .ctrl-btn .icon { width: 16px; height: 16px; }
         .ctrl-btn:hover {
-            background: #FF3B3B;
-            transform: scale(1.05);
+            background: linear-gradient(#fff7f7, #ffe1e1);
+            border-color: var(--red-bright);
+            color: var(--red-bright);
         }
+        .ctrl-btn:active {
+            background: #d9dee6;
+            box-shadow: inset 1px 1px 0 rgba(0, 0, 0, 0.15);
+            transform: translate(1px, 1px);
+        }
+        .track-content-wrapper {
+            transition: opacity 0.2s ease;
+            will-change: opacity;
+        }
+        .fade-out { opacity: 0; }
+        .fade-in { opacity: 1; }
+        #noTrackMsg { padding: 2px 0; font-size: 12px; color: #555d69; }
+        #noTrackMsg small { color: var(--faint); }
+
         .visualizer {
             display: flex;
             align-items: flex-end;
-            justify-content: space-between;
-            gap: 4px;
+            gap: 2px;
             width: 100%;
-            margin-top: 1.5rem;
-            height: 70px;
+            height: 62px;
+            margin-top: 12px;
+            padding: 4px 4px 0;
+            background: #17191e;
+            border: 1px solid #b3bbc7;
+            box-shadow: inset 1px 1px 0 rgba(0, 0, 0, 0.5);
+            overflow: hidden;
         }
         .viz-bar {
             flex: 1;
-            background: linear-gradient(to top, #FF3B3B, #FF8F8F);
-            border-radius: 4px 4px 0 0;
+            min-width: 0;
             height: 5px;
             min-height: 5px;
-            transition: height 0.08s ease-out;
+            background: linear-gradient(to top, #ff3b3b, #ff8f8f);
+            transition: height 0.08s linear;
             will-change: height;
         }
+
         .debug-area {
-            margin-top: 1rem;
-            font-size: 0.7rem;
-            color: #6C6F8C;
-            text-align: center;
+            margin-top: 10px;
+            padding-top: 8px;
+            border-top: 1px dotted #d3d9e2;
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 8px;
         }
         .debug-btn {
-            background: none;
-            border: 1px solid #2A2E45;
-            padding: 0.2rem 0.8rem;
-            border-radius: 30px;
+            background: linear-gradient(#ffffff, #e4e8ee);
+            border: 1px solid #b3bbc7;
+            padding: 3px 8px;
+            font: inherit;
+            font-size: 11px;
+            color: #555d69;
             cursor: pointer;
-            font-size: 0.7rem;
-            transition: 0.2s;
-            color: #AAA;
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+        }
+        .debug-btn .icon { width: 12px; height: 12px; }
+        .debug-btn:hover { border-color: var(--red-bright); color: var(--red); }
+        .last-updated {
+            margin-left: auto;
+            font-size: 10px;
+            color: var(--faint);
         }
         .debug-panel {
-            background: #0A0C12;
-            border-radius: 12px;
-            padding: 0.7rem;
-            margin-top: 0.7rem;
-            font-family: monospace;
+            width: 100%;
+            flex-basis: 100%;
+            background: #15171c;
+            color: #ffb3b3;
+            border: 1px solid #000;
+            padding: 7px 8px;
+            font-family: Consolas, "Courier New", monospace;
             font-size: 11px;
-            max-height: 150px;
+            line-height: 1.4;
+            max-height: 140px;
             overflow-y: auto;
             display: none;
             text-align: left;
         }
         .show-debug { display: block; }
-        .track-content-wrapper {
-            transition: opacity 0.3s ease, transform 0.3s ease;
-            will-change: opacity, transform;
-        }
-        .fade-out { opacity: 0; transform: translateY(-6px); }
-        .fade-in { opacity: 1; transform: translateY(0); }
 
-        .info-card {
-            background: rgba(16, 18, 27, 0.6);
-            border-radius: 1.5rem;
-            padding: 1.4rem;
-            margin-bottom: 1.5rem;
-            border: 1px solid rgba(255, 255, 255, 0.05);
-            transition: 0.2s;
-        }
-        .info-card h3 {
-            font-size: 1.25rem;
-            margin-bottom: 0.8rem;
-            display: flex;
-            align-items: center;
-            gap: 0.5rem;
-            color: #FF8F8F;
-        }
-        .tag-group {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 0.5rem;
-            margin-top: 0.8rem;
-        }
-        .tag {
-            background: rgba(255, 59, 59, 0.12);
-            padding: 0.2rem 0.8rem;
-            border-radius: 20px;
-            font-size: 0.8rem;
-            border: 1px solid rgba(255, 59, 59, 0.3);
-        }
-        .projects-grid {
-            display: grid;
-            grid-template-columns: repeat(2, minmax(0, 1fr));
-            gap: 0.8rem;
-            margin-top: 0.9rem;
-        }
-        .project-item {
-            display: flex;
-            align-items: center;
-            gap: 0.85rem;
-            padding: 0.9rem;
-            background: rgba(12, 15, 24, 0.6);
-            border: 1px solid rgba(255, 59, 59, 0.18);
-            border-radius: 1rem;
-            text-decoration: none;
-            color: inherit;
-            transition: border-color 0.2s, background 0.2s, transform 0.2s;
-        }
-        .project-item:hover {
-            border-color: #FF3B3B;
-            background: rgba(30, 33, 48, 0.75);
-            transform: translateY(-2px);
-            box-shadow: 0 8px 24px rgba(255, 59, 59, 0.12);
-        }
-        .projects-grid > .project-item:last-child:nth-child(odd) {
-            grid-column: 1 / -1;
-        }
-        .project-icon {
-            flex: 0 0 42px;
-            width: 42px;
-            height: 42px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            border-radius: 12px;
-            background: rgba(255, 59, 59, 0.12);
-            border: 1px solid rgba(255, 59, 59, 0.3);
-            color: #FF8F8F;
-            font-size: 1.05rem;
-            transition: background 0.2s, color 0.2s;
-        }
-        .project-item:hover .project-icon {
-            background: #FF3B3B;
-            color: #0B0D15;
-        }
-        .project-body { min-width: 0; }
-        .project-name {
-            display: block;
-            font-weight: 700;
-            font-size: 1rem;
-            line-height: 1.25;
-            color: white;
-        }
-        .project-desc {
-            display: block;
-            font-size: 0.75rem;
-            line-height: 1.35;
-            color: #9A9DB8;
-            margin-top: 2px;
-        }
-        .project-item:hover .project-name { color: #FF8F8F; }
-        .projects-more {
-            margin-top: 0.9rem;
-            text-align: right;
-            font-size: 0.8rem;
-        }
-        .projects-more a {
-            color: #FF8F8F;
-            text-decoration: none;
-        }
-        .projects-more a:hover { color: white; }
-        .now-line {
-            margin-top: 1rem;
-            padding-top: 0.9rem;
-            border-top: 1px dashed #2A2E45;
-            font-size: 0.85rem;
-            color: #9A9DB8;
-        }
-        .now-dot {
-            display: inline-block;
-            width: 7px;
-            height: 7px;
-            border-radius: 50%;
-            background: #4ADE80;
-            margin-right: 7px;
-            box-shadow: 0 0 8px rgba(74, 222, 128, 0.7);
-            vertical-align: middle;
-        }
-        .footer-quote {
-            margin-top: 3rem;
-            text-align: center;
-            font-size: 0.8rem;
-            color: #4F5270;
-            border-top: 1px dashed #2A2E45;
-            padding-top: 1.8rem;
-        }
-
-        /* донаты */
-        .donation-card {
-            background: rgba(12, 15, 24, 0.8);
-            border-radius: 1.5rem;
-            border: 1px solid rgba(255, 59, 59, 0.4);
-            padding: 1.5rem;
-            margin-bottom: 1.5rem;
-        }
-        .donation-item {
-            background: rgba(18, 21, 32, 0.6);
-            border-radius: 1rem;
-            padding: 1rem;
-            margin-bottom: 1rem;
-            border: 1px solid rgba(255, 59, 59, 0.2);
-            transition: all 0.2s;
-        }
-        .donation-item:hover {
-            border-color: #FF3B3B;
-            background: rgba(30, 33, 48, 0.8);
-        }
-        .donation-label {
-            font-weight: 600;
-            margin-bottom: 8px;
-            color: #FF8F8F;
-            display: flex;
-            align-items: center;
-            gap: 8px;
-        }
-        .address-container {
-            display: flex;
-            align-items: center;
-            gap: 10px;
-            flex-wrap: wrap;
-        }
-        .address-code {
-            background: rgba(0, 0, 0, 0.5);
-            padding: 8px 12px;
-            border-radius: 10px;
-            font-family: monospace;
-            font-size: 0.85rem;
-            word-break: break-all;
-            flex: 1;
-            color: #ddd;
-        }
-        .copy-btn {
-            background: rgba(255, 59, 59, 0.2);
-            border: 1px solid #FF3B3B;
-            padding: 8px 16px;
-            border-radius: 10px;
-            cursor: pointer;
-            font-size: 0.85rem;
-            font-weight: 500;
-            color: white;
-            transition: all 0.2s;
-            display: inline-flex;
-            align-items: center;
-            gap: 6px;
-        }
-        .copy-btn:hover {
-            background: #FF3B3B;
-            transform: translateY(-2px);
-        }
-        .copy-btn:active { transform: scale(0.96); }
-        .copy-toast {
-            position: fixed;
-            bottom: 20px;
-            left: 50%;
-            transform: translateX(-50%);
-            background: #FF3B3B;
-            color: white;
-            padding: 8px 20px;
-            border-radius: 30px;
-            font-size: 0.85rem;
-            font-weight: 500;
-            z-index: 999;
-            opacity: 0;
-            transition: opacity 0.2s;
-            pointer-events: none;
-        }
-
-        /* статистика прослушиваний */
-        .stats-card {
-            background: rgba(12, 15, 24, 0.8);
-            border-radius: 1.5rem;
-            border: 1px solid rgba(255, 59, 59, 0.4);
-            padding: 1.5rem;
-            margin-bottom: 2rem;
-        }
+        /* --- статистика --- */
         .stats-grid {
             display: grid;
             grid-template-columns: repeat(4, minmax(0, 1fr));
-            gap: 0.75rem;
+            gap: 1px;
+            background: var(--border);
+            border: 1px solid var(--border);
         }
         .stat-tile {
-            background: rgba(18, 21, 32, 0.6);
-            border: 1px solid rgba(255, 59, 59, 0.18);
-            border-radius: 1rem;
-            padding: 0.8rem 0.6rem;
+            background: #fff;
+            padding: 9px 5px 8px;
             text-align: center;
-            transition: border-color 0.2s, background 0.2s;
+            min-width: 0;
         }
-        .stat-tile:hover {
-            border-color: rgba(255, 59, 59, 0.5);
-            background: rgba(24, 27, 42, 0.75);
-        }
+        .stat-tile:hover { background: #fff8f8; }
         .stat-value {
-            font-size: 1.35rem;
-            font-weight: 800;
+            font-size: 16px;
+            font-weight: bold;
             line-height: 1.2;
-            letter-spacing: -0.01em;
-            background: linear-gradient(135deg, #FFFFFF, #FF8F8F);
-            -webkit-background-clip: text;
-            background-clip: text;
-            color: transparent;
+            color: #b02020;
             white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
         }
         .stat-label {
-            font-size: 0.7rem;
-            color: #9A9DB8;
-            margin-top: 4px;
+            font-size: 10px;
+            color: #777f8c;
+            margin-top: 3px;
             line-height: 1.3;
         }
-        .stats-activity {
-            margin-top: 1.1rem;
-        }
+
+        .stats-activity { margin-top: 12px; }
         .activity-head {
             display: flex;
             justify-content: space-between;
             align-items: baseline;
-            gap: 0.5rem;
+            gap: 8px;
             flex-wrap: wrap;
-            font-size: 0.72rem;
-            color: #9A9DB8;
-            margin-bottom: 0.45rem;
+            font-size: 11px;
+            color: var(--muted);
+            margin-bottom: 4px;
         }
-        .activity-head strong { color: #FF8F8F; font-weight: 600; }
+        .activity-head strong { color: var(--red); }
         .activity-bars {
             display: flex;
             align-items: flex-end;
-            gap: 2px;
-            height: 56px;
+            gap: 1px;
+            height: 58px;
+            padding: 3px 3px 0;
+            background: #f4f6f9;
+            border: 1px solid #d3d9e2;
         }
         .activity-bar {
             flex: 1;
+            min-width: 0;
             min-height: 2px;
-            border-radius: 2px 2px 0 0;
-            background: linear-gradient(to top, #FF3B3B, #FF8F8F);
-            opacity: 0.85;
-            transition: opacity 0.15s;
+            background: linear-gradient(to top, #c42b2b, #ff6b6b);
+            opacity: 0.9;
         }
-        .activity-bar:hover { opacity: 1; }
-        .activity-bar.zero { opacity: 0.18; }
+        .activity-bar:hover { opacity: 1; background: var(--red-bright); }
+        .activity-bar.zero { opacity: 0.16; }
+
         .stats-columns {
             display: grid;
             grid-template-columns: repeat(3, minmax(0, 1fr));
-            gap: 1.1rem;
-            margin-top: 1.2rem;
+            gap: 12px;
+            margin-top: 12px;
+        }
+        .stats-col {
+            min-width: 0;
+            background: #fcfcfd;
+            border: 1px solid var(--border-light);
         }
         .stats-col-title {
-            font-size: 0.72rem;
+            font-size: 10px;
             text-transform: uppercase;
-            letter-spacing: 0.07em;
-            color: #FF8F8F;
-            font-weight: 700;
-            margin-bottom: 0.55rem;
+            letter-spacing: 0.06em;
+            font-weight: bold;
+            color: #8f1d1d;
+            background: linear-gradient(#f3f5f8, #e5e9ef);
+            border-bottom: 1px solid #ccd3dd;
+            padding: 5px 8px;
         }
         .stats-list {
             list-style: none;
+            padding: 3px 6px;
             display: flex;
             flex-direction: column;
-            gap: 0.45rem;
         }
         .stats-item {
             display: flex;
             align-items: center;
-            gap: 0.55rem;
+            gap: 6px;
             min-width: 0;
+            padding: 4px 0;
+            border-bottom: 1px dotted #dde2ea;
         }
+        .stats-item:last-child { border-bottom: 0; }
         .stats-thumb {
-            width: 36px;
-            height: 36px;
-            flex: 0 0 36px;
-            border-radius: 8px;
-            background: #1F2335;
+            width: 30px;
+            height: 30px;
+            flex: 0 0 30px;
+            background: #e9edf3;
+            border: 1px solid #cfd6e1;
             overflow: hidden;
             display: flex;
             align-items: center;
             justify-content: center;
-            color: #FF3B3B;
+            color: var(--red);
         }
-        .stats-thumb img {
-            width: 100%;
-            height: 100%;
-            object-fit: cover;
-            display: block;
-        }
-        .stats-thumb .icon { width: 16px; height: 16px; }
+        .stats-thumb img { width: 100%; height: 100%; object-fit: cover; display: block; }
+        .stats-thumb .icon { width: 14px; height: 14px; }
         .stats-item-body { min-width: 0; flex: 1; }
         .stats-item-name {
-            font-size: 0.78rem;
-            font-weight: 600;
-            color: #E2E4F0;
+            font-size: 11px;
+            font-weight: bold;
+            color: #2b2f36;
             white-space: nowrap;
             overflow: hidden;
             text-overflow: ellipsis;
         }
         .stats-item-sub {
-            font-size: 0.66rem;
-            color: #7A7D9E;
+            font-size: 10px;
+            color: var(--faint);
             white-space: nowrap;
             overflow: hidden;
             text-overflow: ellipsis;
         }
         .stats-item-count {
-            font-size: 0.7rem;
-            color: #FF3B3B;
-            font-weight: 700;
+            font-size: 10px;
+            font-weight: bold;
+            color: var(--red);
             white-space: nowrap;
         }
         .stats-message {
-            grid-column: 1 / -1;
             text-align: center;
-            font-size: 0.8rem;
-            color: #7A7D9E;
-            padding: 0.6rem 0;
+            font-size: 11px;
+            color: #7a828f;
+            padding: 8px 4px;
+        }
+        .stats-grid > .stats-message {
+            grid-column: 1 / -1;
+            background: #fff;
+            padding: 14px 8px;
         }
 
-        /* скелетоны загрузки */
+        /* --- skeleton-загрузка --- */
         .skeleton {
             position: relative;
             overflow: hidden;
-            background: rgba(255, 59, 59, 0.10);
-            border-radius: 8px;
+            background: #e9edf3;
+            border: 1px solid #dce2ea;
         }
         .skeleton::after {
             content: '';
             position: absolute;
             inset: 0;
             transform: translateX(-100%);
-            background: linear-gradient(90deg, transparent, rgba(255, 143, 143, 0.22), transparent);
-            animation: skeletonSweep 1.4s ease-in-out infinite;
+            background: linear-gradient(90deg, transparent, rgba(255, 59, 59, 0.16), transparent);
+            animation: skeletonSweep 1.3s linear infinite;
         }
-        @keyframes skeletonSweep {
-            100% { transform: translateX(100%); }
-        }
+        @keyframes skeletonSweep { 100% { transform: translateX(100%); } }
         @keyframes skeletonPulse {
-            from { opacity: 0.35; }
-            to { opacity: 0.85; }
+            from { opacity: 0.45; }
+            to { opacity: 0.95; }
         }
-        .sk-value {
-            width: 72%;
-            height: 1.35rem;
-            margin: 0 auto;
-        }
-        .sk-label {
-            width: 55%;
-            height: 0.7rem;
-            margin: 8px auto 2px;
-        }
-        .sk-name {
-            width: 72%;
-            height: 0.72rem;
-            margin-bottom: 5px;
-        }
-        .sk-sub {
-            width: 42%;
-            height: 0.6rem;
-        }
-        .sk-count {
-            width: 34px;
-            height: 0.7rem;
-            flex: 0 0 34px;
-        }
-        .sk-line {
-            height: 0.72rem;
-        }
-        .sk-track-name {
-            width: 55%;
-            height: 1.1rem;
-            margin-bottom: 8px;
-        }
-        .sk-track-artist {
-            width: 35%;
-            height: 0.8rem;
-            margin-bottom: 8px;
-        }
-        .sk-track-date {
-            width: 45%;
-            height: 0.65rem;
-        }
-        .track-cover.skeleton { border-radius: 14px; }
+        .sk-value { width: 70%; height: 14px; margin: 0 auto; }
+        .sk-label { width: 55%; height: 8px; margin: 6px auto 0; }
+        .sk-name { width: 72%; height: 9px; margin-bottom: 4px; }
+        .sk-sub { width: 42%; height: 7px; }
+        .sk-count { width: 24px; height: 8px; flex: 0 0 24px; }
+        .sk-line { height: 9px; }
+        .sk-track-name { width: 55%; height: 12px; margin-bottom: 7px; }
+        .sk-track-artist { width: 35%; height: 9px; margin-bottom: 7px; }
+        .sk-track-date { width: 45%; height: 8px; }
         .activity-bar.skeleton-bar {
-            background: rgba(255, 59, 59, 0.16);
+            background: #dde3eb;
             opacity: 1;
             animation: skeletonPulse 1.2s ease-in-out infinite alternate;
         }
@@ -784,16 +647,283 @@
             .activity-bar.skeleton-bar { animation: none; }
         }
 
-        @media (max-width: 640px) {
-            .container { padding: 1rem 1rem 2rem; }
-            h1 { font-size: 2.2rem; }
-            .links-grid { grid-template-columns: 1fr 1fr; }
-            .projects-grid { grid-template-columns: 1fr; }
-            .address-code { font-size: 0.7rem; }
-            .stats-card { padding: 1.1rem; }
+        /* --- проекты --- */
+        .projects-grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 8px;
+        }
+        .project-item {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 9px 10px;
+            background: #fafbfc;
+            border: 1px solid #d3d9e2;
+            color: inherit;
+            text-decoration: none;
+            min-width: 0;
+        }
+        .project-icon {
+            flex: 0 0 36px;
+            width: 36px;
+            height: 36px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: #f6e8e8;
+            border: 1px solid #e0b4b4;
+            color: var(--red);
+        }
+        .project-icon .icon { width: 18px; height: 18px; }
+        .project-item:hover {
+            background: #fff;
+            border-color: var(--red-bright);
+            box-shadow: 2px 2px 0 rgba(196, 43, 43, 0.18);
+        }
+        .project-item:hover .project-icon {
+            background: var(--red);
+            border-color: #8f1d1d;
+            color: #fff;
+        }
+        .project-body { min-width: 0; }
+        .project-name {
+            display: block;
+            font-size: 12px;
+            font-weight: bold;
+            line-height: 1.3;
+            color: #22262d;
+        }
+        .project-item:hover .project-name { color: var(--red); text-decoration: underline; }
+        .project-desc {
+            display: block;
+            font-size: 11px;
+            line-height: 1.35;
+            color: var(--muted);
+            margin-top: 2px;
+        }
+        .projects-more {
+            margin-top: 10px;
+            padding-top: 8px;
+            border-top: 1px dotted #d3d9e2;
+            text-align: right;
+            font-size: 11px;
+        }
+        .projects-more a {
+            color: var(--red);
+            text-decoration: none;
+            font-weight: bold;
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+        }
+        .projects-more a .icon { width: 13px; height: 13px; }
+        .projects-more a:hover { text-decoration: underline; }
+
+        /* --- донаты --- */
+        .donation-item {
+            background: #fafbfc;
+            border: 1px solid #d3d9e2;
+            padding: 10px;
+            margin-bottom: 10px;
+        }
+        .donation-item:hover { border-color: #d9b0b0; background: #fffafa; }
+        .donation-label {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            font-size: 12px;
+            font-weight: bold;
+            color: var(--red);
+            margin-bottom: 6px;
+        }
+        .donation-label .icon { width: 14px; height: 14px; }
+        .address-container {
+            display: flex;
+            align-items: stretch;
+            gap: 6px;
+            flex-wrap: wrap;
+        }
+        .address-code {
+            flex: 1 1 220px;
+            min-width: 0;
+            background: #17191e;
+            color: #ffd2d2;
+            border: 1px solid #000;
+            padding: 8px 9px;
+            font-family: Consolas, "Courier New", monospace;
+            font-size: 11px;
+            line-height: 1.35;
+            word-break: break-all;
+        }
+        .copy-btn {
+            background: linear-gradient(#ffffff, #e4e8ee);
+            border: 1px solid #aeb6c2;
+            box-shadow: inset 0 1px 0 #fff;
+            padding: 8px 12px;
+            font: inherit;
+            font-size: 11px;
+            font-weight: bold;
+            color: #333842;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+            text-decoration: none;
+        }
+        .copy-btn .icon { width: 13px; height: 13px; }
+        .copy-btn:hover {
+            background: linear-gradient(#fff5f5, #ffdede);
+            border-color: var(--red-bright);
+            color: var(--red);
+        }
+        .copy-btn:active {
+            background: #dbe0e8;
+            box-shadow: inset 1px 1px 0 rgba(0, 0, 0, 0.15);
+            transform: translate(1px, 1px);
+        }
+        .copy-btn-full { width: 100%; }
+        .donation-note {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 5px;
+            font-size: 11px;
+            color: #7a828f;
+            margin-top: 2px;
+        }
+        .donation-note .icon { width: 13px; height: 13px; }
+
+        /* --- in memoriam --- */
+        .memoriam-body {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            flex-wrap: wrap;
+        }
+        .memoriam-icon { font-size: 34px; line-height: 1; opacity: 0.7; }
+        .memoriam-text-wrap { flex: 1; min-width: 200px; }
+        .memoriam-title { font-size: 14px; font-weight: bold; color: #2b2f36; }
+        .memoriam-date { font-size: 11px; color: var(--muted); margin-top: 2px; }
+        .memoriam-dot {
+            display: inline-block;
+            width: 7px;
+            height: 7px;
+            margin-right: 5px;
+            background: var(--red-bright);
+            vertical-align: 0;
+        }
+        .memoriam-desc {
+            font-size: 11px;
+            color: #5c6470;
+            margin-top: 4px;
+            max-width: 460px;
+        }
+
+        /* --- подвал --- */
+        .footer-quote {
+            text-align: center;
+            font-size: 11px;
+            color: var(--muted);
+            border-top: 1px dotted #b9c1cc;
+            padding: 12px 0 2px;
+        }
+        .footer-copy {
+            text-align: center;
+            font-size: 10px;
+            color: var(--faint);
+            margin-top: 3px;
+        }
+
+        .copy-toast {
+            position: fixed;
+            left: 50%;
+            bottom: 18px;
+            transform: translateX(-50%);
+            background: #b32323;
+            color: #fff;
+            border: 2px solid #7c1414;
+            box-shadow: 3px 3px 0 rgba(0, 0, 0, 0.25);
+            padding: 8px 16px;
+            font-size: 12px;
+            font-weight: bold;
+            z-index: 999;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.15s;
+            white-space: nowrap;
+        }
+
+        @media (max-width: 760px) {
+            .topbar-inner { flex-wrap: wrap; gap: 0; padding: 0 8px; }
+            .brand { min-height: 40px; padding: 0 12px 0 4px; font-size: 19px; }
+            .topbar-host { display: none; }
+            .topnav {
+                flex-basis: 100%;
+                border-top: 1px solid rgba(255, 255, 255, 0.18);
+                overflow-x: auto;
+                flex-wrap: nowrap;
+            }
+            .topnav a { padding: 8px 10px; border-left: 0; border-right: 1px solid rgba(255, 255, 255, 0.12); }
+            .subbar-right { display: none; }
+            .page {
+                grid-template-columns: 1fr;
+                gap: 10px;
+                margin-top: 10px;
+                padding: 0 8px 22px;
+            }
+            .sidebar, .content { gap: 10px; }
+            .profile-body {
+                display: grid;
+                grid-template-columns: 84px minmax(0, 1fr);
+                column-gap: 12px;
+                align-items: center;
+                text-align: left;
+                padding: 10px;
+            }
+            .avatar {
+                width: 84px;
+                height: 84px;
+                margin: 0;
+                grid-row: 1 / span 3;
+            }
+            .profile-name { font-size: 19px; }
+            .profile-login { margin: 1px 0 4px; }
+            .typewriter {
+                grid-column: 2;
+                min-height: 2.8em;
+                padding-top: 5px;
+                justify-content: flex-start;
+                font-size: 11px;
+                border-top: 1px dotted #c8ced8;
+            }
+            .side-nav .panel-head { display: none; }
+            .side-nav-list { display: flex; flex-wrap: wrap; }
+            .side-nav-list li { flex: 1 1 auto; }
+            .side-nav-list a {
+                justify-content: center;
+                padding: 7px 8px;
+                border-bottom: 0;
+                border-right: 1px dotted #d4dae3;
+                border-left: 0;
+                white-space: nowrap;
+            }
+            .side-nav-list li:last-child a { border-right: 0; }
+            .side-nav-list a:hover { border-left-color: transparent; }
+            .links-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+            .panel-body { padding: 10px; }
             .stats-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
             .stats-columns { grid-template-columns: 1fr; }
-            .stat-value { font-size: 1.2rem; }
+            .stat-value { font-size: 15px; }
+            .projects-grid { grid-template-columns: 1fr; }
+            .track-row { gap: 10px; }
+            .track-cover { width: 72px; height: 72px; flex-basis: 72px; }
+            .track-name { font-size: 14px; }
+            .track-controls { flex-direction: column; }
+            .ctrl-btn { width: 32px; height: 30px; }
+            .visualizer { height: 54px; gap: 1px; padding: 3px 3px 0; }
+            .copy-toast { bottom: 10px; }
         }
     </style>
 </head>
@@ -912,305 +1042,346 @@
     </defs>
 </svg>
 
-<div class="loader" id="loader">
-    <div class="loader-content">
-        <div class="loader-circle"></div>
-        <div class="loader-text">A9FM // INIT</div>
+<header class="topbar">
+    <div class="topbar-inner">
+        <a class="brand" href="/">A9FM</a>
+        <nav class="topnav" aria-label="Разделы">
+            <a href="#about">Обо мне</a>
+            <a href="#music">Сейчас слушаю</a>
+            <a href="#stats">Статистика</a>
+            <a href="#projects">Проекты</a>
+            <a href="#links">Ссылки</a>
+            <a href="#donate">Донат</a>
+        </nav>
+        <span class="topbar-host">a9fm.lol</span>
+    </div>
+</header>
+<div class="subbar">
+    <div class="subbar-inner">
+        <span>Главная <span class="sep">»</span> Профиль</span>
+        <span class="subbar-right">A9FM • личная страница</span>
     </div>
 </div>
 
-<div class="container">
-    <header>
-        <img src="./assets/images/avatar.jpg" alt="A9FM" class="avatar">
-        <h1>A9FM</h1>
-        <div class="typewriter">
-            <span class="typewriter-text" id="dynamicText"></span>
-            <span class="typewriter-cursor"></span>
-        </div>
-    </header>
-
-    <div class="links-grid">
-        <a href="tg://resolve?domain=a9_fm" class="social-card"><svg class="icon"><use href="#i-telegram"></use></svg> Telegram</a>
-        <a href="https://openvk.org/a9fm" class="social-card"><svg class="icon"><use href="#i-vk"></use></svg> oVK</a>
-        <a href="https://discord.com/users/513694176613892097" class="social-card"><svg class="icon"><use href="#i-discord"></use></svg> Discord</a>
-        <a href="https://www.tiktok.com/@a9fm.official" class="social-card"><svg class="icon"><use href="#i-tiktok"></use></svg> TikTok</a>
-        <a href="https://github.com/ArturLamaev" class="social-card"><svg class="icon"><use href="#i-github"></use></svg> GitHub</a>
-        <a href="https://www.youtube.com/channel/UCl5P2stynkIvV8bsUdaRB6A" class="social-card"><svg class="icon"><use href="#i-youtube"></use></svg> YouTube</a>
-        <a href="https://scrobble.a9fm.lol/" target="_blank" rel="noopener" class="social-card" id="koitoLink"><svg class="icon"><use href="#i-headphones"></use></svg> Koito</a>
-        <a href="https://anixart-app.com/profile/1876789" class="social-card"><svg class="icon"><use href="#i-film"></use></svg> Anixart</a>
-        <a href="https://steamcommunity.com/id/a9fm/" class="social-card"><svg class="icon"><use href="#i-steam"></use></svg> Steam</a>
-    </div>
-
-    <div class="music-widget" id="musicWidget">
-        <div class="widget-header">
-            <div class="widget-title"><svg class="icon"><use href="#i-headphones"></use></svg> Сейчас слушаю</div>
-        </div>
-        <div id="trackContainer" style="position: relative; min-height: 130px;">
-            <div class="track-content-wrapper" id="trackContentWrapper">
-                <div class="track-row" id="trackContent" style="display: none;">
-                    <div class="track-cover" id="albumCover"><svg class="icon"><use href="#i-music"></use></svg></div>
-                    <div class="track-info">
-                        <div class="track-name" id="trackName">—</div>
-                        <div class="track-artist" id="artistName">—</div>
-                        <div class="track-album" id="albumName">—</div>
-                        <div class="last-play-date" id="lastPlayDate"></div>
-                    </div>
-                    <div class="track-controls">
-                        <div class="ctrl-btn" onclick="openKoitoProfile()" title="Открыть Koito"><svg class="icon"><use href="#i-external"></use></svg></div>
-                        <div class="ctrl-btn" onclick="refreshTrackForce()"><svg class="icon"><use href="#i-refresh"></use></svg></div>
-                    </div>
+<div class="page">
+    <aside class="sidebar">
+        <section class="panel profile-card" aria-label="Профиль">
+            <div class="profile-body">
+                <img src="./assets/images/avatar.jpg" alt="A9FM" class="avatar" width="148" height="148" decoding="async">
+                <h1 class="profile-name">A9FM</h1>
+                <div class="profile-login">@a9fm · a9fm.lol</div>
+                <div class="typewriter">
+                    <span class="typewriter-text" id="dynamicText"></span>
+                    <span class="typewriter-cursor" aria-hidden="true"></span>
                 </div>
-                <div id="noTrackMsg" style="padding: 0.25rem 0;">
-                    <div class="track-row">
-                        <div class="track-cover skeleton"></div>
-                        <div class="track-info">
-                            <div class="skeleton sk-track-name"></div>
-                            <div class="skeleton sk-track-artist"></div>
-                            <div class="skeleton sk-track-date"></div>
+            </div>
+        </section>
+
+        <nav class="panel side-nav" aria-label="Навигация">
+            <div class="panel-head">
+                <div class="panel-title"><svg class="icon"><use href="#i-arrow-right"></use></svg> Разделы</div>
+            </div>
+            <ul class="side-nav-list">
+                <li><a href="#about"><svg class="icon"><use href="#i-user"></use></svg> Обо мне</a></li>
+                <li><a href="#music"><svg class="icon"><use href="#i-headphones"></use></svg> Сейчас слушаю</a></li>
+                <li><a href="#stats"><svg class="icon"><use href="#i-chart"></use></svg> Статистика</a></li>
+                <li><a href="#projects"><svg class="icon"><use href="#i-folder"></use></svg> Мои проекты</a></li>
+                <li><a href="#donate"><svg class="icon"><use href="#i-heart"></use></svg> Поддержать</a></li>
+            </ul>
+        </nav>
+    </aside>
+
+    <main class="content">
+        <section class="panel" id="about">
+            <div class="panel-head">
+                <div class="panel-title"><svg class="icon"><use href="#i-user"></use></svg> Обо мне</div>
+            </div>
+            <div class="panel-body">
+                <p class="about-text">Школьник, Скрипт-Кидди, Вайбкодер, Диононер. Пишите в директ</p>
+                <p class="now-line"><span class="now-dot"></span>Сейчас: страдаю хуйней.</p>
+            </div>
+        </section>
+
+        <section class="panel widget" id="music">
+            <div class="panel-head panel-head-red">
+                <div class="panel-title"><svg class="icon"><use href="#i-headphones"></use></svg> Сейчас слушаю</div>
+            </div>
+            <div class="panel-body">
+                <div id="trackContainer">
+                    <div class="track-content-wrapper" id="trackContentWrapper">
+                        <div class="track-row" id="trackContent" style="display: none;">
+                            <div class="track-cover" id="albumCover"><svg class="icon"><use href="#i-music"></use></svg></div>
+                            <div class="track-info">
+                                <div class="track-name" id="trackName">—</div>
+                                <div class="track-artist" id="artistName">—</div>
+                                <div class="track-album" id="albumName">—</div>
+                                <div class="last-play-date" id="lastPlayDate"></div>
+                            </div>
+                            <div class="track-controls">
+                                <button type="button" class="ctrl-btn" onclick="openKoitoProfile()" title="Открыть Koito" aria-label="Открыть Koito"><svg class="icon"><use href="#i-external"></use></svg></button>
+                                <button type="button" class="ctrl-btn" onclick="refreshTrackForce()" title="Обновить" aria-label="Обновить"><svg class="icon"><use href="#i-refresh"></use></svg></button>
+                            </div>
+                        </div>
+                        <div id="noTrackMsg">
+                            <div class="track-row">
+                                <div class="track-cover skeleton"></div>
+                                <div class="track-info">
+                                    <div class="skeleton sk-track-name"></div>
+                                    <div class="skeleton sk-track-artist"></div>
+                                    <div class="skeleton sk-track-date"></div>
+                                </div>
+                            </div>
                         </div>
                     </div>
                 </div>
-            </div>
-        </div>
-        <div class="visualizer" id="visualizer"></div>
-        <div class="debug-area">
-            <button class="debug-btn" onclick="toggleDebugLog()"><svg class="icon"><use href="#i-bug"></use></svg> Отладка</button>
-            <div id="debugPanel" class="debug-panel"></div>
-            <div class="last-updated" id="lastUpdated" style="font-size:0.65rem; margin-top:8px;"></div>
-        </div>
-    </div>
-
-    <div class="stats-card" id="statsCard">
-        <div class="widget-header">
-            <div class="widget-title"><svg class="icon"><use href="#i-chart"></use></svg> Статистика прослушиваний</div>
-        </div>
-        <div id="statsGrid" class="stats-grid">
-            <div class="stat-tile"><div class="skeleton sk-value"></div><div class="skeleton sk-label"></div></div>
-            <div class="stat-tile"><div class="skeleton sk-value"></div><div class="skeleton sk-label"></div></div>
-            <div class="stat-tile"><div class="skeleton sk-value"></div><div class="skeleton sk-label"></div></div>
-            <div class="stat-tile"><div class="skeleton sk-value"></div><div class="skeleton sk-label"></div></div>
-            <div class="stat-tile"><div class="skeleton sk-value"></div><div class="skeleton sk-label"></div></div>
-            <div class="stat-tile"><div class="skeleton sk-value"></div><div class="skeleton sk-label"></div></div>
-            <div class="stat-tile"><div class="skeleton sk-value"></div><div class="skeleton sk-label"></div></div>
-            <div class="stat-tile"><div class="skeleton sk-value"></div><div class="skeleton sk-label"></div></div>
-        </div>
-        <div id="statsActivity" class="stats-activity">
-            <div class="activity-head">
-                <span class="skeleton sk-line" style="width:38%"></span>
-                <span class="skeleton sk-line" style="width:18%"></span>
-            </div>
-            <div class="activity-bars">
-                <div class="activity-bar skeleton-bar" style="height:42%;animation-delay:-0.00s"></div>
-                <div class="activity-bar skeleton-bar" style="height:68%;animation-delay:-0.12s"></div>
-                <div class="activity-bar skeleton-bar" style="height:55%;animation-delay:-0.24s"></div>
-                <div class="activity-bar skeleton-bar" style="height:80%;animation-delay:-0.36s"></div>
-                <div class="activity-bar skeleton-bar" style="height:63%;animation-delay:-0.48s"></div>
-                <div class="activity-bar skeleton-bar" style="height:91%;animation-delay:-0.60s"></div>
-                <div class="activity-bar skeleton-bar" style="height:47%;animation-delay:-0.72s"></div>
-                <div class="activity-bar skeleton-bar" style="height:72%;animation-delay:-0.84s"></div>
-                <div class="activity-bar skeleton-bar" style="height:60%;animation-delay:-0.00s"></div>
-                <div class="activity-bar skeleton-bar" style="height:84%;animation-delay:-0.12s"></div>
-                <div class="activity-bar skeleton-bar" style="height:51%;animation-delay:-0.24s"></div>
-                <div class="activity-bar skeleton-bar" style="height:76%;animation-delay:-0.36s"></div>
-                <div class="activity-bar skeleton-bar" style="height:66%;animation-delay:-0.48s"></div>
-                <div class="activity-bar skeleton-bar" style="height:58%;animation-delay:-0.60s"></div>
-                <div class="activity-bar skeleton-bar" style="height:88%;animation-delay:-0.72s"></div>
-                <div class="activity-bar skeleton-bar" style="height:45%;animation-delay:-0.84s"></div>
-                <div class="activity-bar skeleton-bar" style="height:70%;animation-delay:-0.00s"></div>
-                <div class="activity-bar skeleton-bar" style="height:62%;animation-delay:-0.12s"></div>
-                <div class="activity-bar skeleton-bar" style="height:79%;animation-delay:-0.24s"></div>
-                <div class="activity-bar skeleton-bar" style="height:54%;animation-delay:-0.36s"></div>
-                <div class="activity-bar skeleton-bar" style="height:83%;animation-delay:-0.48s"></div>
-                <div class="activity-bar skeleton-bar" style="height:49%;animation-delay:-0.60s"></div>
-                <div class="activity-bar skeleton-bar" style="height:73%;animation-delay:-0.72s"></div>
-                <div class="activity-bar skeleton-bar" style="height:65%;animation-delay:-0.84s"></div>
-                <div class="activity-bar skeleton-bar" style="height:57%;animation-delay:-0.00s"></div>
-                <div class="activity-bar skeleton-bar" style="height:86%;animation-delay:-0.12s"></div>
-                <div class="activity-bar skeleton-bar" style="height:44%;animation-delay:-0.24s"></div>
-                <div class="activity-bar skeleton-bar" style="height:69%;animation-delay:-0.36s"></div>
-                <div class="activity-bar skeleton-bar" style="height:61%;animation-delay:-0.48s"></div>
-                <div class="activity-bar skeleton-bar" style="height:78%;animation-delay:-0.60s"></div>
-            </div>
-        </div>
-        <div id="statsColumns" class="stats-columns">
-            <div class="stats-col">
-                <div class="stats-col-title">Топ артистов</div>
-                <ul class="stats-list">
-                    <li class="stats-item"><div class="stats-thumb skeleton"></div><div class="stats-item-body"><div class="skeleton sk-name"></div><div class="skeleton sk-sub"></div></div><div class="skeleton sk-count"></div></li>
-                    <li class="stats-item"><div class="stats-thumb skeleton"></div><div class="stats-item-body"><div class="skeleton sk-name"></div><div class="skeleton sk-sub"></div></div><div class="skeleton sk-count"></div></li>
-                    <li class="stats-item"><div class="stats-thumb skeleton"></div><div class="stats-item-body"><div class="skeleton sk-name"></div><div class="skeleton sk-sub"></div></div><div class="skeleton sk-count"></div></li>
-                    <li class="stats-item"><div class="stats-thumb skeleton"></div><div class="stats-item-body"><div class="skeleton sk-name"></div><div class="skeleton sk-sub"></div></div><div class="skeleton sk-count"></div></li>
-                    <li class="stats-item"><div class="stats-thumb skeleton"></div><div class="stats-item-body"><div class="skeleton sk-name"></div><div class="skeleton sk-sub"></div></div><div class="skeleton sk-count"></div></li>
-                </ul>
-            </div>
-            <div class="stats-col">
-                <div class="stats-col-title">Топ альбомов</div>
-                <ul class="stats-list">
-                    <li class="stats-item"><div class="stats-thumb skeleton"></div><div class="stats-item-body"><div class="skeleton sk-name"></div><div class="skeleton sk-sub"></div></div><div class="skeleton sk-count"></div></li>
-                    <li class="stats-item"><div class="stats-thumb skeleton"></div><div class="stats-item-body"><div class="skeleton sk-name"></div><div class="skeleton sk-sub"></div></div><div class="skeleton sk-count"></div></li>
-                    <li class="stats-item"><div class="stats-thumb skeleton"></div><div class="stats-item-body"><div class="skeleton sk-name"></div><div class="skeleton sk-sub"></div></div><div class="skeleton sk-count"></div></li>
-                    <li class="stats-item"><div class="stats-thumb skeleton"></div><div class="stats-item-body"><div class="skeleton sk-name"></div><div class="skeleton sk-sub"></div></div><div class="skeleton sk-count"></div></li>
-                    <li class="stats-item"><div class="stats-thumb skeleton"></div><div class="stats-item-body"><div class="skeleton sk-name"></div><div class="skeleton sk-sub"></div></div><div class="skeleton sk-count"></div></li>
-                </ul>
-            </div>
-            <div class="stats-col">
-                <div class="stats-col-title">Топ треков</div>
-                <ul class="stats-list">
-                    <li class="stats-item"><div class="stats-thumb skeleton"></div><div class="stats-item-body"><div class="skeleton sk-name"></div><div class="skeleton sk-sub"></div></div><div class="skeleton sk-count"></div></li>
-                    <li class="stats-item"><div class="stats-thumb skeleton"></div><div class="stats-item-body"><div class="skeleton sk-name"></div><div class="skeleton sk-sub"></div></div><div class="skeleton sk-count"></div></li>
-                    <li class="stats-item"><div class="stats-thumb skeleton"></div><div class="stats-item-body"><div class="skeleton sk-name"></div><div class="skeleton sk-sub"></div></div><div class="skeleton sk-count"></div></li>
-                    <li class="stats-item"><div class="stats-thumb skeleton"></div><div class="stats-item-body"><div class="skeleton sk-name"></div><div class="skeleton sk-sub"></div></div><div class="skeleton sk-count"></div></li>
-                    <li class="stats-item"><div class="stats-thumb skeleton"></div><div class="stats-item-body"><div class="skeleton sk-name"></div><div class="skeleton sk-sub"></div></div><div class="skeleton sk-count"></div></li>
-                </ul>
-            </div>
-        </div>
-    </div>
-
-    <div class="info-card">
-        <h3><svg class="icon"><use href="#i-user"></use></svg> Обо мне</h3>
-        <p>Школьник, Скрипт-Кидди, Вайбкодер, Диононер. Пишите в директ</p>
-        <p class="now-line"><span class="now-dot"></span>Сейчас: страдаю хуйней.</p>
-    </div>
-
-    <div class="info-card">
-        <h3><svg class="icon"><use href="#i-folder"></use></svg> Мои проекты</h3>
-        <div class="projects-grid">
-            <a class="project-item" href="https://github.com/FoxUserbot/FoxUserbot">
-                <span class="project-icon"><svg class="icon"><use href="#i-github"></use></svg></span>
-                <span class="project-body">
-                    <span class="project-name">FoxUserbot</span>
-                    <span class="project-desc">Telegram-юзербот на Kurigram/Pyrogram. Простая установка.</span>
-                </span>
-            </a>
-            <a class="project-item" href="https://github.com/a9fm/MSWT">
-                <span class="project-icon"><svg class="icon"><use href="#i-github"></use></svg></span>
-                <span class="project-body">
-                    <span class="project-name">MSWT</span>
-                    <span class="project-desc">Управление сервером из Telegram: команды и мониторинг.</span>
-                </span>
-            </a>
-            <a class="project-item" href="./roblox_offline/index.html">
-                <span class="project-icon"><svg class="icon"><use href="#i-gamepad"></use></svg></span>
-                <span class="project-body">
-                    <span class="project-name">Roblox Offline</span>
-                    <span class="project-desc">Антискам-база: санкционный список, правила, апелляции и сетка чатов.</span>
-                </span>
-            </a>
-            <a class="project-item" href="https://github.com/arturlamaev/wdtt-server">
-                <span class="project-icon"><svg class="icon"><use href="#i-github"></use></svg></span>
-                <span class="project-body">
-                    <span class="project-name">WDTT-SERVER</span>
-                    <span class="project-desc">Форк VPN-панели qWDTT: лимиты 10 → 10 000 ключей и устройств, установщик с nginx и сертификатами.</span>
-                </span>
-            </a>
-            <a class="project-item" href="https://git.a9fm.lol/">
-                <span class="project-icon"><svg class="icon"><use href="#i-git"></use></svg></span>
-                <span class="project-body">
-                    <span class="project-name">Forgejo</span>
-                    <span class="project-desc">Свой Git-сервер на git.a9fm.lol: репозитории и HTTPS.</span>
-                </span>
-            </a>
-            <a class="project-item" href="https://t.me/+QdzEuTh31s43OGIy" target="_blank" rel="noopener">
-                <span class="project-icon"><svg class="icon"><use href="#i-telegram"></use></svg></span>
-                <span class="project-body">
-                    <span class="project-name">Мой Блог</span>
-                    <span class="project-desc">Мой блог в Telegram.</span>
-                </span>
-            </a>
-        </div>
-        <div class="projects-more"><a href="https://git.a9fm.lol/a9fm">Все репозитории <svg class="icon"><use href="#i-arrow-right"></use></svg></a></div>
-    </div>
-
-    <div class="donation-card">
-        <h3><svg class="icon" style="color:#FF3B3B;"><use href="#i-heart"></use></svg> Поддержать донатом</h3>
-        <br>
-        <div class="donation-item">
-            <div class="donation-label"><svg class="icon"><use href="#i-coins"></use></svg> TON</div>
-            <div class="address-container">
-                <code class="address-code" id="tonAddress">UQCVK8k5aPaMoIgLiFXGB3l8lJUAPMWqkL4J4DSSs3fuywGq</code>
-                <button class="copy-btn" data-copy="tonAddress"><svg class="icon"><use href="#i-copy"></use></svg> Копировать</button>
-            </div>
-        </div>
-        <div class="donation-item">
-            <div class="donation-label"><svg class="icon" style="color:#FF3B3B;"><use href="#i-rocket"></use></svg> XRocket</div>
-            <div class="address-container">
-                <button class="copy-btn" onclick="window.open('https://telegram.me/xrocket?start=inv_oRD776nuy72mQPC', '_blank');" style="width:100%; justify-content:center;">
-                    <svg class="icon"><use href="#i-external"></use></svg> Перейти в XRocket
-                </button>
-            </div>
-        </div>
-        <div style="font-size: 0.75rem; color: #6C6F8C; text-align: center; margin-top: 0.5rem;">
-            <svg class="icon"><use href="#i-shield"></use></svg> Любая сумма важна ❤️
-        </div>
-    </div>
-
-    <div class="info-card" style="border: 2px solid rgba(255, 59, 59, 0.15); background: rgba(12, 10, 18, 0.7);">
-        <h3 style="display: flex; align-items: center; gap: 10px;">
-            <svg class="icon" style="color: #FF3B3B;"><use href="#i-cpu"></use></svg>
-            <span style="color: #A0A3C0; font-weight: 400; font-size: 0.85rem;">in memoriam</span>
-        </h3>
-        <div style="display: flex; align-items: center; gap: 1.2rem; flex-wrap: wrap; margin-top: 0.2rem;">
-            <div style="font-size: 2.5rem; line-height: 1; opacity: 0.6;">🖥️</div>
-            <div>
-                <div style="font-weight: 700; font-size: 1.2rem; color: #E2E4F0;">Raspberry Pi 4B 8GB</div>
-                <div style="font-size: 0.85rem; color: #7A7D9E; margin-top: 2px;">
-                    <span style="color: #FF3B3B;">●</span> 02.06.2026
-                </div>
-                <div style="font-size: 0.8rem; color: #55587A; margin-top: 4px; max-width: 420px;">
-                    Погибла смертью храбрых — приняла 5В на 3.3В линию.
-                    Сгорела, но не сдалась. Спи спокойно, малинка.
+                <div class="visualizer" id="visualizer" aria-hidden="true"></div>
+                <div class="debug-area">
+                    <button type="button" class="debug-btn" onclick="toggleDebugLog()"><svg class="icon"><use href="#i-bug"></use></svg> Отладка</button>
+                    <span class="last-updated" id="lastUpdated"></span>
+                    <div id="debugPanel" class="debug-panel"></div>
                 </div>
             </div>
-        </div>
-    </div>
+        </section>
 
-    <div class="footer-quote">
-        "Неблагодарность убивает энтузиазм... Навсегда!"
-    </div>
+        <section class="panel widget" id="stats">
+            <div class="panel-head panel-head-red">
+                <div class="panel-title"><svg class="icon"><use href="#i-chart"></use></svg> Статистика прослушиваний</div>
+            </div>
+            <div class="panel-body">
+                <div id="statsGrid" class="stats-grid">
+                    <div class="stat-tile"><div class="skeleton sk-value"></div><div class="skeleton sk-label"></div></div>
+                    <div class="stat-tile"><div class="skeleton sk-value"></div><div class="skeleton sk-label"></div></div>
+                    <div class="stat-tile"><div class="skeleton sk-value"></div><div class="skeleton sk-label"></div></div>
+                    <div class="stat-tile"><div class="skeleton sk-value"></div><div class="skeleton sk-label"></div></div>
+                    <div class="stat-tile"><div class="skeleton sk-value"></div><div class="skeleton sk-label"></div></div>
+                    <div class="stat-tile"><div class="skeleton sk-value"></div><div class="skeleton sk-label"></div></div>
+                    <div class="stat-tile"><div class="skeleton sk-value"></div><div class="skeleton sk-label"></div></div>
+                    <div class="stat-tile"><div class="skeleton sk-value"></div><div class="skeleton sk-label"></div></div>
+                </div>
+                <div id="statsActivity" class="stats-activity">
+                    <div class="activity-head">
+                        <span class="skeleton sk-line" style="width:38%"></span>
+                        <span class="skeleton sk-line" style="width:18%"></span>
+                    </div>
+                    <div class="activity-bars">
+                        <div class="activity-bar skeleton-bar" style="height:42%"></div>
+                        <div class="activity-bar skeleton-bar" style="height:68%"></div>
+                        <div class="activity-bar skeleton-bar" style="height:55%"></div>
+                        <div class="activity-bar skeleton-bar" style="height:80%"></div>
+                        <div class="activity-bar skeleton-bar" style="height:63%"></div>
+                        <div class="activity-bar skeleton-bar" style="height:91%"></div>
+                        <div class="activity-bar skeleton-bar" style="height:47%"></div>
+                        <div class="activity-bar skeleton-bar" style="height:72%"></div>
+                        <div class="activity-bar skeleton-bar" style="height:60%"></div>
+                        <div class="activity-bar skeleton-bar" style="height:84%"></div>
+                        <div class="activity-bar skeleton-bar" style="height:51%"></div>
+                        <div class="activity-bar skeleton-bar" style="height:76%"></div>
+                        <div class="activity-bar skeleton-bar" style="height:66%"></div>
+                        <div class="activity-bar skeleton-bar" style="height:58%"></div>
+                        <div class="activity-bar skeleton-bar" style="height:88%"></div>
+                        <div class="activity-bar skeleton-bar" style="height:45%"></div>
+                        <div class="activity-bar skeleton-bar" style="height:70%"></div>
+                        <div class="activity-bar skeleton-bar" style="height:62%"></div>
+                        <div class="activity-bar skeleton-bar" style="height:79%"></div>
+                        <div class="activity-bar skeleton-bar" style="height:54%"></div>
+                        <div class="activity-bar skeleton-bar" style="height:83%"></div>
+                        <div class="activity-bar skeleton-bar" style="height:49%"></div>
+                        <div class="activity-bar skeleton-bar" style="height:73%"></div>
+                        <div class="activity-bar skeleton-bar" style="height:65%"></div>
+                        <div class="activity-bar skeleton-bar" style="height:57%"></div>
+                        <div class="activity-bar skeleton-bar" style="height:86%"></div>
+                        <div class="activity-bar skeleton-bar" style="height:44%"></div>
+                        <div class="activity-bar skeleton-bar" style="height:69%"></div>
+                        <div class="activity-bar skeleton-bar" style="height:61%"></div>
+                        <div class="activity-bar skeleton-bar" style="height:78%"></div>
+                    </div>
+                </div>
+                <div id="statsColumns" class="stats-columns">
+                    <div class="stats-col">
+                        <div class="stats-col-title">Топ артистов</div>
+                        <ul class="stats-list">
+                            <li class="stats-item"><div class="stats-thumb skeleton"></div><div class="stats-item-body"><div class="skeleton sk-name"></div><div class="skeleton sk-sub"></div></div><div class="skeleton sk-count"></div></li>
+                            <li class="stats-item"><div class="stats-thumb skeleton"></div><div class="stats-item-body"><div class="skeleton sk-name"></div><div class="skeleton sk-sub"></div></div><div class="skeleton sk-count"></div></li>
+                            <li class="stats-item"><div class="stats-thumb skeleton"></div><div class="stats-item-body"><div class="skeleton sk-name"></div><div class="skeleton sk-sub"></div></div><div class="skeleton sk-count"></div></li>
+                            <li class="stats-item"><div class="stats-thumb skeleton"></div><div class="stats-item-body"><div class="skeleton sk-name"></div><div class="skeleton sk-sub"></div></div><div class="skeleton sk-count"></div></li>
+                            <li class="stats-item"><div class="stats-thumb skeleton"></div><div class="stats-item-body"><div class="skeleton sk-name"></div><div class="skeleton sk-sub"></div></div><div class="skeleton sk-count"></div></li>
+                        </ul>
+                    </div>
+                    <div class="stats-col">
+                        <div class="stats-col-title">Топ альбомов</div>
+                        <ul class="stats-list">
+                            <li class="stats-item"><div class="stats-thumb skeleton"></div><div class="stats-item-body"><div class="skeleton sk-name"></div><div class="skeleton sk-sub"></div></div><div class="skeleton sk-count"></div></li>
+                            <li class="stats-item"><div class="stats-thumb skeleton"></div><div class="stats-item-body"><div class="skeleton sk-name"></div><div class="skeleton sk-sub"></div></div><div class="skeleton sk-count"></div></li>
+                            <li class="stats-item"><div class="stats-thumb skeleton"></div><div class="stats-item-body"><div class="skeleton sk-name"></div><div class="skeleton sk-sub"></div></div><div class="skeleton sk-count"></div></li>
+                            <li class="stats-item"><div class="stats-thumb skeleton"></div><div class="stats-item-body"><div class="skeleton sk-name"></div><div class="skeleton sk-sub"></div></div><div class="skeleton sk-count"></div></li>
+                            <li class="stats-item"><div class="stats-thumb skeleton"></div><div class="stats-item-body"><div class="skeleton sk-name"></div><div class="skeleton sk-sub"></div></div><div class="skeleton sk-count"></div></li>
+                        </ul>
+                    </div>
+                    <div class="stats-col">
+                        <div class="stats-col-title">Топ треков</div>
+                        <ul class="stats-list">
+                            <li class="stats-item"><div class="stats-thumb skeleton"></div><div class="stats-item-body"><div class="skeleton sk-name"></div><div class="skeleton sk-sub"></div></div><div class="skeleton sk-count"></div></li>
+                            <li class="stats-item"><div class="stats-thumb skeleton"></div><div class="stats-item-body"><div class="skeleton sk-name"></div><div class="skeleton sk-sub"></div></div><div class="skeleton sk-count"></div></li>
+                            <li class="stats-item"><div class="stats-thumb skeleton"></div><div class="stats-item-body"><div class="skeleton sk-name"></div><div class="skeleton sk-sub"></div></div><div class="skeleton sk-count"></div></li>
+                            <li class="stats-item"><div class="stats-thumb skeleton"></div><div class="stats-item-body"><div class="skeleton sk-name"></div><div class="skeleton sk-sub"></div></div><div class="skeleton sk-count"></div></li>
+                            <li class="stats-item"><div class="stats-thumb skeleton"></div><div class="stats-item-body"><div class="skeleton sk-name"></div><div class="skeleton sk-sub"></div></div><div class="skeleton sk-count"></div></li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="panel" id="links">
+            <div class="panel-head">
+                <div class="panel-title"><svg class="icon"><use href="#i-external"></use></svg> Я в сети</div>
+            </div>
+            <div class="panel-body">
+                <div class="links-grid">
+                    <a href="tg://resolve?domain=a9_fm" class="social-card"><svg class="icon"><use href="#i-telegram"></use></svg><span>Telegram</span></a>
+                    <a href="https://openvk.org/a9fm" class="social-card"><svg class="icon"><use href="#i-vk"></use></svg><span>oVK</span></a>
+                    <a href="https://discord.com/users/513694176613892097" class="social-card"><svg class="icon"><use href="#i-discord"></use></svg><span>Discord</span></a>
+                    <a href="https://www.tiktok.com/@a9fm.official" class="social-card"><svg class="icon"><use href="#i-tiktok"></use></svg><span>TikTok</span></a>
+                    <a href="https://github.com/ArturLamaev" class="social-card"><svg class="icon"><use href="#i-github"></use></svg><span>GitHub</span></a>
+                    <a href="https://www.youtube.com/channel/UCl5P2stynkIvV8bsUdaRB6A" class="social-card"><svg class="icon"><use href="#i-youtube"></use></svg><span>YouTube</span></a>
+                    <a href="https://scrobble.a9fm.lol/" target="_blank" rel="noopener" class="social-card" id="koitoLink"><svg class="icon"><use href="#i-headphones"></use></svg><span>Koito</span></a>
+                    <a href="https://anixart-app.com/profile/1876789" class="social-card"><svg class="icon"><use href="#i-film"></use></svg><span>Anixart</span></a>
+                    <a href="https://steamcommunity.com/id/a9fm/" class="social-card"><svg class="icon"><use href="#i-steam"></use></svg><span>Steam</span></a>
+                </div>
+            </div>
+        </section>
+
+        <section class="panel" id="projects">
+            <div class="panel-head">
+                <div class="panel-title"><svg class="icon"><use href="#i-folder"></use></svg> Мои проекты</div>
+            </div>
+            <div class="panel-body">
+                <div class="projects-grid">
+                    <a class="project-item" href="https://github.com/FoxUserbot/FoxUserbot">
+                        <span class="project-icon"><svg class="icon"><use href="#i-github"></use></svg></span>
+                        <span class="project-body">
+                            <span class="project-name">FoxUserbot</span>
+                            <span class="project-desc">Telegram-юзербот на Kurigram/Pyrogram. Простая установка.</span>
+                        </span>
+                    </a>
+                    <a class="project-item" href="https://github.com/a9fm/MSWT">
+                        <span class="project-icon"><svg class="icon"><use href="#i-github"></use></svg></span>
+                        <span class="project-body">
+                            <span class="project-name">MSWT</span>
+                            <span class="project-desc">Управление сервером из Telegram: команды и мониторинг.</span>
+                        </span>
+                    </a>
+                    <a class="project-item" href="./roblox_offline/index.html">
+                        <span class="project-icon"><svg class="icon"><use href="#i-gamepad"></use></svg></span>
+                        <span class="project-body">
+                            <span class="project-name">Roblox Offline</span>
+                            <span class="project-desc">Антискам-база: санкционный список, правила, апелляции и сетка чатов.</span>
+                        </span>
+                    </a>
+                    <a class="project-item" href="https://github.com/arturlamaev/wdtt-server">
+                        <span class="project-icon"><svg class="icon"><use href="#i-github"></use></svg></span>
+                        <span class="project-body">
+                            <span class="project-name">WDTT-SERVER</span>
+                            <span class="project-desc">Форк VPN-панели qWDTT: лимиты 10 → 10 000 ключей и устройств, установщик с nginx и сертификатами.</span>
+                        </span>
+                    </a>
+                    <a class="project-item" href="https://git.a9fm.lol/">
+                        <span class="project-icon"><svg class="icon"><use href="#i-git"></use></svg></span>
+                        <span class="project-body">
+                            <span class="project-name">Forgejo</span>
+                            <span class="project-desc">Свой Git-сервер на git.a9fm.lol: репозитории и HTTPS.</span>
+                        </span>
+                    </a>
+                    <a class="project-item" href="https://t.me/+QdzEuTh31s43OGIy" target="_blank" rel="noopener">
+                        <span class="project-icon"><svg class="icon"><use href="#i-telegram"></use></svg></span>
+                        <span class="project-body">
+                            <span class="project-name">Мой Блог</span>
+                            <span class="project-desc">Мой блог в Telegram.</span>
+                        </span>
+                    </a>
+                </div>
+                <div class="projects-more"><a href="https://git.a9fm.lol/a9fm">Все репозитории <svg class="icon"><use href="#i-arrow-right"></use></svg></a></div>
+            </div>
+        </section>
+
+        <section class="panel" id="donate">
+            <div class="panel-head">
+                <div class="panel-title"><svg class="icon"><use href="#i-heart"></use></svg> Поддержать донатом</div>
+            </div>
+            <div class="panel-body">
+                <div class="donation-item">
+                    <div class="donation-label"><svg class="icon"><use href="#i-coins"></use></svg> TON</div>
+                    <div class="address-container">
+                        <code class="address-code" id="tonAddress">UQCVK8k5aPaMoIgLiFXGB3l8lJUAPMWqkL4J4DSSs3fuywGq</code>
+                        <button type="button" class="copy-btn" data-copy="tonAddress"><svg class="icon"><use href="#i-copy"></use></svg> Копировать</button>
+                    </div>
+                </div>
+                <div class="donation-item">
+                    <div class="donation-label"><svg class="icon"><use href="#i-rocket"></use></svg> XRocket</div>
+                    <div class="address-container">
+                        <button type="button" class="copy-btn copy-btn-full" onclick="window.open('https://telegram.me/xrocket?start=inv_oRD776nuy72mQPC', '_blank', 'noopener');"><svg class="icon"><use href="#i-external"></use></svg> Перейти в XRocket</button>
+                    </div>
+                </div>
+                <div class="donation-note"><svg class="icon"><use href="#i-shield"></use></svg> Любая сумма важна ❤️</div>
+            </div>
+        </section>
+
+        <section class="panel" id="memoriam">
+            <div class="panel-head">
+                <div class="panel-title"><svg class="icon"><use href="#i-cpu"></use></svg> in memoriam</div>
+            </div>
+            <div class="panel-body memoriam-body">
+                <div class="memoriam-icon" aria-hidden="true">🖥️</div>
+                <div class="memoriam-text-wrap">
+                    <div class="memoriam-title">Raspberry Pi 4B 8GB</div>
+                    <div class="memoriam-date"><span class="memoriam-dot"></span>02.06.2026</div>
+                    <div class="memoriam-desc">Погибла смертью храбрых — приняла 5В на 3.3В линию. Сгорела, но не сдалась. Спи спокойно, малинка.</div>
+                </div>
+            </div>
+        </section>
+
+        <footer class="footer-quote">
+            "Неблагодарность убивает энтузиазм... Навсегда!"
+            <div class="footer-copy">© A9FM · a9fm.lol</div>
+        </footer>
+    </main>
 </div>
 
-<div id="copyToast" class="copy-toast">✅ Адрес скопирован!</div>
+<div id="copyToast" class="copy-toast" role="status">Адрес скопирован!</div>
 
 <script>
-    // ripple-эффект для ссылок
-    document.querySelectorAll('.social-card').forEach(card => {
-        card.addEventListener('click', function(e) {
-            const rect = this.getBoundingClientRect();
-            const x = e.clientX - rect.left;
-            const y = e.clientY - rect.top;
-            const ripple = document.createElement('span');
-            ripple.className = 'ripple';
-            ripple.style.left = x + 'px';
-            ripple.style.top = y + 'px';
-            ripple.style.width = '20px';
-            ripple.style.height = '20px';
-            this.style.position = 'relative';
-            this.style.overflow = 'hidden';
-            this.appendChild(ripple);
-            setTimeout(() => ripple.remove(), 600);
-        });
-    });
-
     // --- копирование адресов ---
     function showCopyToast() {
         const toast = document.getElementById('copyToast');
         toast.style.opacity = '1';
-        setTimeout(() => { toast.style.opacity = '0'; }, 1500);
+        clearTimeout(showCopyToast._timer);
+        showCopyToast._timer = setTimeout(() => { toast.style.opacity = '0'; }, 1500);
+    }
+
+    function fallbackCopy(text) {
+        const ta = document.createElement('textarea');
+        ta.value = text;
+        ta.setAttribute('readonly', '');
+        ta.style.position = 'fixed';
+        ta.style.top = '-1000px';
+        document.body.appendChild(ta);
+        ta.select();
+        let ok = false;
+        try { ok = document.execCommand('copy'); } catch (e) {}
+        ta.remove();
+        return ok;
     }
 
     document.querySelectorAll('.copy-btn[data-copy]').forEach(btn => {
         btn.addEventListener('click', () => {
-            const addrId = btn.getAttribute('data-copy');
-            const addrElem = document.getElementById(addrId);
-            if (addrElem) {
-                navigator.clipboard.writeText(addrElem.innerText.trim());
-                showCopyToast();
+            const addrElem = document.getElementById(btn.getAttribute('data-copy'));
+            if (!addrElem) return;
+            const text = addrElem.innerText.trim();
+            const done = () => showCopyToast();
+            if (navigator.clipboard && window.isSecureContext) {
+                navigator.clipboard.writeText(text).then(done).catch(() => { if (fallbackCopy(text)) done(); });
+            } else if (fallbackCopy(text)) {
+                done();
             }
-        });
-    });
-    document.querySelectorAll('.copy-btn[data-copy-tg]').forEach(btn => {
-        btn.addEventListener('click', () => {
-            window.open('tg://resolve?domain=a9_fm', '_blank');
         });
     });
 
@@ -1224,12 +1395,19 @@
     const KOITO_STAGGER_MS = 6000;
     const KOITO_PUBLIC_URL = 'https://scrobble.a9fm.lol';
 
+    const TRACK_CACHE_KEY = 'a9fm_track_cache_v1';
+    const STATS_CACHE_KEY = 'a9fm_stats_cache_v1';
+    const TRACK_NOW_TTL_MS = 120000;
+    const TRACK_LAST_TTL_MS = 900000;
+    const STATS_TTL_MS = 900000;
+
     let isPlayingFake = false;
     let vizFrame = null;
     let currentTrackData = null;
     let previousTrackData = null;
     let isFirstLoad = true;
     let lastTrackName = '', lastArtistName = '', lastWasNowPlaying = false, lastListenedAt = null;
+    let statsParts = null;
 
     const trackContent = document.getElementById('trackContent');
     const noTrackMsg = document.getElementById('noTrackMsg');
@@ -1243,6 +1421,17 @@
     const lastPlayDateSpan = document.getElementById('lastPlayDate');
     const trackContentWrapper = document.getElementById('trackContentWrapper');
 
+    function readJsonStorage(key) {
+        try {
+            const raw = localStorage.getItem(key);
+            return raw ? JSON.parse(raw) : null;
+        } catch (e) { return null; }
+    }
+
+    function writeJsonStorage(key, value) {
+        try { localStorage.setItem(key, JSON.stringify(value)); } catch (e) {}
+    }
+
     function iconMarkup(name) {
         return `<svg class="icon" aria-hidden="true"><use href="#i-${name}"></use></svg>`;
     }
@@ -1251,7 +1440,9 @@
         console.log('[Koito]', msg);
         if (debugPanel) {
             const time = new Date().toLocaleTimeString();
-            debugPanel.innerHTML += `<div>[${time}] ${msg}</div>`;
+            const line = document.createElement('div');
+            line.textContent = `[${time}] ${msg}`;
+            debugPanel.appendChild(line);
             debugPanel.scrollTop = debugPanel.scrollHeight;
         }
     }
@@ -1264,12 +1455,22 @@
     // или упал с ошибкой. Первый успешный ответ выигрывает, остальные отменяются.
     function fetchKoito(path, label, validate) {
         return new Promise((resolve, reject) => {
-            const controllers = [];
+            const attempts = [];
             let nextIndex = 0;
             let active = 0;
             let done = false;
             let lastError = null;
             let staggerTimer = null;
+
+            const clearTimers = () => {
+                if (staggerTimer) { clearTimeout(staggerTimer); staggerTimer = null; }
+                attempts.forEach(a => clearTimeout(a.timeoutId));
+            };
+            const abortOthers = (winner) => {
+                attempts.forEach(a => {
+                    if (a !== winner) { try { a.controller.abort(); } catch (e) {} }
+                });
+            };
 
             const startNext = () => {
                 if (done || nextIndex >= KOITO_BASES.length) return;
@@ -1277,13 +1478,16 @@
                 const index = nextIndex++;
                 const base = KOITO_BASES[index];
                 const controller = new AbortController();
-                controllers.push(controller);
+                const attempt = { controller, timeoutId: null, failed: false, succeeded: false };
+                attempts.push(attempt);
                 active++;
-                const timeoutId = setTimeout(() => controller.abort(), KOITO_TIMEOUT_MS);
+                attempt.timeoutId = setTimeout(() => controller.abort(), KOITO_TIMEOUT_MS);
 
                 const failAttempt = (err) => {
+                    if (attempt.failed || attempt.succeeded) return;
+                    attempt.failed = true;
                     active--;
-                    clearTimeout(timeoutId);
+                    clearTimeout(attempt.timeoutId);
                     if (done) return;
                     const reason = (err && err.name === 'AbortError') ? 'таймаут' : ((err && err.message) || 'ошибка');
                     debugLog(`${label}: ${base} не ответил (${reason})`);
@@ -1292,6 +1496,7 @@
                         startNext();
                     } else if (active === 0) {
                         done = true;
+                        clearTimers();
                         reject(lastError || new Error('Все инстансы Koito недоступны'));
                     }
                 };
@@ -1306,12 +1511,12 @@
                     })
                     .then(data => {
                         if (validate && !validate(data)) throw new Error('некорректный ответ');
-                        if (done) return;
+                        if (done || attempt.failed) return;
+                        attempt.succeeded = true;
                         done = true;
                         active--;
-                        clearTimeout(timeoutId);
-                        if (staggerTimer) { clearTimeout(staggerTimer); staggerTimer = null; }
-                        controllers.forEach(c => { if (c !== controller) c.abort(); });
+                        clearTimers();
+                        abortOthers(attempt);
                         if (index > 0) debugLog(`${label}: используем резервный инстанс ${base}`);
                         resolve({ base, data });
                     })
@@ -1359,9 +1564,7 @@
         const img = new Image();
         img.alt = alt || 'cover';
         img.loading = 'lazy';
-        img.style.width = '100%';
-        img.style.height = '100%';
-        img.style.objectFit = 'cover';
+        img.decoding = 'async';
         img.onerror = () => { albumCoverDiv.innerHTML = iconMarkup('music'); };
         img.src = src;
         albumCoverDiv.appendChild(img);
@@ -1391,6 +1594,7 @@
             albumNameSpan.innerText = trackData.album || '';
             albumNameSpan.style.display = trackData.album ? 'block' : 'none';
             lastPlayDateSpan.innerText = lastDateStr || '';
+            lastPlayDateSpan.style.display = lastDateStr ? 'block' : 'none';
             setAlbumCover(trackData.cover, trackData.name);
             trackContent.style.display = 'flex';
             noTrackMsg.style.display = 'none';
@@ -1420,8 +1624,8 @@
                 applyTrackContentSilent(showTrack, trackData, isNowPlaying, lastDateStr);
                 trackContentWrapper.classList.remove('fade-out');
                 trackContentWrapper.classList.add('fade-in');
-                setTimeout(() => trackContentWrapper.classList.remove('fade-in'), 300);
-            }, 200);
+                setTimeout(() => trackContentWrapper.classList.remove('fade-in'), 250);
+            }, 180);
         } else {
             applyTrackContentSilent(showTrack, trackData, isNowPlaying, lastDateStr);
             isFirstLoad = false;
@@ -1499,6 +1703,34 @@
         return normalizeKoitoTrack(item.track, item.time, false, base);
     }
 
+    function readTrackCache() {
+        const cached = readJsonStorage(TRACK_CACHE_KEY);
+        if (!cached || !cached.type || !cached.data) return null;
+        const ttl = cached.type === 'now' ? TRACK_NOW_TTL_MS : TRACK_LAST_TTL_MS;
+        if (Date.now() - (Number(cached.ts) || 0) > ttl) return null;
+        return cached;
+    }
+
+    function writeTrackCache(type, data) {
+        writeJsonStorage(TRACK_CACHE_KEY, { type, data, ts: Date.now() });
+    }
+
+    function applyCachedTrack(cached) {
+        if (cached.type === 'now') {
+            currentTrackData = cached.data;
+            previousTrackData = null;
+            isPlayingFake = true;
+            updateTrackDisplayIfChanged(true, cached.data, true, null);
+            startVisualizerAnim();
+        } else {
+            currentTrackData = null;
+            previousTrackData = cached.data;
+            isPlayingFake = false;
+            updateTrackDisplayIfChanged(true, cached.data, false, formatListenDate(cached.data.listenedAt));
+            stopVisualizerAnim();
+        }
+    }
+
     async function getCurrentTrack() {
         try {
             let nowPlaying = null;
@@ -1514,6 +1746,7 @@
                 updateTrackDisplayIfChanged(true, currentTrackData, true, null);
                 isPlayingFake = true;
                 startVisualizerAnim();
+                writeTrackCache('now', nowPlaying);
             } else {
                 const lastListen = await fetchLatestListen();
                 if (!lastListen) throw new Error('У пользователя нет прослушиваний');
@@ -1522,6 +1755,7 @@
                 updateTrackDisplayIfChanged(true, previousTrackData, false, formatListenDate(lastListen.listenedAt));
                 isPlayingFake = false;
                 stopVisualizerAnim();
+                writeTrackCache('last', lastListen);
             }
         } catch (err) {
             debugLog(`Финальная ошибка: ${err.message}`);
@@ -1604,10 +1838,10 @@
     function renderTopList(title, items, kind, base) {
         const list = Array.isArray(items) ? items.slice(0, 5) : null;
         if (list === null) {
-            return `<div class="stats-col"><div class="stats-col-title">${escapeHtml(title)}</div><div class="stats-message" style="text-align:left;padding:0.2rem 0;">Нет данных</div></div>`;
+            return `<div class="stats-col"><div class="stats-col-title">${escapeHtml(title)}</div><div class="stats-message">Нет данных</div></div>`;
         }
         if (!list.length) {
-            return `<div class="stats-col"><div class="stats-col-title">${escapeHtml(title)}</div><div class="stats-message" style="text-align:left;padding:0.2rem 0;">Пусто</div></div>`;
+            return `<div class="stats-col"><div class="stats-col-title">${escapeHtml(title)}</div><div class="stats-message">Пусто</div></div>`;
         }
         const rows = list.map((entry, index) => {
             const item = (entry && entry.item) || {};
@@ -1619,7 +1853,7 @@
             const imgPath = item.image && (item.image.small || item.image.medium || item.image.xs);
             const imgUrl = resolveKoitoUrl(imgPath, base);
             const thumb = imgUrl
-                ? `<div class="stats-thumb"><img src="${escapeHtml(imgUrl)}" alt="" loading="lazy" onerror="this.style.display='none'"></div>`
+                ? `<div class="stats-thumb"><img src="${escapeHtml(imgUrl)}" alt="" loading="lazy" decoding="async" onerror="this.style.display='none'"></div>`
                 : `<div class="stats-thumb">${iconMarkup(kind === 'artist' ? 'user' : 'music')}</div>`;
             const count = Number(item.listen_count) || 0;
             return `<li class="stats-item">
@@ -1632,6 +1866,40 @@
             </li>`;
         }).join('');
         return `<div class="stats-col"><div class="stats-col-title">${escapeHtml(title)}</div><ul class="stats-list">${rows}</ul></div>`;
+    }
+
+    function renderStatsParts(parts) {
+        if (parts.stats) {
+            renderStatsOverview(parts.stats.data);
+        } else {
+            statsGrid.innerHTML = `<div class="stats-message">${iconMarkup('warning')} Не удалось загрузить статистику Koito</div>`;
+        }
+
+        if (parts.activity) {
+            renderStatsActivity(parts.activity.data);
+        } else {
+            statsActivity.innerHTML = '';
+        }
+
+        const artistsItems = parts.artists ? parts.artists.data.items : null;
+        const albumsItems = parts.albums ? parts.albums.data.items : null;
+        const tracksItems = parts.tracks ? parts.tracks.data.items : null;
+        statsColumns.innerHTML = [
+            renderTopList('Топ артистов', artistsItems, 'artist', parts.artists ? parts.artists.base : ''),
+            renderTopList('Топ альбомов', albumsItems, 'album', parts.albums ? parts.albums.base : ''),
+            renderTopList('Топ треков', tracksItems, 'track', parts.tracks ? parts.tracks.base : '')
+        ].join('');
+    }
+
+    function readStatsCache() {
+        const cached = readJsonStorage(STATS_CACHE_KEY);
+        if (!cached || !cached.parts || typeof cached.ts !== 'number') return null;
+        return cached;
+    }
+
+    function isStatsCacheComplete(cache) {
+        if (!cache || !cache.parts) return false;
+        return ['stats', 'activity', 'artists', 'albums', 'tracks'].every(k => !!cache.parts[k]);
     }
 
     let statsLoading = false;
@@ -1647,30 +1915,28 @@
                 fetchKoito('/apis/web/v1/listen-activity?step=day&range=90', 'listen-activity', d => d && Array.isArray(d.activity))
             ]);
 
-            if (statsRes.status === 'fulfilled') {
-                renderStatsOverview(statsRes.value.data);
-            } else {
-                statsGrid.innerHTML = `<div class="stats-message">${iconMarkup('warning')} Не удалось загрузить статистику Koito</div>`;
-            }
+            const fresh = {
+                stats: statsRes.status === 'fulfilled' ? statsRes.value : null,
+                activity: activityRes.status === 'fulfilled' ? activityRes.value : null,
+                artists: artistsRes.status === 'fulfilled' ? artistsRes.value : null,
+                albums: albumsRes.status === 'fulfilled' ? albumsRes.value : null,
+                tracks: tracksRes.status === 'fulfilled' ? tracksRes.value : null
+            };
+            const old = statsParts || {};
+            const merged = {
+                stats: fresh.stats || old.stats || null,
+                activity: fresh.activity || old.activity || null,
+                artists: fresh.artists || old.artists || null,
+                albums: fresh.albums || old.albums || null,
+                tracks: fresh.tracks || old.tracks || null
+            };
+            const anyFresh = Object.values(fresh).some(Boolean);
 
-            if (activityRes.status === 'fulfilled') {
-                renderStatsActivity(activityRes.value.data);
-            } else {
-                statsActivity.innerHTML = '';
+            if (anyFresh || !statsParts) {
+                statsParts = merged;
+                renderStatsParts(statsParts);
+                if (anyFresh) writeJsonStorage(STATS_CACHE_KEY, { ts: Date.now(), parts: statsParts });
             }
-
-            const cols = [
-                artistsRes.status === 'fulfilled'
-                    ? renderTopList('Топ артистов', artistsRes.value.data.items, 'artist', artistsRes.value.base)
-                    : renderTopList('Топ артистов', null, 'artist', ''),
-                albumsRes.status === 'fulfilled'
-                    ? renderTopList('Топ альбомов', albumsRes.value.data.items, 'album', albumsRes.value.base)
-                    : renderTopList('Топ альбомов', null, 'album', ''),
-                tracksRes.status === 'fulfilled'
-                    ? renderTopList('Топ треков', tracksRes.value.data.items, 'track', tracksRes.value.base)
-                    : renderTopList('Топ треков', null, 'track', '')
-            ];
-            statsColumns.innerHTML = cols.join('');
         } finally {
             statsLoading = false;
         }
@@ -1680,9 +1946,12 @@
     const phrases = ["Что-то между прогером и скрипт-кидди", "Владелец RT/RO", "ANTI-SCAM", "Python Developer", "coder", "vzlom jopi", "Pashalko", "Femboy", "ЭтоНеЯ!"];
     let idx = 0, charIdx = 0, isDeletingFlag = false;
     const dynSpan = document.getElementById('dynamicText');
-    let timeoutId = null;
 
     function typeWriter() {
+        if (document.hidden) {
+            setTimeout(typeWriter, 500);
+            return;
+        }
         const full = phrases[idx] || "";
 
         // пропускаем пустые фразы, чтобы не застрять на них
@@ -1690,7 +1959,7 @@
             idx = (idx + 1) % phrases.length;
             charIdx = 0;
             isDeletingFlag = false;
-            timeoutId = setTimeout(typeWriter, 400);
+            setTimeout(typeWriter, 400);
             return;
         }
 
@@ -1701,11 +1970,11 @@
             if (charIdx === 0) {
                 isDeletingFlag = false;
                 idx = (idx + 1) % phrases.length;
-                timeoutId = setTimeout(typeWriter, 400);
+                setTimeout(typeWriter, 400);
                 return;
             }
 
-            timeoutId = setTimeout(typeWriter, 50);
+            setTimeout(typeWriter, 45);
             return;
         }
 
@@ -1714,26 +1983,38 @@
 
         if (charIdx === full.length) {
             isDeletingFlag = true;
-            timeoutId = setTimeout(typeWriter, 1800);
+            setTimeout(typeWriter, 1800);
             return;
         }
 
-        timeoutId = setTimeout(typeWriter, 110);
+        setTimeout(typeWriter, 85);
     }
 
-    window.addEventListener('load', () => {
-        setTimeout(() => {
-            const loader = document.getElementById('loader');
-            loader.style.opacity = '0';
-            setTimeout(() => loader.style.display = 'none', 400);
-        }, 900);
+    function initPage() {
         buildVisualizer();
+
+        const cachedTrack = readTrackCache();
+        if (cachedTrack) applyCachedTrack(cachedTrack);
         getCurrentTrack();
-        setInterval(() => { if (!document.hidden) getCurrentTrack(false); }, 60000);
-        loadKoitoStats();
-        setInterval(() => { if (!document.hidden) loadKoitoStats(); }, 900000);
+        setInterval(() => { if (!document.hidden) getCurrentTrack(); }, 60000);
+
+        const cachedStats = readStatsCache();
+        if (cachedStats) {
+            statsParts = cachedStats.parts;
+            renderStatsParts(statsParts);
+        }
+        const statsFresh = cachedStats && isStatsCacheComplete(cachedStats) && (Date.now() - cachedStats.ts < STATS_TTL_MS);
+        if (!statsFresh) loadKoitoStats();
+        setInterval(() => { if (!document.hidden) loadKoitoStats(); }, STATS_TTL_MS);
+
         typeWriter();
-    });
+    }
+
+    if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', initPage);
+    } else {
+        initPage();
+    }
 </script>
 </body>
 </html>

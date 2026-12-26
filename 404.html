@@ -5,81 +5,183 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>404 | A9FM</title>
     <meta name="robots" content="noindex">
+    <meta name="theme-color" content="#a51f1f">
     <link rel="shortcut icon" href="/assets/favico/ico.png" type="image/png">
     <meta http-equiv="refresh" content="4;url=/">
     <style>
-        @font-face {
-            font-family: 'Inter';
-            font-style: normal;
-            font-weight: 400;
-            font-display: swap;
-            src: url('/assets/fonts/inter/inter-regular.woff2') format('woff2');
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            border-radius: 0 !important;
         }
-        @font-face {
-            font-family: 'Inter';
-            font-style: normal;
-            font-weight: 700;
-            font-display: swap;
-            src: url('/assets/fonts/inter/inter-bold.woff2') format('woff2');
-        }
-
-        * { margin: 0; padding: 0; box-sizing: border-box; }
 
         body {
             min-height: 100vh;
             display: flex;
             flex-direction: column;
+            background: #dfe4ec;
+            color: #2b2f36;
+            font-family: Tahoma, Verdana, "Segoe UI", Arial, sans-serif;
+            font-size: 13px;
+            line-height: 1.5;
+        }
+
+        .topbar {
+            background: linear-gradient(#c93a3a 0%, #a51f1f 55%, #8c1717 100%);
+            border-bottom: 2px solid #6f1010;
+            color: #fff;
+            box-shadow: 0 2px 0 rgba(0, 0, 0, 0.10);
+        }
+        .topbar-inner {
+            max-width: 980px;
+            margin: 0 auto;
+            padding: 0 12px;
+            min-height: 44px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+        }
+        .brand {
+            display: flex;
+            align-items: center;
+            color: #fff;
+            text-decoration: none;
+            font-size: 21px;
+            font-weight: bold;
+            letter-spacing: 1px;
+            text-shadow: 1px 1px 0 rgba(0, 0, 0, 0.35);
+        }
+        .topbar-host { font-size: 11px; color: #f0c9c9; }
+
+        .wrap {
+            flex: 1;
+            display: flex;
             align-items: center;
             justify-content: center;
-            gap: 1rem;
-            background: #0B0D15;
-            background-image: radial-gradient(circle at 50% 30%, rgba(255, 59, 59, 0.10) 0%, rgba(11, 13, 21, 1) 70%);
-            color: #E2E4F0;
-            font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+            padding: 24px 12px;
+        }
+
+        .window {
+            width: 100%;
+            max-width: 460px;
+            background: #fff;
+            border: 1px solid #c4ccd6;
+            box-shadow: 3px 3px 0 rgba(70, 82, 102, 0.14);
+        }
+        .window-head {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 7px 11px;
+            background: linear-gradient(#c93a3a 0%, #a51f1f 60%, #971b1b 100%);
+            border-bottom: 1px solid #7a1212;
+            box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.22);
+            color: #fff;
+            font-size: 12px;
+            font-weight: bold;
+        }
+        .window-head .dots {
+            font-family: Consolas, "Courier New", monospace;
+            font-size: 10px;
+            color: #ffd7d7;
+            letter-spacing: 1px;
+        }
+
+        .window-body {
+            padding: 26px 20px 22px;
             text-align: center;
-            padding: 1rem;
         }
 
         .title {
-            font-size: clamp(2.5rem, 10vw, 5rem);
-            font-weight: 700;
-            letter-spacing: -0.02em;
-            min-height: 1.2em;
-            background: linear-gradient(135deg, #FFFFFF, #FF3B3B);
-            -webkit-background-clip: text;
-            background-clip: text;
-            color: transparent;
+            font-size: clamp(3rem, 14vw, 5.2rem);
+            line-height: 1.05;
+            font-weight: bold;
+            letter-spacing: 2px;
+            color: #b02020;
+            min-height: 1.05em;
+            text-shadow: 2px 2px 0 #f0d4d4;
         }
-
         .title::after {
             content: '';
             display: inline-block;
-            width: 3px;
-            height: 0.9em;
+            width: 4px;
+            height: 0.82em;
             margin-left: 4px;
-            vertical-align: -0.08em;
-            background: #FF3B3B;
+            vertical-align: -0.04em;
+            background: #ff3b3b;
             animation: blink 1s step-end infinite;
         }
-
         @keyframes blink { 50% { opacity: 0; } }
 
         .hint {
-            font-size: 0.9rem;
-            color: #7A7D9E;
+            margin-top: 12px;
+            padding-top: 12px;
+            border-top: 1px dotted #c8ced8;
+            font-size: 12px;
+            color: #6b7280;
         }
-
         .hint a {
-            color: #FF8F8F;
+            color: #c42b2b;
+            font-weight: bold;
             text-decoration: none;
         }
+        .hint a:hover { text-decoration: underline; color: #ff3b3b; }
 
-        .hint a:hover { color: #FFFFFF; }
+        .status-line {
+            margin-top: 14px;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 5px 10px;
+            background: #f4f6f9;
+            border: 1px solid #d3d9e2;
+            font-size: 11px;
+            color: #555d69;
+        }
+        .status-square {
+            width: 7px;
+            height: 7px;
+            background: #2f9e44;
+            border: 1px solid #1e6b2e;
+        }
+
+        .footer {
+            text-align: center;
+            padding: 10px 12px 18px;
+            font-size: 10px;
+            color: #8a919c;
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            .title::after { animation: none; }
+        }
     </style>
 </head>
 <body>
-    <h1 class="title"><span id="animated"></span></h1>
-    <p class="hint">Перенаправление на главную… <a href="/">a9fm.lol</a></p>
+    <header class="topbar">
+        <div class="topbar-inner">
+            <a class="brand" href="/">A9FM</a>
+            <span class="topbar-host">a9fm.lol</span>
+        </div>
+    </header>
+
+    <main class="wrap">
+        <section class="window" aria-label="Ошибка 404">
+            <div class="window-head">
+                <span>Ошибка 404</span>
+                <span class="dots">[ x ]</span>
+            </div>
+            <div class="window-body">
+                <h1 class="title"><span id="animated"></span></h1>
+                <p class="hint">Страница не найдена. Перенаправление на главную… <a href="/">a9fm.lol</a></p>
+                <div class="status-line"><span class="status-square"></span> через 4 секунды</div>
+            </div>
+        </section>
+    </main>
+
+    <div class="footer">© A9FM · a9fm.lol</div>
 
     <script>
         (function () {
@@ -89,6 +191,7 @@
             var index = 0, chars = 0, deleting = false;
 
             function tick() {
+                if (document.hidden) { setTimeout(tick, 400); return; }
                 var full = strings[index];
                 if (!deleting) {
                     chars++;
